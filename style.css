@@ -27,6 +27,9 @@ main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 56px}
 .card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-height:112px;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--blue);transform:translateY(-2px)}
 .code{grid-row:span 3;width:64px;height:64px;border-radius:50%;border:2.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font:700 26px/1 "Barlow Condensed",sans-serif}
+.card.locked{opacity:.6;cursor:not-allowed}
+.card.locked:hover{border-color:var(--line);transform:none}
+.lock{display:inline-block;margin-top:4px;font-weight:600;color:var(--soft)}
 .card.mix{background:var(--tint);border-color:var(--blue)}
 .card.mix .code{background:var(--blue);color:var(--bg)}
 .card h3{font-size:24px}

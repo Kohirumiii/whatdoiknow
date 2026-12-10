@@ -56,10 +56,10 @@ function start(id, items) {
   const z = QUIZZES.find(x => x.id === id);
   let list = items;
   if (!list) {
-    if (id === "karisik") list = shuffle(QUIZZES.filter(q => !level || q.level === level).flatMap(z => z.qs.map((q, k) => make(q, z, k)))).slice(0, 10);
-    else if (z) list = z.qs.map((q, k) => make(q, z, k));
-    else { home(); return; }
+    if (id === "karisik") list = shuffle(QUIZZES.filter(q => (!level || q.level === level) && !lockedBy(q)).flatMap(z => z.qs.map((q, k) => make(q, z, k)))).slice(0, 10);
+    else if (z && !lockedBy(z)) list = z.qs.map((q, k) => make(q, z, k));
   }
+  if (!list || !list.length) { home(); return; }
   st = { view: "quiz", id, full: !items, saved: false, z: z || { subject: "Karışık test", lesson: "Rastgele 10 soru", title: "", level: level || 0 }, items: list, i: 0, picks: list.map(() => null), sel: list.map(() => null), undo: [], redo: [] };
   if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
   render(); window.scrollTo(0, 0);
@@ -72,6 +72,15 @@ function best(id) {
   const b = a.reduce((x, y) => y.score / y.total > x.score / x.total ? y : x);
   return `<br><span class="best">En iyi puanın: ${b.score}/${b.total}</span>`;
 }
+/* ---------- kilit: aynı dersteki bir test, bir öncekinden en az %70 almadan açılmaz ---------- */
+const PASS = 0.7;
+const cleared = new Set();   /* bu oturumda geçilen testler; puan sunucuya ulaşmadan da kilit açılsın diye */
+const num = id => +(id.match(/(\d+)$/) || [0, 0])[1];
+const chain = z => QUIZZES.filter(x => x.subject === z.subject).sort((a, b) => (a.level || 1) - (b.level || 1) || num(a.id) - num(b.id));
+const near = (z, d) => { const c = chain(z), k = c.indexOf(z); return k < 0 ? null : c[k + d] || null; };
+const passed = id => cleared.has(name + "|" + id) || results.some(r => r.quiz === id && r.name === name && !r.part && r.score / r.total >= PASS);
+const lockedBy = z => { const p = near(z, -1); return p && !passed(p.id) ? p : null; };
+
 const fmt = t => { const d = new Date(t); return d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); };
 
 function resultsHtml() {
@@ -97,9 +106,10 @@ function renderHome() {
   ${levels.length > 1 ? `<div class="chips"><button class="chip${level ? "" : " on"}" data-lv="0">Tüm seviyeler</button>${levels.map(l => `<button class="chip${level === l ? " on" : ""}" data-lv="${l}">${esc(lvName(l))}</button>`).join("")}</div>` : ""}
   <div class="grid">
   <button class="card mix" data-go="karisik"><span class="code">10</span><h3>Karışık test</h3><small>${level ? esc(lvName(level)) + " seviyesinden" : "Tüm derslerden"} rastgele 10 soru</small></button>
-  ${shown.map(z => `<button class="card" data-go="${esc(z.id)}"><span class="code">${esc(z.code)}</span><h3>${esc(z.subject)}</h3><small>${esc(z.lesson)}<span class="lvl">${esc(lvName(z.level || 1))}</span> · ${z.qs.length} soru<br>${esc(z.title)}${best(z.id)}</small></button>`).join("")}
+  ${shown.map(z => { const p = lockedBy(z);
+    return `<button class="card${p ? " locked" : ""}" data-go="${esc(z.id)}" ${p ? "disabled" : ""}><span class="code">${esc(z.code)}</span><h3>${esc(z.subject)}</h3><small>${esc(z.lesson)}<span class="lvl">${esc(lvName(z.level || 1))}</span> · ${z.qs.length} soru<br>${esc(z.title)}${p ? `<br><span class="lock">Kilitli: önce ${esc(p.lesson)} testinden en az %${Math.round(PASS * 100)} al</span>` : best(z.id)}</small></button>`; }).join("")}
   </div>
-  <p class="hint">Bir testi açınca adres o teste gider. O linki paylaşırsan, açan kişi doğrudan aynı testi görür.</p>
+  <p class="hint">Bir dersin sonraki testi, öncekinden en az %${Math.round(PASS * 100)} alınca açılır. Bir testi açınca adres o teste gider. O linki paylaşırsan, açan kişi doğrudan aynı testi görür.</p>
   ${resultsHtml()}`;
 }
 
@@ -141,11 +151,14 @@ function renderDone() {
     if (name) { saveMsg = "Puanın kaydediliyor…"; saveResult({ name, quiz: st.id, subject: st.z.subject, level: st.z.level || 0, score: ok, total: n, wrong: st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi), part: !st.full }).then(() => { const e = document.getElementById("sv"); if (e) e.textContent = saveMsg; }); }
     else saveMsg = "Puanın kaydedilmedi, çünkü adını yazmadın. Ana sayfada adını yazarsan sonraki testler kaydedilir.";
   }
+  const pass = st.full && ok / n >= PASS, nx = st.full ? near(st.z, 1) : null;
+  if (pass) cleared.add(name + "|" + st.id);
+  const unlock = !nx ? "" : pass ? `<p>Sonraki test açıldı: <b>${esc(nx.lesson)}</b></p>` : `<p>Sonraki test (${esc(nx.lesson)}) için en az %${Math.round(PASS * 100)} gerekiyor.</p>`;
   const msg = pct >= 80 ? "Harika! Bu dersi iyi anlamışsın." : pct >= 50 ? "İyi gidiyor. Yanlışlara bir daha bak." : "Dersi bir kez daha oku, sonra tekrar dene.";
   app.innerHTML = `<div class="bar"><div><h2>${esc(st.z.subject)}: sonuç</h2><div class="sub">${esc(st.z.lesson)}</div></div><button class="ghost" data-home>Tüm testler</button></div>
   <p class="saved" id="sv">${esc(saveMsg)}</p>
-  <div class="res"><div><div class="score"><div class="num">${ok}<small> / ${n}</small></div><p><b>%${pct}</b> · ${msg}</p>
-    <div class="next"><button class="solid" data-again>Baştan çöz</button>${ok < n ? `<button class="ghost" data-wrong>Sadece yanlışları çöz</button>` : ""}</div></div>
+  <div class="res"><div><div class="score"><div class="num">${ok}<small> / ${n}</small></div><p><b>%${pct}</b> · ${msg}</p>${unlock}
+    <div class="next">${nx && pass ? `<button class="solid" data-go="${esc(nx.id)}">Sonraki teste geç</button><button class="ghost" data-again>Baştan çöz</button>` : `<button class="solid" data-again>Baştan çöz</button>`}${ok < n ? `<button class="ghost" data-wrong>Sadece yanlışları çöz</button>` : ""}</div></div>
     <div style="margin-top:20px">${sheet()}</div></div>
   <div class="review">${st.items.map((it, k) => { const p = st.picks[k], good = p === it.a, dir = it.ar ? ' dir="auto"' : "";
     return `<div class="rv${good ? "" : " bad"}"><p${dir}>${k + 1}. ${esc(it.q)}</p><div${dir}>${good ? `<span class="c">✓ ${esc(it.opts[it.a])}</span>` : `<span class="y">Senin cevabın: ${esc(it.opts[p])}</span><br><span class="c">Doğru: ${esc(it.opts[it.a])}</span>`}<br>${esc(it.why)}</div></div>`; }).join("")}</div></div>`;
@@ -212,6 +225,9 @@ document.addEventListener("keydown", e => {
 });
 const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && (h === "karisik" || QUIZZES.some(z => z.id === h))) { if (st.id !== h || st.view === "home") start(h); } else if (st.view !== "home") home(); };
 window.addEventListener("hashchange", fromHash);
-render(); fromHash();
-loadResults().then(() => { if (st.view === "home") render(); });
+/* Kilitler puanlara bağlı: sunucudan puanlar gelmeden linkteki testi açma. Yerel modda puanlar hemen yüklenir. */
+const ready = loadResults();
+render();
+if (resState === "wait") ready.then(() => { fromHash(); if (st.view === "home") render(); });
+else fromHash();
 }

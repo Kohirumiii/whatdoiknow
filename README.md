@@ -1,6 +1,6 @@
 # What do I know?
 
-Kendi test sitem. Adres: https://KULLANICIADI.github.io/whatdoiknow/ Dosyalar:
+Kendi test sitem. Adres: https://kohirumiii.github.io/whatdoiknow/ Dosyalar:
 
 - `index.html`: sayfa
 - `style.css`: görünüş
@@ -22,3 +22,8 @@ VS Code'da düzenlemek için: VS Code > File > Open Folder > bu klasör.
 ```
 
 `level`: 1 = Başlangıç, 2 = Orta, 3 = İleri. `id` her testte farklı olmalı.
+
+## Kilit
+Aynı `subject` içindeki testler sırayla açılır: önce `level`'a, sonra `id`'nin sonundaki numaraya göre sıralanır
+(`japonca-1`, `japonca-2`, …). Bir test, bir öncekinden tam testte en az %70 alınınca açılır.
+Bu yüzden aynı dersin testlerinde `subject` birebir aynı yazılmalı ve `id` bir numarayla bitmeli.
