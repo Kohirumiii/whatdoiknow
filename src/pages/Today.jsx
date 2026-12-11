@@ -14,7 +14,7 @@ function Person({ p, attempts, you }) {
     <div className="person" style={{ "--c": p.color || "var(--blue)" }}>
       <Cup fill={today / DAILY_GOAL} size={72} />
       <div>
-        <h3>{you ? "Sen" : p.name || "Sevgilin"} <span className="rank">{r.name}</span></h3>
+        <h3>{you ? "Sen" : p.name || "Rainex"} <span className="rank">{r.name}</span></h3>
         <p className="pline"><b>{today}</b>/{DAILY_GOAL} bugün · <b>{tot}</b> toplam <Bean size={14} /> · <b>{s}</b> gün seri</p>
         <p className={"done " + (today >= DAILY_GOAL ? "y" : "n")}>{today >= DAILY_GOAL ? "Bugünün fincanı doldu ✓" : today ? "Fincan doluyor…" : "Bugün henüz başlamadı"}</p>
       </div>
@@ -62,7 +62,7 @@ export default function Today() {
       <div className="duo">
         {me && <Person p={me} you attempts={attempts} />}
         {partner ? <Person p={partner} attempts={attempts} />
-          : remote && <div className="person empty"><div><h3>Sevgilin</h3><p className="hint">Henüz hesap açmadı. Siteyi ona gönder, "Hesap aç" desin.</p></div></div>}
+          : remote && <div className="person empty"><div><h3>Rainex</h3><p className="hint">Henüz hesap açmadı. Siteyi ona gönder, "Hesap aç" desin.</p></div></div>}
       </div>
 
       {next.length > 0 && <>

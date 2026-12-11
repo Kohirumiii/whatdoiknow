@@ -55,7 +55,7 @@ function PdfView({ r }) {
     return () => { dead = true; task?.destroy?.(); };
   }, [r.file_path]);
 
-  /* Benim izlerim: açılışta bir kez alınır, sonra yerelde tutulur. Sevgilinin izleri canlı gelir. */
+  /* Benim izlerim: açılışta bir kez alınır, sonra yerelde tutulur. Rainex'in izleri canlı gelir. */
   const mineInit = useMemo(() => Object.fromEntries(tables.annotations.filter(a => a.resource_id === r.id && a.user_id === uid).map(a => [a.page, a.strokes])), [r.id, uid]); // eslint-disable-line react-hooks/exhaustive-deps
   const [mine, setMine] = useState(mineInit);
   const others = useMemo(() => {
@@ -95,7 +95,7 @@ function PdfView({ r }) {
         <button className="tb" aria-label="Küçült" onClick={() => setZoom(z => Math.max(0.5, +(z - 0.25).toFixed(2)))}>−</button>
         <span className="zl">%{Math.round(zoom * 100)}</span>
         <button className="tb" aria-label="Büyüt" onClick={() => setZoom(z => Math.min(3, +(z + 0.25).toFixed(2)))}>+</button>
-        {partner && <label className="tog"><input type="checkbox" checked={showOther} onChange={e => setShowOther(e.target.checked)} /> {partner.name || "Sevgilin"}nin izleri</label>}
+        {partner && <label className="tog"><input type="checkbox" checked={showOther} onChange={e => setShowOther(e.target.checked)} /> {partner.name || "Rainex"}'in izleri</label>}
         <span className="saved" role="status">{saved}</span>
       </div>
       <p className="hint" style={{ margin: "6px 0 12px" }}>{doc.numPages} sayfa. Kalem ya da fosforlu kalem seçip sayfanın üstüne çiz. Okurken ✋ Oku'yu seç.</p>

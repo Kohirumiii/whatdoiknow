@@ -28,7 +28,7 @@ export async function addAttempt(rec) {
   return data;
 }
 
-/* Sevgilin bir test bitirince sayfa yenilemeden görünsün. */
+/* Rainex bir test bitirince sayfa yenilemeden görünsün. */
 export function watchAttempts(cb) {
   if (!sb) return () => {};
   const ch = sb.channel("attempts-feed")

@@ -22,12 +22,12 @@ export function useRace() {
 export function RaceCard({ compact }) {
   const { uid, people, thisWeek, winnerOf, wins } = useRace();
   const lead = winnerOf(thisWeek), max = Math.max(1, ...people.map(p => thisWeek.beans[p.id] || 0));
-  const nameFor = p => p.id === uid ? "Sen" : p.name || "Sevgilin";
+  const nameFor = p => p.id === uid ? "Sen" : p.name || "Rainex";
   return (
     <section className={"race" + (compact ? " compact" : "")}>
       <div className="racehead">
         <span className="eyebrow">Bu haftanın yarışı · {fmtWeek(thisWeek.week)}</span>
-        <h2>{people.length < 2 ? "Sevgilin katılınca yarış başlar" : lead ? `${nameFor(lead)} önde${lead.id === uid ? "! ☕" : ""}` : "Berabere"}</h2>
+        <h2>{people.length < 2 ? "Rainex katılınca yarış başlar" : lead ? `${nameFor(lead)} önde${lead.id === uid ? "! ☕" : ""}` : "Berabere"}</h2>
       </div>
       {people.map(p => (
         <div key={p.id} className="lane" style={{ "--c": p.color || "var(--blue)" }}>
@@ -49,7 +49,7 @@ export default function Goals() {
   const [busy, setBusy] = useState(false), [err, setErr] = useState("");
   const act = async f => { if (busy) return; setBusy(true); setErr(""); try { await f(); } catch (e) { console.error(e); setErr("Olmadı. İnternet bağlantını kontrol et."); } setBusy(false); };
   const t = today();
-  const nameFor = p => p.id === uid ? "Sen" : p.name || "Sevgilin";
+  const nameFor = p => p.id === uid ? "Sen" : p.name || "Rainex";
 
   return (
     <>
