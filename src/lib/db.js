@@ -50,3 +50,32 @@ export async function saveProfile(id, patch) {
   if (error) throw error;
   return data;
 }
+
+/* ---------- 2. aşama tabloları: goals, checks, penalties, rewards, ledger ---------- */
+const T = name => "wdik-t-" + name;
+export async function listTable(table) {
+  if (!sb) return get(T(table), []);
+  const { data, error } = await sb.from(table).select("*").order("created_at").limit(5000);
+  if (error) throw error;
+  return data;
+}
+export async function insertRow(table, row) {
+  if (!sb) {
+    const r = { user_id: "local", created_by: "local", ...row, id: Date.now() + Math.floor(Math.random() * 1000), created_at: new Date().toISOString() };
+    set(T(table), [...get(T(table), []), r]);
+    return r;
+  }
+  const { data, error } = await sb.from(table).insert(row).select().single();
+  if (error) throw error;
+  return data;
+}
+export async function deleteRow(table, id) {
+  if (!sb) { set(T(table), get(T(table), []).filter(r => r.id !== id)); return; }
+  const { error } = await sb.from(table).delete().eq("id", id);
+  if (error) throw error;
+}
+export function watchTable(table, cb) {
+  if (!sb) return () => {};
+  const ch = sb.channel("t-" + table).on("postgres_changes", { event: "*", schema: "public", table }, () => cb()).subscribe();
+  return () => { sb.removeChannel(ch); };
+}

@@ -9,13 +9,14 @@ import Subject from "./pages/Subject.jsx";
 import Quiz from "./pages/Quiz.jsx";
 import Me from "./pages/Me.jsx";
 import Soon from "./pages/Soon.jsx";
+import Goals from "./pages/Goals.jsx";
 
 const NAV = [
   ["/", "Bugün", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],
   ["/dersler", "Dersler", "M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"],
   ["/notlar", "Notlar", "M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5", 1],
   ["/kaynaklar", "Kaynaklar", "M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z", 1],
-  ["/hedefler", "Hedefler", "M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM12 12h.01", 1],
+  ["/hedefler", "Hedefler", "M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM12 12h.01"],
 ];
 
 export default function App() {
@@ -46,7 +47,7 @@ export default function App() {
           <Route path="/ben" element={<Me />} />
           <Route path="/notlar" element={<Soon title="Not defteri" phase="3–4" text="Ders notu yazma, çizim, kalemle işaretleme ve hazır notların altını çizme burada olacak." />} />
           <Route path="/kaynaklar" element={<Soon title="Kaynaklar" phase="5" text="Kitaplar, videolar, linkler ve kendi eklediğin PDF'ler burada olacak. PDF'lerin üstüne çizip not alabileceksin." />} />
-          <Route path="/hedefler" element={<Soon title="Hedefler ve ikimiz" phase="2" text="Günlük hedefler, ikinizin tik listesi, puan bankası, ceza listesi ve joker burada olacak." />} />
+          <Route path="/hedefler" element={<Goals />} />
           <Route path="/:old" element={<OldLink />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

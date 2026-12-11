@@ -1,6 +1,9 @@
 /* Uygulamanın ortak durumu: oturum, profiller, test denemeleri. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { REMOTE, sb, LOCAL_USER, listAttempts, addAttempt, watchAttempts, listProfiles, saveProfile } from "./lib/db.js";
+import { REMOTE, sb, LOCAL_USER, listAttempts, addAttempt, watchAttempts, listProfiles, saveProfile, listTable, insertRow, deleteRow, watchTable } from "./lib/db.js";
+
+export const TABLES = ["goals", "checks", "penalties", "rewards", "ledger"];
+const EMPTY = Object.fromEntries(TABLES.map(t => [t, []]));
 
 const Ctx = createContext(null);
 export const useData = () => useContext(Ctx);
@@ -10,6 +13,7 @@ export function DataProvider({ children }) {
   const [profiles, setProfiles] = useState([]);
   const [attempts, setAttempts] = useState([]);
   const [status, setStatus] = useState("wait"); /* wait | ok | err */
+  const [tables, setTables] = useState(EMPTY);
 
   useEffect(() => {
     if (!sb) return;
@@ -22,21 +26,33 @@ export function DataProvider({ children }) {
 
   const reload = useCallback(async () => {
     try {
-      const [p, a] = await Promise.all([listProfiles(), listAttempts()]);
-      setProfiles(p); setAttempts(a); setStatus("ok");
+      const [p, a, ...ts] = await Promise.all([listProfiles(), listAttempts(), ...TABLES.map(t => listTable(t).catch(e => { console.error(t, e); return []; }))]);
+      setProfiles(p); setAttempts(a); setTables(Object.fromEntries(TABLES.map((t, i) => [t, ts[i]]))); setStatus("ok");
     } catch (e) { console.error(e); setStatus("err"); }
   }, []);
 
   useEffect(() => {
     if (!uid) return;
     reload();
-    return watchAttempts(row => setAttempts(a => a.some(x => x.id === row.id) ? a : [row, ...a]));
+    const offs = [watchAttempts(row => setAttempts(a => a.some(x => x.id === row.id) ? a : [row, ...a])),
+      ...TABLES.map(t => watchTable(t, () => listTable(t).then(rows => setTables(s => ({ ...s, [t]: rows })), () => {})))];
+    return () => offs.forEach(f => f());
   }, [uid, reload]);
 
   const add = useCallback(async rec => {
     const row = await addAttempt(rec);
     setAttempts(a => a.some(x => x.id === row.id) ? a : [row, ...a]);
     return row;
+  }, []);
+
+  const ins = useCallback(async (t, row) => {
+    const r = await insertRow(t, row);
+    setTables(s => ({ ...s, [t]: s[t].some(x => x.id === r.id) ? s[t] : [...s[t], r] }));
+    return r;
+  }, []);
+  const del = useCallback(async (t, id) => {
+    await deleteRow(t, id);
+    setTables(s => ({ ...s, [t]: s[t].filter(x => x.id !== id) }));
   }, []);
 
   const updateMe = useCallback(async patch => {
@@ -49,9 +65,9 @@ export function DataProvider({ children }) {
     const partner = profiles.find(p => p.id !== uid) || null;
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, status, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, tables, ins, del, status, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
-  }, [session, uid, profiles, attempts, status, add, updateMe, reload]);
+  }, [session, uid, profiles, attempts, tables, ins, del, status, add, updateMe, reload]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

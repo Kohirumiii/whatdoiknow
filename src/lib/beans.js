@@ -13,7 +13,10 @@ export function beansOf(r) {
   return n;
 }
 export const totalBeans = (attempts, uid) => attempts.reduce((n, r) => r.user_id === uid ? n + beansOf(r) : n, 0);
-export const todayBeans = (attempts, uid) => { const t = dayKey(Date.now()); return attempts.reduce((n, r) => r.user_id === uid && dayKey(r.created_at) === t ? n + beansOf(r) : n, 0); };
+export const beansOn = (attempts, uid, day) => attempts.reduce((n, r) => r.user_id === uid && dayKey(r.created_at) === day ? n + beansOf(r) : n, 0);
+export const todayBeans = (attempts, uid) => beansOn(attempts, uid, dayKey(Date.now()));
+export const spent = (ledger, uid) => ledger.reduce((n, r) => r.user_id === uid ? n + (r.cost || 0) : n, 0);
+export const wallet = (attempts, ledger, uid) => totalBeans(attempts, uid) - spent(ledger, uid);
 
 const RANKS = [[0, "Çiğ çekirdek"], [50, "Espresso"], [150, "Latte"], [300, "Cappuccino"], [600, "Mocha"], [1000, "Barista"], [2000, "Kahve ustası"]];
 export function rankOf(n) {

@@ -66,3 +66,89 @@ exception when duplicate_object then null; end $$;
 -- ÖNEMLİ: İkiniz de bir kez giriş yaptıktan sonra
 -- Authentication > Sign In / Providers > "Allow new users to sign up" ayarını KAPAT.
 -- Böylece başka kimse hesap açamaz.
+
+-- =====================================================================
+-- 2. aşama: Hedefler ve ikimiz. (Bu bölüm de birden fazla kez çalıştırılabilir.)
+-- =====================================================================
+
+-- Günlük hedefler. who = 'both' (ikimiz) ya da bir kişinin id'si.
+create table if not exists public.goals (
+  id bigint generated always as identity primary key,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 120),
+  who text not null default 'both',
+  created_at timestamptz not null default now()
+);
+
+-- Tikler: bir kişi bir hedefi o gün yaptıysa bir satır.
+create table if not exists public.checks (
+  id bigint generated always as identity primary key,
+  goal_id bigint not null references public.goals(id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  day date not null,
+  created_at timestamptz not null default now(),
+  unique (goal_id, user_id, day)
+);
+
+-- Ceza listesi ve ödül dükkânı
+create table if not exists public.penalties (
+  id bigint generated always as identity primary key,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 120),
+  created_at timestamptz not null default now()
+);
+create table if not exists public.rewards (
+  id bigint generated always as identity primary key,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 120),
+  cost int not null check (cost between 1 and 10000),
+  created_at timestamptz not null default now()
+);
+
+-- Çekirdek harcamaları ve ceza kayıtları. kind: joker | reward | penalty
+create table if not exists public.ledger (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kind text not null check (kind in ('joker', 'reward', 'penalty')),
+  title text not null default '',
+  cost int not null default 0 check (cost >= 0),
+  day date,
+  created_at timestamptz not null default now()
+);
+
+alter table public.goals enable row level security;
+alter table public.checks enable row level security;
+alter table public.penalties enable row level security;
+alter table public.rewards enable row level security;
+alter table public.ledger enable row level security;
+
+-- Hedef, ceza ve ödül listeleri ortak: ikiniz de görür, ekler, siler.
+do $$ declare t text; begin
+  foreach t in array array['goals', 'penalties', 'rewards'] loop
+    execute format('drop policy if exists "ortak okur" on public.%I', t);
+    execute format('create policy "ortak okur" on public.%I for select to authenticated using (true)', t);
+    execute format('drop policy if exists "ortak ekler" on public.%I', t);
+    execute format('create policy "ortak ekler" on public.%I for insert to authenticated with check (created_by = auth.uid())', t);
+    execute format('drop policy if exists "ortak siler" on public.%I', t);
+    execute format('create policy "ortak siler" on public.%I for delete to authenticated using (true)', t);
+  end loop;
+end $$;
+
+-- Tikler ve harcamalar kişisel: herkes görür, ama sadece kendi adına ekler / siler.
+do $$ declare t text; begin
+  foreach t in array array['checks', 'ledger'] loop
+    execute format('drop policy if exists "herkes okur" on public.%I', t);
+    execute format('create policy "herkes okur" on public.%I for select to authenticated using (true)', t);
+    execute format('drop policy if exists "kendi ekler" on public.%I', t);
+    execute format('create policy "kendi ekler" on public.%I for insert to authenticated with check (user_id = auth.uid())', t);
+    execute format('drop policy if exists "kendi siler" on public.%I', t);
+    execute format('create policy "kendi siler" on public.%I for delete to authenticated using (user_id = auth.uid())', t);
+  end loop;
+end $$;
+
+do $$ declare t text; begin
+  foreach t in array array['goals', 'checks', 'penalties', 'rewards', 'ledger'] loop
+    begin execute format('alter publication supabase_realtime add table public.%I', t);
+    exception when duplicate_object then null; end;
+  end loop;
+end $$;
