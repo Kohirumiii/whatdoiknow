@@ -87,7 +87,7 @@ export default function Resources() {
           <input value={f.note} onChange={on("note")} placeholder="Kısa not (isteğe bağlı): örneğin 3. bölümden başla" maxLength={300} aria-label="Not" />
           <button className="solid" disabled={!!busy}>{busy || "Ekle"}</button>
         </div>
-        {f.kind === "pdf" && <p className="hint">{remote ? "PDF'ler gizli bir depoda durur, sadece ikiniz görürsünüz. Lütfen sadece paylaşma hakkın olan dosyaları yükle (kendi notların, ders slaytları, ücretsiz ve yasal kaynaklar)." : "Deneme modu: PDF sadece bu oturumda açılır, kaydedilmez."}</p>}
+        {f.kind === "pdf" && <p className="hint">{remote ? "PDF'ler gizli bir depoda durur, sadece sen görürsün. Lütfen sadece paylaşma hakkın olan dosyaları yükle (kendi notların, ders slaytları, ücretsiz ve yasal kaynaklar)." : "Deneme modu: PDF sadece bu oturumda açılır, kaydedilmez."}</p>}
         {err && <p className="msg" role="alert">{err}</p>}
       </form>
       <div className="chips" style={{ marginTop: 22 }}>

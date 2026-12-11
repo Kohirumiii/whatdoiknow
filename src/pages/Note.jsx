@@ -43,7 +43,6 @@ export default function Note() {
         <select value={note.subject} onChange={e => save({ subject: e.target.value })} aria-label="Ders">
           <option value="">Genel</option>{SUBJECTS.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}
         </select>
-        {mine && <label className="tog"><input type="checkbox" checked={!note.shared} onChange={e => save({ shared: !e.target.checked })} /> Sadece ben</label>}
         <span className="saved" role="status">{saved}</span>
         {mine && (ask ? <span className="confirm"><button className="ghost danger" onClick={async () => { await del("notes", note.id); nav("/notlar"); }}>Evet, sil</button><button className="ghost" onClick={() => setAsk(false)}>Vazgeç</button></span>
           : <button className="ghost danger" onClick={() => setAsk(true)}>Sil</button>)}

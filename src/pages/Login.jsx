@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { sb } from "../lib/db.js";
 
-/* E-posta + şifre ile giriş. "Hesap aç" sadece ilk sefer için; ikiniz de açınca Supabase'de yeni kayıtları kapat. */
+/* E-posta + şifre ile giriş. "Hesap aç" sadece ilk sefer için. */
 export default function Login() {
   const [mode, setMode] = useState("in");
   const [f, setF] = useState({ email: "", password: "", name: "" });
@@ -23,7 +23,7 @@ export default function Login() {
     <div className="center">
       <form className="login" onSubmit={submit}>
         <h1>What do I know?</h1>
-        <p className="hint">İkimizin çalışma alanı. {mode === "in" ? "Giriş yap." : "İlk kez geliyorsan hesap aç."}</p>
+        <p className="hint">Kendi çalışma alanın. {mode === "in" ? "Giriş yap." : "İlk kez geliyorsan hesap aç."}</p>
         {mode === "up" && <label>Adın<input value={f.name} onChange={on("name")} required maxLength={40} autoComplete="nickname" placeholder="Örneğin kohi" /></label>}
         <label>E-posta<input type="email" value={f.email} onChange={on("email")} required autoComplete="email" /></label>
         <label>Şifre<input type="password" value={f.password} onChange={on("password")} required minLength={6} autoComplete={mode === "in" ? "current-password" : "new-password"} /></label>

@@ -70,11 +70,15 @@ export function DataProvider({ children }) {
   }, [uid]);
 
   const value = useMemo(() => {
+    /* Bireysel site: herkes sadece kendi verisini görür. */
     const me = profiles.find(p => p.id === uid) || (uid ? { ...LOCAL_USER, id: uid, name: "" } : null);
-    const partner = profiles.find(p => p.id !== uid) || null;
+    const partner = null;
+    const own = r => (r.user_id ?? r.created_by ?? uid) === uid;
+    const mine = attempts.filter(own);
+    const myTables = Object.fromEntries(TABLES.map(t => [t, tables[t].filter(own)]));
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, session, uid, me, partner, profiles: me ? [me] : [], attempts: mine, tables: myTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
   }, [session, uid, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload]);
 

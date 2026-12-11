@@ -21,7 +21,7 @@ export default function Me() {
         <p className="big"><b>{tot}</b> <Bean size={28} /> çekirdek · <span className="rank">{r.name}</span></p>
         {r.next && <><span className="track"><span className="g" style={{ width: r.pct * 100 + "%" }} /></span>
           <p className="hint">{r.next} olmak için {r.need} çekirdek daha.</p></>}
-        <p className="hint">Nasıl kazanılır: her doğru cevap 1 çekirdek, bir ders testinden %70 ve üstü +{BONUS_PASS}, seviye testini bitirmek +{BONUS_PLACE}. Aynı soru günde sadece bir kez çekirdek verir. Günlük hedef {DAILY_GOAL} çekirdek. Haftanın kazananını Hedefler sayfasında görürsün.</p>
+        <p className="hint">Nasıl kazanılır: her doğru cevap 1 çekirdek, bir ders testinden %70 ve üstü +{BONUS_PASS}, seviye testini bitirmek +{BONUS_PLACE}. Aynı soru günde sadece bir kez çekirdek verir. Günlük hedef {DAILY_GOAL} çekirdek. Haftalık toplamlarını Hedefler sayfasında görürsün.</p>
       </div>
       <form onSubmit={e => { e.preventDefault(); save({ name: name.trim().slice(0, 40) }); }} className="row2">
         <label>Adın<input value={name} onChange={e => setName(e.target.value)} maxLength={40} required /></label>

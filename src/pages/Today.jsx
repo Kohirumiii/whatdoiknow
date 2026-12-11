@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, wrongIds, subjectOf } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/beans.js";
-import { RaceCard } from "./Goals.jsx";
 import { QuizCard, Feed } from "./parts.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
@@ -14,7 +13,7 @@ function Person({ p, attempts, you }) {
     <div className="person" style={{ "--c": p.color || "var(--blue)" }}>
       <Cup fill={today / DAILY_GOAL} size={72} />
       <div>
-        <h3>{you ? "Sen" : p.name || "Rainex"} <span className="rank">{r.name}</span></h3>
+        <h3>{p.name || "Sen"} <span className="rank">{r.name}</span></h3>
         <p className="pline"><b>{today}</b>/{DAILY_GOAL} bugün · <b>{tot}</b> toplam <Bean size={14} /> · <b>{s}</b> gün seri</p>
         <p className={"done " + (today >= DAILY_GOAL ? "y" : "n")}>{today >= DAILY_GOAL ? "Bugünün fincanı doldu ✓" : today ? "Fincan doluyor…" : "Bugün henüz başlamadı"}</p>
       </div>
@@ -23,7 +22,7 @@ function Person({ p, attempts, you }) {
 }
 
 export default function Today() {
-  const { me, partner, uid, attempts, tables, status, errText, profileOf, remote } = useData();
+  const { me, uid, attempts, tables, status, errText, profileOf, remote } = useData();
   const next = [];
   for (const s of SUBJECTS) {
     const z = s.quizzes.find(q => !passed(attempts, uid, q.id) && !lockedBy(attempts, uid, q));
@@ -56,14 +55,8 @@ export default function Today() {
         </div>
       </section>
 
-      <div style={{ marginTop: 24 }}><RaceCard compact /></div>
-
-      <h2 className="sec">Bugün ikimiz</h2>
-      <div className="duo">
-        {me && <Person p={me} you attempts={attempts} />}
-        {partner ? <Person p={partner} attempts={attempts} />
-          : remote && <div className="person empty"><div><h3>Rainex</h3><p className="hint">Henüz hesap açmadı. Siteyi ona gönder, "Hesap aç" desin.</p></div></div>}
-      </div>
+      <h2 className="sec">Durumun</h2>
+      <div className="duo">{me && <Person p={me} you attempts={attempts} />}</div>
 
       {next.length > 0 && <>
         <h2 className="sec">Sıradaki testler</h2>
