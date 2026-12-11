@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { SUBJECTS, passed, lastPlacement, placeName } from "../lib/quiz.js";
+import { subjectColor } from "../lib/beans.js";
 
 export default function Subjects() {
   const { uid, attempts } = useData();
@@ -12,7 +13,7 @@ export default function Subjects() {
           const done = s.quizzes.filter(z => passed(attempts, uid, z.id)).length;
           const lp = s.placement && lastPlacement(attempts, uid, s.placement.id);
           return (
-            <Link key={s.code} className="card" to={"/ders/" + encodeURIComponent(s.code)}>
+            <Link key={s.code} className="card" style={{ "--sc": subjectColor(s.code) }} to={"/ders/" + encodeURIComponent(s.code)}>
               <span className="code">{s.code}</span>
               <h3>{s.name}</h3>
               <small>

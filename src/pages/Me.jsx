@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { useData } from "../state.jsx";
+import { totalBeans, rankOf, DAILY_GOAL, BONUS_PASS, BONUS_PLACE } from "../lib/beans.js";
+import { Bean } from "./icons.jsx";
 
-const COLORS = ["#1d5fd1", "#d2301f", "#11904a", "#8a3ffc", "#e07a00", "#d1307a"];
+const COLORS = ["#7b4a2a", "#b0432a", "#2f7558", "#2e6b8a", "#a63a5c", "#8a6514"];
 
 export default function Me() {
-  const { me, updateMe, signOut, remote, session } = useData();
+  const { me, uid, attempts, updateMe, signOut, remote, session } = useData();
+  const tot = totalBeans(attempts, uid), r = rankOf(tot);
   const [name, setName] = useState(me?.name || "");
   const [msg, setMsg] = useState("");
   const [theme, setTheme] = useState(localStorage.getItem("wdik-theme") || "");
@@ -14,6 +17,12 @@ export default function Me() {
     <section className="me">
       <h1>Profilim</h1>
       {remote && <p className="hint">{session?.user?.email}</p>}
+      <div className="beanbox">
+        <p className="big"><b>{tot}</b> <Bean size={28} /> çekirdek · <span className="rank">{r.name}</span></p>
+        {r.next && <><span className="track"><span className="g" style={{ width: r.pct * 100 + "%" }} /></span>
+          <p className="hint">{r.next} olmak için {r.need} çekirdek daha.</p></>}
+        <p className="hint">Nasıl kazanılır: her doğru cevap 1 çekirdek, bir ders testinden %70 ve üstü +{BONUS_PASS}, seviye testini bitirmek +{BONUS_PLACE}. Günlük hedef {DAILY_GOAL} çekirdek. Çekirdekleri harcamak (joker, ceza, ödül) Hedefler bölümüyle gelecek.</p>
+      </div>
       <form onSubmit={e => { e.preventDefault(); save({ name: name.trim().slice(0, 40) }); }} className="row2">
         <label>Adın<input value={name} onChange={e => setName(e.target.value)} maxLength={40} required /></label>
         <button className="solid">Kaydet</button>

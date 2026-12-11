@@ -48,8 +48,9 @@ export function DataProvider({ children }) {
     const me = profiles.find(p => p.id === uid) || (uid ? { ...LOCAL_USER, id: uid, name: "" } : null);
     const partner = profiles.find(p => p.id !== uid) || null;
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
+    const profileOf = id => profiles.find(p => p.id === id) || null;
     return { remote: REMOTE, session, uid, me, partner, profiles, attempts, status, add, updateMe, reload, nameOf,
-      signOut: () => sb && sb.auth.signOut() };
+      profileOf, signOut: () => sb && sb.auth.signOut() };
   }, [session, uid, profiles, attempts, status, add, updateMe, reload]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

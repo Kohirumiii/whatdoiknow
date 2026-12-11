@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
+import { beansOf, subjectColor } from "../lib/beans.js";
+import { Bean } from "./icons.jsx";
 import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, wrongIds, questionOf } from "../lib/quiz.js";
 
 const MIX = { id: "karisik", code: "10", subject: "Karışık test", lesson: "Rastgele 10 soru", title: "" };
@@ -151,6 +153,7 @@ export default function Quiz() {
             <div className="score">
               <div className="num">{ok}<small> / {n}</small></div>
               <p><b>%{p}</b>{isPlace ? "" : " · " + msg}</p>
+              <p className="earned">+{beansOf({ score: ok, total: n, part: !st.full || st.z.id === "tekrar", kind: st.z.start ? "placement" : findQuiz(st.z.id) ? "lesson" : "other" })} <Bean size={22} /> çekirdek kazandın</p>
               {isPlace && <div className="place-res"><h3>Seviyen: {placeName(pr.reached)}</h3><p>{st.z.start[pr.reached] || ""}</p>
                 {pr.lvs.map(l => { const b = pr.by[l], pc = Math.round(b.ok / b.n * 100);
                   return <div className="lvrow" key={l}><span>{lvName(l)}</span><span className="track"><span style={{ width: pc + "%" }} className={b.ok / b.n >= PLACE_PASS ? "g" : "r"} /></span><b>{b.ok}/{b.n}</b></div>; })}
@@ -179,7 +182,7 @@ export default function Quiz() {
   return (
     <>
       {head()}
-      <div className="lay">
+      <div className="lay" style={{ "--sc": subjectColor(st.z.code) }}>
         <section aria-live="polite" ref={secRef}>
           <div className="qno">Soru {st.i + 1} / {n}{st.z.id === "karisik" || st.z.id === "tekrar" ? " · " + it.src : ""}</div>
           <p className="q" dir={dir}><bdi>{it.q}</bdi></p>

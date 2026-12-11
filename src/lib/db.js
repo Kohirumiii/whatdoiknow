@@ -8,7 +8,7 @@ export const sb = REMOTE ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
 const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* dolu olabilir */ } };
 
-export const LOCAL_USER = { id: "local", name: get("wdik-name", "Ben"), color: "#1d5fd1" };
+export const LOCAL_USER = { id: "local", name: get("wdik-name", ""), color: "#7b4a2a" };
 
 export async function listAttempts() {
   if (!sb) return get("wdik-attempts", []);
@@ -38,7 +38,7 @@ export function watchAttempts(cb) {
 }
 
 export async function listProfiles() {
-  if (!sb) return [{ ...LOCAL_USER, name: get("wdik-name", "Ben") }];
+  if (!sb) return [{ ...LOCAL_USER, name: get("wdik-name", "") }];
   const { data, error } = await sb.from("profiles").select("*").order("created_at");
   if (error) throw error;
   return data;

@@ -6,7 +6,7 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   name text not null default '',
-  color text not null default '#1d5fd1',
+  color text not null default '#7b4a2a',
   created_at timestamptz not null default now()
 );
 
