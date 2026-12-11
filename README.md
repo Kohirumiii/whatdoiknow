@@ -27,3 +27,9 @@ VS Code'da düzenlemek için: VS Code > File > Open Folder > bu klasör.
 Aynı `subject` içindeki testler sırayla açılır: önce `level`'a, sonra `id`'nin sonundaki numaraya göre sıralanır
 (`japonca-1`, `japonca-2`, …). Bir test, bir öncekinden tam testte en az %70 alınınca açılır.
 Bu yüzden aynı dersin testlerinde `subject` birebir aynı yazılmalı ve `id` bir numarayla bitmeli.
+
+## Seviye testleri
+`placement.js` içinde her ders için 3 seviyeli bir seviye testi var (`seviye-ingilizce`, `seviye-tarih`, …).
+Her sorunun `lv` alanı seviyesidir (1 Başlangıç, 2 Orta, 3 İleri). Bir seviyedeki soruların en az %60'ı doğruysa o seviye geçilir;
+seviyeler sırayla geçilir. `start` alanı sonuca göre derse nereden başlanacağını yazar.
+Okunabilir bir kopyası `seviye-testleri.txt` dosyasında. Bu testler kilit sistemine dahil değil, her zaman açık.

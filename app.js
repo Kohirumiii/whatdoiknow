@@ -1,6 +1,7 @@
 /* What do I know?: sayfanın çalışma mantığı. Soruları değiştirmek için quizzes.js dosyasına bak. */
 {
 const QUIZZES = window.QUIZZES || [];
+const PLACEMENT = window.PLACEMENT || [];   /* seviye testleri: placement.js */
 const CFG = window.GLOWUP_CONFIG || {};
 const REMOTE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
 const app = document.getElementById("app");
@@ -22,7 +23,7 @@ let resState = "wait";       /* wait | on | local | err */
 let saveMsg = "";
 let st = { view: "home" };
 
-const make = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.startsWith("osmanlica"), qi: z.id + ":" + k }; };
+const make = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.includes("osmanlica"), qi: z.id + ":" + k }; };
 
 /* ---------- puanlar: Supabase varsa orada, yoksa bu tarayıcıda ---------- */
 const api = (path, opt = {}) => fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + path, {
@@ -53,10 +54,12 @@ async function saveResult(rec) {
 
 /* ---------- akış ---------- */
 function start(id, items) {
-  const z = QUIZZES.find(x => x.id === id);
+  const pz = PLACEMENT.find(x => x.id === id);
+  const z = pz ? { lesson: "Seviye testi", title: "", ...pz } : QUIZZES.find(x => x.id === id);
   let list = items;
   if (!list) {
-    if (id === "karisik") list = shuffle(QUIZZES.filter(q => (!level || q.level === level) && !lockedBy(q)).flatMap(z => z.qs.map((q, k) => make(q, z, k)))).slice(0, 10);
+    if (pz) list = pz.qs.map((q, k) => ({ ...make(q, pz, k), lv: q.lv }));
+    else     if (id === "karisik") list = shuffle(QUIZZES.filter(q => (!level || q.level === level) && !lockedBy(q)).flatMap(z => z.qs.map((q, k) => make(q, z, k)))).slice(0, 10);
     else if (z && !lockedBy(z)) list = z.qs.map((q, k) => make(q, z, k));
   }
   if (!list || !list.length) { home(); return; }
@@ -104,6 +107,11 @@ function renderHome() {
   <form class="who" id="who">${name ? `<span>Merhaba <b>${esc(name)}</b>. Puanların bu isimle kaydedilir.</span><button type="button" class="ghost" data-rename>Değiştir</button>` :
     `<label for="nm">Adın ne? Puanların bu isimle kaydedilir.</label><input id="nm" maxlength="40" autocomplete="nickname" placeholder="Örneğin kohi"><button class="solid">Kaydet</button>`}</form>
   ${levels.length > 1 ? `<div class="chips"><button class="chip${level ? "" : " on"}" data-lv="0">Tüm seviyeler</button>${levels.map(l => `<button class="chip${level === l ? " on" : ""}" data-lv="${l}">${esc(lvName(l))}</button>`).join("")}</div>` : ""}
+  <h2 class="sec">Seviye testleri</h2>
+  <p class="hint" style="margin:0 0 14px">Her ders için 15–24 soruluk bir test. Sorular kolaydan zora gider; sonunda seviyeni ve derse nereden başlaman gerektiğini söyler.</p>
+  <div class="grid">${PLACEMENT.map(z => { const b = lastPlacement(z.id);
+    return `<button class="card place" data-go="${esc(z.id)}"><span class="code">${esc(z.code)}</span><h3>${esc(z.subject)}</h3><small>Seviye testi · ${z.qs.length} soru${b ? `<br><span class="best">Son sonucun: ${esc(placeName(b.level))}</span>` : ""}</small></button>`; }).join("")}</div>
+  <h2 class="sec">Ders testleri</h2>
   <div class="grid">
   <button class="card mix" data-go="karisik"><span class="code">10</span><h3>Karışık test</h3><small>${level ? esc(lvName(level)) + " seviyesinden" : "Tüm derslerden"} rastgele 10 soru</small></button>
   ${shown.map(z => { const p = lockedBy(z);
@@ -144,11 +152,32 @@ function renderQuiz() {
   const f = app.querySelector(p !== null ? ".solid" : s !== null ? "[data-confirm]" : ".opt"); if (f && st.moved) f.focus({ preventScroll: true });
 }
 
+/* ---------- seviye testi sonucu: her seviyede en az %60 doğru → o seviye geçildi; sırayla ---------- */
+const PLACE_PASS = 0.6;
+const placeName = n => ["Başlangıç", "Orta", "İleri", "İleri+"][n] || "Başlangıç";
+const lastPlacement = id => results.filter(r => r.quiz === id && r.name === name && !r.part).sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+function placement() {
+  const by = {};
+  st.items.forEach((it, k) => { const b = by[it.lv] = by[it.lv] || { n: 0, ok: 0 }; b.n++; if (st.picks[k] === it.a) b.ok++; });
+  const lvs = Object.keys(by).map(Number).sort();
+  let reached = 0;
+  for (const l of lvs) { if (by[l].ok / by[l].n >= PLACE_PASS) reached = l; else break; }
+  return { by, lvs, reached };
+}
+function placementHtml(r) {
+  const advice = (st.z.start && st.z.start[r.reached]) || "";
+  return `<div class="place-res"><h3>Seviyen: ${esc(placeName(r.reached))}</h3><p>${esc(advice)}</p>
+  ${r.lvs.map(l => { const b = r.by[l], pc = Math.round(b.ok / b.n * 100), okL = b.ok / b.n >= PLACE_PASS;
+    return `<div class="lvrow"><span>${esc(lvName(l))}</span><span class="track"><span style="width:${pc}%" class="${okL ? "g" : "r"}"></span></span><b>${b.ok}/${b.n}</b></div>`; }).join("")}
+  <p class="hint" style="margin-top:8px">Bir seviyeyi geçmek için o seviyedeki soruların en az %${Math.round(PLACE_PASS * 100)}'ı doğru olmalı.</p></div>`;
+}
+
 function renderDone() {
   const n = st.items.length, ok = st.items.filter((it, k) => st.picks[k] === it.a).length, pct = Math.round(ok / n * 100);
+  const isPlace = !!st.z.start && st.full, pr = isPlace ? placement() : null;
   if (!st.saved) {
     st.saved = true;
-    if (name) { saveMsg = "Puanın kaydediliyor…"; saveResult({ name, quiz: st.id, subject: st.z.subject, level: st.z.level || 0, score: ok, total: n, wrong: st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi), part: !st.full }).then(() => { const e = document.getElementById("sv"); if (e) e.textContent = saveMsg; }); }
+    if (name) { saveMsg = "Puanın kaydediliyor…"; saveResult({ name, quiz: st.id, subject: st.z.subject + (st.z.start ? " (seviye testi)" : ""), level: isPlace ? pr.reached : (st.z.level || 0), score: ok, total: n, wrong: st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi), part: !st.full }).then(() => { const e = document.getElementById("sv"); if (e) e.textContent = saveMsg; }); }
     else saveMsg = "Puanın kaydedilmedi, çünkü adını yazmadın. Ana sayfada adını yazarsan sonraki testler kaydedilir.";
   }
   const pass = st.full && ok / n >= PASS, nx = st.full ? near(st.z, 1) : null;
@@ -157,7 +186,7 @@ function renderDone() {
   const msg = pct >= 80 ? "Harika! Bu dersi iyi anlamışsın." : pct >= 50 ? "İyi gidiyor. Yanlışlara bir daha bak." : "Dersi bir kez daha oku, sonra tekrar dene.";
   app.innerHTML = `<div class="bar"><div><h2>${esc(st.z.subject)}: sonuç</h2><div class="sub">${esc(st.z.lesson)}</div></div><button class="ghost" data-home>Tüm testler</button></div>
   <p class="saved" id="sv">${esc(saveMsg)}</p>
-  <div class="res"><div><div class="score"><div class="num">${ok}<small> / ${n}</small></div><p><b>%${pct}</b> · ${msg}</p>${unlock}
+  <div class="res"><div><div class="score"><div class="num">${ok}<small> / ${n}</small></div><p><b>%${pct}</b>${isPlace ? "" : " · " + msg}</p>${isPlace ? placementHtml(pr) : unlock}
     <div class="next">${nx && pass ? `<button class="solid" data-go="${esc(nx.id)}">Sonraki teste geç</button><button class="ghost" data-again>Baştan çöz</button>` : `<button class="solid" data-again>Baştan çöz</button>`}${ok < n ? `<button class="ghost" data-wrong>Sadece yanlışları çöz</button>` : ""}</div></div>
     <div style="margin-top:20px">${sheet()}</div></div>
   <div class="review">${st.items.map((it, k) => { const p = st.picks[k], good = p === it.a, dir = it.ar ? ' dir="auto"' : "";
@@ -223,7 +252,7 @@ document.addEventListener("keydown", e => {
   else if (e.key === "Enter" && st.picks[st.i] === null && !e.target.closest("button,a")) { answer(); e.preventDefault(); }
   else if ((e.key === "Enter" || e.key === "ArrowRight") && st.picks[st.i] !== null && !e.target.closest("button,a")) { next(); e.preventDefault(); }
 });
-const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && (h === "karisik" || QUIZZES.some(z => z.id === h))) { if (st.id !== h || st.view === "home") start(h); } else if (st.view !== "home") home(); };
+const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && (h === "karisik" || QUIZZES.some(z => z.id === h) || PLACEMENT.some(z => z.id === h))) { if (st.id !== h || st.view === "home") start(h); } else if (st.view !== "home") home(); };
 window.addEventListener("hashchange", fromHash);
 /* Kilitler puanlara bağlı: sunucudan puanlar gelmeden linkteki testi açma. Yerel modda puanlar hemen yüklenir. */
 const ready = loadResults();

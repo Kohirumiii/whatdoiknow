@@ -1,0 +1,1640 @@
+WHAT DO I KNOW? SEVİYE TESTLERİ
+12 ders, 201 soru. Doğru cevap her soruda (*) ile işaretli.
+Bir seviyeyi geçmek için o seviyedeki soruların en az %60'ı doğru olmalı. Seviyeler sırayla geçilir.
+Sitede bu testler placement.js dosyasından yüklenir; bu dosya okumak ve yedek içindir.
+
+============================================================
+İNGİLİZCE (24 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. She ___ a teacher.
+   A) is  (*)
+   B) are
+   C) am
+   D) be
+   Açıklama: he / she / it → is.
+
+2. I ___ coffee every morning.
+   A) drink  (*)
+   B) drinks
+   C) drinking
+   D) am drink
+   Açıklama: Simple present, I → drink (no -s).
+
+3. There ___ two books on the table.
+   A) are  (*)
+   B) is
+   C) be
+   D) has
+   Açıklama: Plural → there are.
+
+4. ___ you like music?
+   A) Do  (*)
+   B) Does
+   C) Are
+   D) Is
+   Açıklama: Question with you in simple present → Do.
+
+5. Yesterday I ___ to the cinema.
+   A) went  (*)
+   B) go
+   C) goed
+   D) gone
+   Açıklama: Past of go is went (irregular).
+
+6. Ali is ___ than his brother.
+   A) taller  (*)
+   B) more tall
+   C) tallest
+   D) tall
+   Açıklama: Short adjective + -er + than.
+
+7. The opposite of "cheap" is…
+   A) expensive  (*)
+   B) poor
+   C) easy
+   D) small
+   Açıklama: cheap = ucuz, expensive = pahalı.
+
+8. I have lived here ___ 2020.
+   A) since  (*)
+   B) for
+   C) from
+   D) at
+   Açıklama: since + a point in time; for + a period (for 5 years).
+
+
+SEVİYE 2: ORTA
+------------------------------
+9. If it rains tomorrow, we ___ at home.
+   A) will stay  (*)
+   B) would stay
+   C) stayed
+   D) stay will
+   Açıklama: First conditional: if + present, will + verb.
+
+10. I ___ TV when the phone rang.
+   A) was watching  (*)
+   B) watched
+   C) am watching
+   D) have watched
+   Açıklama: Past continuous for an action in progress when another happened.
+
+11. Have you ever ___ sushi?
+   A) eaten  (*)
+   B) ate
+   C) eat
+   D) eating
+   Açıklama: Present perfect: have + past participle (eaten).
+
+12. This book ___ by Orhan Pamuk.
+   A) was written  (*)
+   B) wrote
+   C) has write
+   D) is writing
+   Açıklama: Passive voice: was + past participle.
+
+13. She asked me where I ___.
+   A) lived  (*)
+   B) do live
+   C) did I live
+   D) living
+   Açıklama: Reported question: normal word order and a tense step back.
+
+14. I'm not used to ___ up early.
+   A) getting  (*)
+   B) get
+   C) got
+   D) gets
+   Açıklama: be used to + -ing.
+
+15. "reluctant" means…
+   A) not wanting to do something  (*)
+   B) very happy
+   C) very fast
+   D) completely sure
+   Açıklama: reluctant = isteksiz, gönülsüz.
+
+16. You ___ smoke here. It's forbidden.
+   A) mustn't  (*)
+   B) don't have to
+   C) needn't
+   D) shouldn't have
+   Açıklama: mustn't = it is not allowed. don't have to = it is not necessary.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+17. If I ___ harder, I would have passed the exam.
+   A) had studied  (*)
+   B) studied
+   C) would study
+   D) have studied
+   Açıklama: Third conditional: if + past perfect, would have + past participle.
+
+18. Hardly ___ arrived when it started to rain.
+   A) had we  (*)
+   B) we had
+   C) we have
+   D) did we have
+   Açıklama: After negative adverbs at the start (hardly, never), use inversion.
+
+19. I'd rather you ___ tell anyone.
+   A) didn't  (*)
+   B) don't
+   C) not
+   D) won't
+   Açıklama: would rather + someone + past tense.
+
+20. "To beat around the bush" means…
+   A) to avoid talking about the main point  (*)
+   B) to work very hard
+   C) to win easily
+   D) to get lost in a forest
+   Açıklama: Lafı dolandırmak.
+
+21. She denied ___ the money.
+   A) taking  (*)
+   B) to take
+   C) take
+   D) taken
+   Açıklama: deny + -ing.
+
+22. Not only ___ late, but he also forgot the tickets.
+   A) did he arrive  (*)
+   B) he arrived
+   C) he did arrive
+   D) arrived he
+   Açıklama: Not only at the start → inversion (did he arrive).
+
+23. "ubiquitous" means…
+   A) found everywhere  (*)
+   B) very rare
+   C) very old
+   D) dangerous
+   Açıklama: ubiquitous = her yerde bulunan.
+
+24. By next June, I ___ here for ten years.
+   A) will have worked  (*)
+   B) will work
+   C) have worked
+   D) am working
+   Açıklama: Future perfect: by + future time → will have + past participle.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: Başlangıç (A1). Temel cümle yapısıyla başla: to be, şimdiki zaman, a/an.
+  Başlangıç geçildi: Orta (B1). Temel dil bilgisi tamam. Zamanlar, edilgen yapı ve if cümleleriyle devam et.
+  Orta da geçildi: İleri (B2). İleri yapılar, deyimler ve akademik kelimelerle devam et.
+  Hepsi geçildi: İleri+ (C1). Çok iyisin. Okuma, yazma ve kelime inceliklerine odaklan.
+
+
+============================================================
+DÜNYA TARİHİ (18 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. In which year did the Ottomans conquer Istanbul?
+   A) 1453  (*)
+   B) 1071
+   C) 1299
+   D) 1923
+   Açıklama: Mehmed II conquered Constantinople in 1453.
+
+2. Where did writing first appear, about 3200 BC?
+   A) Mesopotamia  (*)
+   B) Rome
+   C) Greece
+   D) Japan
+   Açıklama: Cuneiform writing began in Mesopotamia (today's Iraq).
+
+3. When was the Republic of Turkey founded?
+   A) 1923  (*)
+   B) 1920
+   C) 1938
+   D) 1918
+   Açıklama: 29 October 1923.
+
+4. Who built the pyramids of Giza?
+   A) The ancient Egyptians  (*)
+   B) The Romans
+   C) The Greeks
+   D) The Persians
+   Açıklama: About 2600–2500 BC.
+
+5. When did World War II end?
+   A) 1945  (*)
+   B) 1918
+   C) 1939
+   D) 1950
+   Açıklama: It lasted from 1939 to 1945.
+
+6. When did the French Revolution begin?
+   A) 1789  (*)
+   B) 1689
+   C) 1889
+   D) 1492
+   Açıklama: The storming of the Bastille, 14 July 1789.
+
+
+SEVİYE 2: ORTA
+------------------------------
+7. The Battle of Malazgirt (1071) opened Anatolia to…
+   A) the Seljuk Turks  (*)
+   B) the Ottomans
+   C) the Mongols
+   D) the Romans
+   Açıklama: Alp Arslan defeated the Byzantine emperor.
+
+8. Who wrote the Orkhon inscriptions, the oldest known long texts in Turkish?
+   A) The Göktürks  (*)
+   B) The Ottomans
+   C) The Seljuks
+   D) The Huns
+   Açıklama: 8th century, in today's Mongolia.
+
+9. Where did the Industrial Revolution begin?
+   A) Britain  (*)
+   B) France
+   C) Germany
+   D) The USA
+   Açıklama: Late 1700s: coal, steam engines, textile factories.
+
+10. The Magna Carta (1215) limited the power of…
+   A) the English king  (*)
+   B) the Pope
+   C) the Roman emperor
+   D) the Ottoman sultan
+   Açıklama: An early step toward the rule of law.
+
+11. The Cold War was mainly between…
+   A) the USA and the Soviet Union  (*)
+   B) Britain and France
+   C) Germany and Russia
+   D) China and Japan
+   Açıklama: About 1947–1991.
+
+12. The Neolithic Revolution was…
+   A) the start of farming and settled village life  (*)
+   B) the invention of writing
+   C) the first use of iron
+   D) a war between early cities
+   Açıklama: It began about 10,000 BC in the Fertile Crescent.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+13. The Peace of Westphalia (1648) ended the Thirty Years' War and is linked to the idea of…
+   A) sovereign states  (*)
+   B) the United Nations
+   C) colonial empires
+   D) the separation of powers
+   Açıklama: Each state controls its own territory and religion.
+
+14. The 1839 edict that began the Ottoman Tanzimat era is called…
+   A) Gülhane Hatt-ı Şerifi  (*)
+   B) Kanun-i Esasi
+   C) Islahat Fermanı
+   D) Sened-i İttifak
+   Açıklama: It promised security of life, property and fair trials.
+
+15. The Bronze Age collapse (about 1200 BC) ended which Anatolian empire?
+   A) The Hittite Empire  (*)
+   B) The Lydian Kingdom
+   C) The Byzantine Empire
+   D) The Urartian Kingdom
+   Açıklama: Hattusa, the Hittite capital, was destroyed.
+
+16. Ibn Khaldun is famous for which idea?
+   A) Asabiyya: group solidarity explains the rise and fall of dynasties  (*)
+   B) The invisible hand of the market
+   C) The social contract
+   D) The class struggle
+   Açıklama: From his Muqaddimah (1377).
+
+17. Which treaty with the Ottoman Empire (1920) was signed but never took effect?
+   A) Sèvres  (*)
+   B) Lausanne
+   C) Versailles
+   D) Mudros
+   Açıklama: The War of Independence led to Lausanne (1923) instead.
+
+18. In 1492 many Jews expelled from Spain were welcomed by…
+   A) the Ottoman Empire  (*)
+   B) England
+   C) Russia
+   D) the Holy Roman Empire
+   Açıklama: Sultan Bayezid II invited them; many settled in Istanbul and Thessaloniki.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. dönem (büyük resim ve ilk insanlar). Yol haritasının başından başla.
+  Başlangıç geçildi: 2.–4. dönemler (ilk şehirler, antik ve klasik dünya). Temel tarihleri biliyorsun, nedenlere odaklan.
+  Orta da geçildi: 5.–7. dönemler (bozkır halkları, Orta Çağ, Osmanlı). Bağlantıları ve kaynakları kurmaya başla.
+  Hepsi geçildi: 8.–10. dönemler ve kaynak okuma. Çok iyisin; derin konulara ve tartışmalara geç.
+
+
+============================================================
+MATEMATİK (18 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. 7 + 3 × 5 = ?
+   A) 22  (*)
+   B) 50
+   C) 35
+   D) 15
+   Açıklama: Multiply first: 3 × 5 = 15, then 7 + 15.
+
+2. −4 − 6 = ?
+   A) −10  (*)
+   B) 2
+   C) −2
+   D) 10
+   Açıklama: Start at −4 and move 6 steps left.
+
+3. 1/2 + 1/4 = ?
+   A) 3/4  (*)
+   B) 2/6
+   C) 1/6
+   D) 2/4
+   Açıklama: 1/2 = 2/4, so 2/4 + 1/4 = 3/4.
+
+4. 25% of 80 = ?
+   A) 20  (*)
+   B) 25
+   C) 32
+   D) 4
+   Açıklama: 25% = 1/4, and 80 ÷ 4 = 20.
+
+5. 0.3 × 10 = ?
+   A) 3  (*)
+   B) 0.03
+   C) 30
+   D) 0.3
+   Açıklama: Times 10 moves the decimal point one step right.
+
+6. Which is bigger: 2/3 or 3/5?
+   A) 2/3  (*)
+   B) 3/5
+   C) They are equal
+   D) You cannot tell
+   Açıklama: 2/3 = 10/15 and 3/5 = 9/15.
+
+
+SEVİYE 2: ORTA
+------------------------------
+7. Solve: 3x + 5 = 20
+   A) x = 5  (*)
+   B) x = 25/3
+   C) x = 15
+   D) x = 4
+   Açıklama: 3x = 15, so x = 5.
+
+8. A 200 TL jacket has a 15% discount. What is the new price?
+   A) 170 TL  (*)
+   B) 185 TL
+   C) 150 TL
+   D) 30 TL
+   Açıklama: 15% of 200 = 30; 200 − 30 = 170.
+
+9. 2⁵ = ?
+   A) 32  (*)
+   B) 10
+   C) 25
+   D) 16
+   Açıklama: 2 × 2 × 2 × 2 × 2 = 32.
+
+10. (x + 3)(x − 3) = ?
+   A) x² − 9  (*)
+   B) x² + 9
+   C) x² − 6x + 9
+   D) 2x
+   Açıklama: (a + b)(a − b) = a² − b².
+
+11. What is the area of a rectangle 6 cm by 4 cm?
+   A) 24 cm²  (*)
+   B) 20 cm²
+   C) 10 cm²
+   D) 48 cm²
+   Açıklama: Area = length × width.
+
+12. 50 apples are shared in the ratio 2 : 3. How many are in the smaller share?
+   A) 20  (*)
+   B) 25
+   C) 30
+   D) 10
+   Açıklama: 5 parts → 10 each; 2 parts = 20.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+13. Solve: x² − 5x + 6 = 0
+   A) x = 2 or x = 3  (*)
+   B) x = −2 or x = −3
+   C) x = 1 or x = 6
+   D) x = −1 or x = 6
+   Açıklama: (x − 2)(x − 3) = 0.
+
+14. A right triangle has legs 6 and 8. How long is the hypotenuse?
+   A) 10  (*)
+   B) 14
+   C) 12
+   D) 48
+   Açıklama: 6² + 8² = 100, √100 = 10 (Pythagoras).
+
+15. What is the slope of the line y = 3x − 2?
+   A) 3  (*)
+   B) −2
+   C) 2
+   D) −3
+   Açıklama: In y = mx + b, m is the slope.
+
+16. You throw two dice. What is the probability that the sum is 7?
+   A) 1/6  (*)
+   B) 1/12
+   C) 7/36
+   D) 1/36
+   Açıklama: 6 good outcomes out of 36.
+
+17. f(x) = x² + 1. What is f(3)?
+   A) 10  (*)
+   B) 7
+   C) 9
+   D) 16
+   Açıklama: 3² + 1 = 10.
+
+18. What is the mean (average) of 4, 8, 6, 10, 2?
+   A) 6  (*)
+   B) 5
+   C) 8
+   D) 30
+   Açıklama: Sum 30 ÷ 5 numbers = 6.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1.–2. aşama (sayılar, kesirler). Ders 1'den başla, acele etme.
+  Başlangıç geçildi: 3. aşama (cebir). Sayılar ve kesirler tamam; denklemlere geç.
+  Orta da geçildi: 4.–5. aşama (geometri, fonksiyonlar). Temel cebir tamam.
+  Hepsi geçildi: 6.–8. aşama (mantık, olasılık, kalkülüs fikirleri). Çok iyisin.
+
+
+============================================================
+JEOLOJİ (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. Which layer of the Earth do we live on?
+   A) The crust  (*)
+   B) The mantle
+   C) The outer core
+   D) The inner core
+   Açıklama: The crust is 5 to 70 km thick.
+
+2. Which layer makes Earth's magnetic field?
+   A) The liquid outer core  (*)
+   B) The crust
+   C) The mantle
+   D) The atmosphere
+   Açıklama: Moving liquid iron creates the field.
+
+3. Rock that forms when magma or lava cools is called…
+   A) igneous rock  (*)
+   B) sedimentary rock
+   C) metamorphic rock
+   D) fossil rock
+   Açıklama: Granite and basalt are igneous (magmatik).
+
+4. Why does Turkey have so many earthquakes?
+   A) Tectonic plates push and slide against each other there  (*)
+   B) It has many volcanoes
+   C) It is near the North Pole
+   D) It has many mines
+   Açıklama: The Anatolian plate is squeezed between the Arabian and Eurasian plates.
+
+5. Is the mantle mostly liquid or solid?
+   A) Solid, but it flows very slowly  (*)
+   B) Liquid like water
+   C) Gas
+   D) Empty
+   Açıklama: It moves like very thick honey over millions of years.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. Rock made of layers of sand or mud pressed together is…
+   A) sedimentary rock  (*)
+   B) igneous rock
+   C) metamorphic rock
+   D) volcanic glass
+   Açıklama: Sandstone and limestone are sedimentary (tortul).
+
+7. Marble forms when limestone is heated and pressed. Marble is…
+   A) a metamorphic rock  (*)
+   B) an igneous rock
+   C) a sedimentary rock
+   D) a mineral, not a rock
+   Açıklama: Metamorphic = changed by heat and pressure (başkalaşım).
+
+8. The North Anatolian Fault is mainly a…
+   A) strike-slip fault: two blocks slide past each other sideways  (*)
+   B) normal fault: one block drops down
+   C) subduction zone
+   D) volcanic hot spot
+   Açıklama: Like the San Andreas Fault in California.
+
+9. The Mohs scale measures a mineral's…
+   A) hardness  (*)
+   B) age
+   C) weight
+   D) color
+   Açıklama: From talc (1) to diamond (10).
+
+10. Cappadocia's fairy chimneys formed from…
+   A) soft volcanic tuff worn away by wind and water  (*)
+   B) ancient coral reefs
+   C) glaciers pushing rock
+   D) human building work
+   Açıklama: Harder rock caps protected the cones below.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. About how old is the Earth?
+   A) 4.5 billion years  (*)
+   B) 6,000 years
+   C) 450 million years
+   D) 45 billion years
+   Açıklama: Measured by radiometric dating of meteorites and old rocks.
+
+12. S-waves cannot pass through the outer core. What does this tell us?
+   A) The outer core is liquid  (*)
+   B) The outer core is solid
+   C) The outer core is empty
+   D) The outer core is very cold
+   Açıklama: S-waves cannot travel through liquids.
+
+13. Radiometric dating works by measuring…
+   A) the decay of radioactive isotopes  (*)
+   B) the thickness of rock layers only
+   C) the color of the rock
+   D) the number of fossils
+   Açıklama: Isotopes decay at a known rate (half-life).
+
+14. The supercontinent Pangaea existed about…
+   A) 300 to 200 million years ago  (*)
+   B) 10,000 years ago
+   C) 3 billion years ago
+   D) 1 million years ago
+   Açıklama: It broke apart in the age of the dinosaurs.
+
+15. Each step of 1 on the earthquake magnitude scale means about…
+   A) 32 times more energy  (*)
+   B) 2 times more energy
+   C) the same energy
+   D) 1,000,000 times more energy
+   Açıklama: So a magnitude 7 releases about 1,000 times the energy of a magnitude 5.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. adım (Dünya'nın katmanları). Ders 1'den başla.
+  Başlangıç geçildi: 2.–3. adım (kayaçlar, levha tektoniği). Katmanları biliyorsun.
+  Orta da geçildi: 4.–6. adım (depremler, volkanlar, aşınma). Temeller sağlam.
+  Hepsi geçildi: 7.–8. adım (jeolojik zaman, kaynaklar). Çok iyisin.
+
+
+============================================================
+FİNANS (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. What is a budget?
+   A) A plan for how much money comes in and where it goes  (*)
+   B) A kind of bank account
+   C) A loan from a bank
+   D) A tax you pay every year
+   Açıklama: Bütçe = gelir ve gider planı.
+
+2. With the 50/30/20 rule, what part of income goes to saving?
+   A) 20%  (*)
+   B) 50%
+   C) 30%
+   D) 10%
+   Açıklama: 50% needs, 30% wants, 20% saving and debt.
+
+3. Which one is a need, not a want?
+   A) Rent  (*)
+   B) A new phone case
+   C) Eating at a restaurant
+   D) A concert ticket
+   Açıklama: Needs: home, food, bills, transport.
+
+4. What is an emergency fund for?
+   A) Unexpected costs, like losing a job or a medical bill  (*)
+   B) Buying stocks
+   C) A holiday
+   D) Paying for daily coffee
+   Açıklama: Often 3 to 6 months of expenses.
+
+5. Inflation means…
+   A) prices rise, so money buys less  (*)
+   B) prices fall
+   C) banks pay more interest
+   D) your salary goes up automatically
+   Açıklama: Enflasyon = genel fiyat artışı.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. Compound interest means…
+   A) you earn interest on your interest too  (*)
+   B) the interest rate changes every day
+   C) you pay interest twice
+   D) interest only on the first deposit
+   Açıklama: Bileşik faiz: money grows faster over time.
+
+7. 10,000 TL at 10% compound interest per year. How much after 2 years?
+   A) 12,100 TL  (*)
+   B) 12,000 TL
+   C) 11,000 TL
+   D) 12,210 TL
+   Açıklama: 10,000 → 11,000 → 12,100.
+
+8. Inflation is 50% and your savings account pays 40%. Your real return is…
+   A) negative: your money buys less  (*)
+   B) positive: you earn 40%
+   C) zero
+   D) positive: you earn 90%
+   Açıklama: Prices rise faster than your money.
+
+9. If you pay only the minimum on a credit card each month…
+   A) the debt grows because of high interest  (*)
+   B) the debt disappears
+   C) you pay no interest
+   D) the bank closes the card
+   Açıklama: Kredi kartı faizi çok yüksektir.
+
+10. Diversification means…
+   A) spreading money across different investments to lower risk  (*)
+   B) putting all money in one stock
+   C) keeping money only in cash
+   D) borrowing to invest
+   Açıklama: "Don't put all your eggs in one basket."
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. When interest rates rise, existing bond prices usually…
+   A) fall  (*)
+   B) rise
+   C) stay the same
+   D) double
+   Açıklama: New bonds pay more, so old ones are worth less.
+
+12. An index fund is…
+   A) a fund that copies a market index, usually with low fees  (*)
+   B) a fund that only buys gold
+   C) a bank savings account
+   D) a fund that picks a few hot stocks
+   Açıklama: For example, a fund that follows the BIST 100 or S&P 500.
+
+13. The P/E ratio of a stock is…
+   A) share price ÷ earnings per share  (*)
+   B) profit ÷ number of workers
+   C) price ÷ dividend
+   D) earnings × price
+   Açıklama: It shows how much investors pay for 1 TL of profit.
+
+14. The real interest rate is about…
+   A) the nominal interest rate minus inflation  (*)
+   B) inflation minus taxes
+   C) the central bank rate plus inflation
+   D) the loan rate times two
+   Açıklama: Reel faiz ≈ nominal faiz − enflasyon.
+
+15. Rule of 72: at 8% per year, money doubles in about…
+   A) 9 years  (*)
+   B) 8 years
+   C) 72 years
+   D) 4 years
+   Açıklama: 72 ÷ 8 = 9.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1.–2. adım (bütçe, birikim). Ders 1'den başla.
+  Başlangıç geçildi: 3.–4. adım (enflasyon, faiz, borç). Temel para yönetimini biliyorsun.
+  Orta da geçildi: 5.–6. adım (yatırım, risk, araçlar). Faiz ve enflasyon tamam.
+  Hepsi geçildi: 7.–8. adım (piyasalar, tarihteki krizler). Çok iyisin.
+
+
+============================================================
+BİYOLOJİ (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. What is the smallest living unit?
+   A) The cell  (*)
+   B) The atom
+   C) The organ
+   D) The tissue
+   Açıklama: All living things are made of cells.
+
+2. In your cells, the DNA is mostly kept in the…
+   A) nucleus  (*)
+   B) cell wall
+   C) skin
+   D) blood
+   Açıklama: Çekirdek (nucleus).
+
+3. How do plants make their food?
+   A) With sunlight, water and carbon dioxide (photosynthesis)  (*)
+   B) They eat insects
+   C) They take food from the soil only
+   D) They do not need food
+   Açıklama: Fotosentez.
+
+4. Which organ pumps blood around the body?
+   A) The heart  (*)
+   B) The lungs
+   C) The liver
+   D) The brain
+   Açıklama: Kalp.
+
+5. Bacteria cells have no…
+   A) nucleus  (*)
+   B) DNA
+   C) cell membrane
+   D) ribosomes
+   Açıklama: Bacteria are prokaryotes: their DNA floats freely.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. Which part of the cell makes most of its energy?
+   A) The mitochondria  (*)
+   B) The nucleus
+   C) The cell wall
+   D) The vacuole
+   Açıklama: Mitochondria do cellular respiration.
+
+7. How many chromosomes are in a normal human body cell?
+   A) 46  (*)
+   B) 23
+   C) 48
+   D) 92
+   Açıklama: 23 pairs.
+
+8. Natural selection means…
+   A) living things with useful traits survive and have more young  (*)
+   B) animals choose to change
+   C) the strongest always wins every fight
+   D) people breed plants
+   Açıklama: Darwin's main idea of evolution.
+
+9. Antibiotics work against…
+   A) bacteria, not viruses  (*)
+   B) viruses, not bacteria
+   C) both viruses and bacteria
+   D) only fungi
+   Açıklama: That is why antibiotics do not cure the flu.
+
+10. During photosynthesis, plants take in carbon dioxide and give out…
+   A) oxygen  (*)
+   B) nitrogen
+   C) carbon monoxide
+   D) hydrogen
+   Açıklama: That is the oxygen we breathe.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. In DNA, adenine (A) always pairs with…
+   A) thymine (T)  (*)
+   B) guanine (G)
+   C) cytosine (C)
+   D) uracil (U)
+   Açıklama: A–T and G–C.
+
+12. What does messenger RNA (mRNA) do?
+   A) It carries a gene's message from DNA to the ribosome  (*)
+   B) It stores energy
+   C) It breaks down food
+   D) It copies the whole cell
+   Açıklama: The ribosome reads mRNA to build a protein.
+
+13. Meiosis makes…
+   A) sex cells with half the chromosomes  (*)
+   B) two identical body cells
+   C) new viruses
+   D) red blood cells only
+   Açıklama: Sperm and egg cells have 23 chromosomes.
+
+14. How do vaccines protect us?
+   A) They train the immune system to remember a germ  (*)
+   B) They kill all bacteria in the body
+   C) They act as antibiotics
+   D) They make the body warmer
+   Açıklama: Memory cells react fast the next time.
+
+15. In a food chain, about how much energy passes to the next level?
+   A) About 10%  (*)
+   B) About 90%
+   C) 100%
+   D) About 50%
+   Açıklama: Most energy is lost as heat.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. adım (canlılık ve hücre). Ders 1'den başla.
+  Başlangıç geçildi: 2.–3. adım (DNA, enerji). Hücreyi biliyorsun.
+  Orta da geçildi: 4.–6. adım (evrim, canlılar ağacı, insan vücudu).
+  Hepsi geçildi: 7.–8. adım (sağlık, bağışıklık, ekoloji). Çok iyisin.
+
+
+============================================================
+DİNLER VE FELSEFE (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. Monotheism means belief in…
+   A) one God  (*)
+   B) many gods
+   C) no god
+   D) nature as God
+   Açıklama: Mono = one.
+
+2. An atheist says…
+   A) I do not believe a God exists  (*)
+   B) We cannot know if God exists
+   C) God made the world and left
+   D) There are many gods
+   Açıklama: "We cannot know" is agnosticism.
+
+3. Who founded Buddhism?
+   A) Siddhartha Gautama  (*)
+   B) Confucius
+   C) Zoroaster
+   D) Moses
+   Açıklama: About 2,500 years ago, in today's India and Nepal.
+
+4. Which three religions are called the Abrahamic religions?
+   A) Judaism, Christianity and Islam  (*)
+   B) Hinduism, Buddhism and Jainism
+   C) Shinto, Taoism and Confucianism
+   D) Islam, Hinduism and Buddhism
+   Açıklama: All trace back to Abraham (İbrahim).
+
+5. Polytheism means belief in…
+   A) many gods  (*)
+   B) one God
+   C) no god
+   D) God and nature as one
+   Açıklama: Like ancient Greece.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. The main idea of Stoicism is…
+   A) focus on what you can control and accept what you cannot  (*)
+   B) enjoy every pleasure
+   C) nothing has meaning
+   D) only God can decide
+   Açıklama: Epictetus, Seneca, Marcus Aurelius.
+
+7. The Four Noble Truths belong to…
+   A) Buddhism  (*)
+   B) Hinduism
+   C) Islam
+   D) Stoicism
+   Açıklama: Life has suffering; suffering has a cause; it can end; the Eightfold Path.
+
+8. Tengri was…
+   A) the sky god of old Turkic and Mongol belief  (*)
+   B) a Greek god of the sea
+   C) a Hindu goddess
+   D) a Japanese emperor
+   Açıklama: Tengrism (Gök Tanrı inancı).
+
+9. The Socratic method is…
+   A) asking questions to test ideas  (*)
+   B) meditating in silence
+   C) memorizing holy texts
+   D) writing long books
+   Açıklama: Socrates wrote nothing; he questioned people.
+
+10. Confucianism mainly teaches…
+   A) social harmony, family duty and good behavior  (*)
+   B) the worship of many gods
+   C) escaping the world
+   D) that nothing has meaning
+   Açıklama: Confucius (Kongzi), ancient China.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. "Existence precedes essence" is the key idea of…
+   A) Jean-Paul Sartre's existentialism  (*)
+   B) Plato's idealism
+   C) Spinoza's pantheism
+   D) Thomas Aquinas
+   Açıklama: We are not born with a fixed purpose; we create ourselves.
+
+12. Which myth did Albert Camus use to explain the absurd?
+   A) Sisyphus pushing a rock up a hill forever  (*)
+   B) Icarus flying too high
+   C) Prometheus stealing fire
+   D) Narcissus and his reflection
+   Açıklama: "One must imagine Sisyphus happy."
+
+13. What did Nietzsche mean by "God is dead"?
+   A) Traditional religious values lost their power in modern culture  (*)
+   B) He proved that God never existed
+   C) A god in a Greek myth died
+   D) Religion would become stronger
+   Açıklama: He warned that this could lead to nihilism.
+
+14. The "categorical imperative" is an idea of…
+   A) Immanuel Kant  (*)
+   B) Karl Marx
+   C) Friedrich Nietzsche
+   D) Søren Kierkegaard
+   Açıklama: Act only by a rule you could want everyone to follow.
+
+15. For Epicurus, the good life is…
+   A) simple pleasures and freedom from pain and fear  (*)
+   B) luxury and parties every day
+   C) strict religious rules
+   D) giving up all pleasure
+   Açıklama: Ataraxia: peace of mind.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. adım (inançların büyük haritası). Ders 1'den başla.
+  Başlangıç geçildi: 2.–5. adım (dünya dinleri ve eski inançlar). Temel kavramları biliyorsun.
+  Orta da geçildi: 6.–7. adım (yaşam felsefeleri, Tanrı hakkındaki büyük sorular).
+  Hepsi geçildi: 8. adım ve ötesi (anlam ve nihilizm, filozofları kendinden okumak). Çok iyisin.
+
+
+============================================================
+İKTİSAT (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. The basic problem that economics studies is…
+   A) scarcity: unlimited wants, limited resources  (*)
+   B) how to print money
+   C) the stock market only
+   D) taxes only
+   Açıklama: Kıtlık.
+
+2. Opportunity cost is…
+   A) the best thing you give up when you choose  (*)
+   B) the price on the label
+   C) the cost of a loan
+   D) a discount
+   Açıklama: Fırsat maliyeti.
+
+3. A fine for littering is a…
+   A) negative incentive  (*)
+   B) positive incentive
+   C) subsidy
+   D) tax refund
+   Açıklama: It pushes people to stop a behavior.
+
+4. "Why is unemployment in Turkey high this year?" is a…
+   A) macroeconomic question  (*)
+   B) microeconomic question
+   C) finance question
+   D) history question
+   Açıklama: Whole country = macro.
+
+5. Turkey today has a…
+   A) mixed economy  (*)
+   B) planned economy
+   C) pure market economy
+   D) barter economy
+   Açıklama: Mostly markets, with a government role.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. Demand for tomatoes rises but supply stays the same. The price will usually…
+   A) rise  (*)
+   B) fall
+   C) stay the same
+   D) go to zero
+   Açıklama: More buyers for the same amount → higher price.
+
+7. A monopoly is a market with…
+   A) only one seller  (*)
+   B) only one buyer
+   C) many small sellers
+   D) no prices
+   Açıklama: Tekel.
+
+8. A central bank usually raises interest rates to…
+   A) fight inflation  (*)
+   B) make prices rise faster
+   C) help exports only
+   D) print more money
+   Açıklama: Higher rates → less borrowing and spending.
+
+9. GDP is…
+   A) the total value of goods and services a country produces in a year  (*)
+   B) the government's total debt
+   C) the money in the central bank
+   D) the country's total exports
+   Açıklama: GSYH.
+
+10. If the lira loses value against the dollar, imported goods become…
+   A) more expensive  (*)
+   B) cheaper
+   C) free
+   D) unchanged
+   Açıklama: You need more lira to buy the same dollar price.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. David Ricardo's "comparative advantage" says countries should…
+   A) specialize in what they produce at the lowest opportunity cost, and trade  (*)
+   B) produce everything themselves
+   C) only export, never import
+   D) close their borders
+   Açıklama: Even a country better at everything gains from trade.
+
+12. In a recession, Keynes recommended that governments…
+   A) spend more to raise demand  (*)
+   B) cut all spending
+   C) raise taxes sharply
+   D) do nothing and wait
+   Açıklama: Keynesian economics, 1930s.
+
+13. The "invisible hand" is an idea of…
+   A) Adam Smith  (*)
+   B) Karl Marx
+   C) John Maynard Keynes
+   D) Friedrich Hayek
+   Açıklama: The Wealth of Nations, 1776.
+
+14. Demand for bread is "inelastic". This means…
+   A) people buy almost the same amount even if the price rises  (*)
+   B) people stop buying when the price rises a little
+   C) the price never changes
+   D) bread is a luxury good
+   Açıklama: Fiyat esnekliği düşük.
+
+15. Stagflation is…
+   A) high inflation together with a weak economy and high unemployment  (*)
+   B) very low inflation and fast growth
+   C) a type of tax
+   D) a stock market rise
+   Açıklama: Seen in the 1970s oil crisis.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. adım (kıtlık ve seçim). Ders 1'den başla.
+  Başlangıç geçildi: 2.–4. adım (arz-talep, piyasalar, para ve bankalar).
+  Orta da geçildi: 5.–8. adım (enflasyon, büyüme, devlet, dış ticaret).
+  Hepsi geçildi: 9.–10. adım (iktisatçılar, iktisat tarihi). Çok iyisin.
+
+
+============================================================
+LATİNCE (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. How do you say "Caesar" the Classical way?
+   A) Kaysar  (*)
+   B) Sezar
+   C) Çezar
+   D) Kezar
+   Açıklama: c = k, ae = ay.
+
+2. "aqua" means…
+   A) water  (*)
+   B) fire
+   C) land
+   D) road
+   Açıklama: aqua = su.
+
+3. Puella bona est.
+   A) The girl is good.  (*)
+   B) The woman is big.
+   C) The rose is good.
+   D) The girl is small.
+   Açıklama: puella = girl, bona = good, est = is.
+
+4. "et" means…
+   A) and  (*)
+   B) not
+   C) is
+   D) but
+   Açıklama: et = ve.
+
+5. Where does "est" usually go in a Latin sentence?
+   A) At the end  (*)
+   B) At the start
+   C) After the first word
+   D) Anywhere, it is never used
+   Açıklama: Like Turkish -dır.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. The plural of "puella" (girls, as the subject) is…
+   A) puellae  (*)
+   B) puellas
+   C) puellis
+   D) puellum
+   Açıklama: 1st declension: -a → -ae.
+
+7. "sunt" means…
+   A) they are  (*)
+   B) he is
+   C) we are
+   D) I am
+   Açıklama: est = is, sunt = are (plural).
+
+8. Puellam video. What is "puellam"?
+   A) The object: "I see the girl"  (*)
+   B) The subject: "The girl sees"
+   C) A verb
+   D) A plural noun
+   Açıklama: -am = accusative (belirtme hâli), like Turkish -i.
+
+9. "amo" means…
+   A) I love  (*)
+   B) you love
+   C) he loves
+   D) love (noun)
+   Açıklama: amo, amas, amat = I love, you love, he/she loves.
+
+10. Roma in Italia est. What does "in Italia" mean?
+   A) in Italy  (*)
+   B) to Italy
+   C) from Italy
+   D) Italy's
+   Açıklama: in + ablative = place where.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. "Veni, vidi, vici" is in which tense?
+   A) Perfect (completed past)  (*)
+   B) Present
+   C) Future
+   D) Imperfect (ongoing past)
+   Açıklama: I came, I saw, I conquered.
+
+12. "Carpe diem" means…
+   A) Seize the day  (*)
+   B) Love conquers all
+   C) I think, therefore I am
+   D) Life is short
+   Açıklama: From the poet Horace.
+
+13. The genitive of "rosa" (of the rose) is…
+   A) rosae  (*)
+   B) rosam
+   C) rosā
+   D) rosis
+   Açıklama: Genitive singular of the 1st declension is -ae.
+
+14. "Cogito, ergo sum" means…
+   A) I think, therefore I am  (*)
+   B) I came, I saw, I conquered
+   C) Know yourself
+   D) Seize the day
+   Açıklama: Descartes.
+
+15. How many noun declensions (isim çekim grupları) does Latin have?
+   A) 5  (*)
+   B) 3
+   C) 2
+   D) 7
+   Açıklama: From the -a nouns (1st) to the -es nouns (5th).
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. aşama (sesler ve ilk kelimeler). Ders 1'den başla.
+  Başlangıç geçildi: 2. aşama (hal ekleri, şimdiki zaman fiilleri).
+  Orta da geçildi: 3. aşama (geçmiş/gelecek zaman, beş isim grubu).
+  Hepsi geçildi: 4. aşama (gerçek Roma yazarlarını okumak). Çok iyisin.
+
+
+============================================================
+İLERİ TÜRKÇE (18 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. Hangisi doğru yazılmış?
+   A) Ben de geliyorum.  (*)
+   B) Bende geliyorum.
+   C) Ben'de geliyorum.
+   D) Ben te geliyorum.
+   Açıklama: "Dahi" anlamındaki bağlaç "de" ayrı yazılır.
+
+2. Hangisi doğru yazılmış?
+   A) Bu haberi duydun mu?  (*)
+   B) Bu haberi duydunmu?
+   C) Bu haberi duydun mı?
+   D) Bu haberi duydunmı?
+   Açıklama: Soru eki ayrı yazılır ve ünlü uyumuna uyar: duydun mu.
+
+3. Hangisi doğru yazılmış?
+   A) herkes  (*)
+   B) herkez
+   C) her kes
+   D) herkesz
+   Açıklama: "Herkez" yaygın bir hatadır.
+
+4. Hangisi doğru yazılmış?
+   A) birkaç  (*)
+   B) bir kaç
+   C) bir-kaç
+   D) bi kaç
+   Açıklama: birkaç, birçok, biraz bitişik yazılır.
+
+5. Hangisi doğru yazılmış?
+   A) Evdeki kitapları getir.  (*)
+   B) Evde ki kitapları getir.
+   C) Evde'ki kitapları getir.
+   D) Evdeki kitapları getirmi.
+   Açıklama: İlgi eki "-ki" bitişik yazılır.
+
+6. Hangisi doğru yazılmış?
+   A) yanlış  (*)
+   B) yalnış
+   C) yanlıs
+   D) yanliş
+   Açıklama: "Yanlış" kelimesi "yanılmak"tan gelir.
+
+
+SEVİYE 2: ORTA
+------------------------------
+7. "Bilakis" ne demektir?
+   A) tam tersine  (*)
+   B) bilerek
+   C) kesinlikle
+   D) belki
+   Açıklama: "Yorgun değilim, bilakis çok dinçim."
+
+8. Hangi cümlede gereksiz sözcük kullanımından doğan anlatım bozukluğu var?
+   A) Toplantıya yaklaşık elli kişi kadar katıldı.  (*)
+   B) Toplantıya elli kadar kişi katıldı.
+   C) Toplantıya yaklaşık elli kişi katıldı.
+   D) Toplantıya elliden fazla kişi katıldı.
+   Açıklama: "Yaklaşık" ve "kadar" aynı anlamı verir; biri fazladır.
+
+9. "Hasbelkader" ne demektir?
+   A) tesadüfen, rastlantı sonucu  (*)
+   B) zorla
+   C) kader gereği, mecburen
+   D) büyük bir hasretle
+   Açıklama: "Hasbelkader oraya uğradım."
+
+10. "Kurum kurum kurulmak" deyimi ne anlama gelir?
+   A) kendini beğenip büyüklenmek  (*)
+   B) çok yorulmak
+   C) bir işi düzenlemek
+   D) üşümek
+   Açıklama: Gururlanıp kasılmak.
+
+11. Hangisinde virgül doğru kullanılmış?
+   A) Ahmet, buraya gel.  (*)
+   B) Ahmet buraya, gel.
+   C) Ahmet buraya gel, .
+   D) Ahmet, buraya, gel.
+   Açıklama: Hitaptan sonra virgül konur.
+
+12. Hangisi doğru yazılmış?
+   A) Ankara'da yaşıyorum.  (*)
+   B) Ankarada yaşıyorum.
+   C) Ankara da yaşıyorum.
+   D) Ankara'de yaşıyorum.
+   Açıklama: Özel isimlere gelen ekler kesme işaretiyle ayrılır.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+13. "Okumak insanı geliştirir." cümlesinde "okumak" hangi fiilimsidir?
+   A) isim-fiil  (*)
+   B) sıfat-fiil
+   C) zarf-fiil
+   D) çekimli fiil
+   Açıklama: -mak/-mek, -ma/-me, -ış/-iş isim-fiil ekleridir.
+
+14. "Koşarak geldi." cümlesinde "koşarak" hangi fiilimsidir?
+   A) zarf-fiil  (*)
+   B) isim-fiil
+   C) sıfat-fiil
+   D) isim
+   Açıklama: Fiilin nasıl yapıldığını anlatır (-arak).
+
+15. "Dün akşam kitabı bitirdim." cümlesinde "kitabı" hangi ögedir?
+   A) belirtili nesne  (*)
+   B) özne
+   C) dolaylı tümleç
+   D) zarf tümleci
+   Açıklama: "Neyi?" sorusunun cevabı.
+
+16. Hangisinde ünlü düşmesi vardır?
+   A) ağız → ağzı  (*)
+   B) kitap → kitabı
+   C) ev → evi
+   D) göz → gözü
+   Açıklama: Ek alınca ikinci hecedeki ünlü düşer. "kitabı" ünsüz yumuşamasıdır.
+
+17. "Huzur" romanının yazarı kimdir?
+   A) Ahmet Hamdi Tanpınar  (*)
+   B) Oğuz Atay
+   C) Sait Faik Abasıyanık
+   D) Yahya Kemal Beyatlı
+   Açıklama: 1949, İstanbul'da geçer.
+
+18. "Tutunamayanlar" kimin romanıdır?
+   A) Oğuz Atay  (*)
+   B) Orhan Pamuk
+   C) Yusuf Atılgan
+   D) Ahmet Hamdi Tanpınar
+   Açıklama: 1972; modern Türk romanının dönüm noktalarından.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. aşama (yazım ve noktalama). 1. dersten başla.
+  Başlangıç geçildi: 2.–3. aşama (anlam inceliği, kelime zenginliği). Yazımın sağlam.
+  Orta da geçildi: 4.–5. aşama (dil bilgisi derinliği, üslup).
+  Hepsi geçildi: 6. aşama (edebiyat ve dil tarihi). Çok iyisin.
+
+
+============================================================
+OSMANLICA (15 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. Osmanlıca hangi yöne okunur?
+   A) Sağdan sola  (*)
+   B) Soldan sağa
+   C) Yukarıdan aşağı
+   D) İki yöne de
+   Açıklama: Arap alfabesi sağdan sola yazılır.
+
+2. ب harfi hangi sesi verir?
+   A) b  (*)
+   B) t
+   C) n
+   D) p
+   Açıklama: Be: altında bir nokta.
+
+3. ت harfi hangi sesi verir?
+   A) t  (*)
+   B) b
+   C) s
+   D) n
+   Açıklama: Te: üstünde iki nokta.
+
+4. ن harfi hangi sesi verir?
+   A) n  (*)
+   B) b
+   C) t
+   D) y
+   Açıklama: Nun: üstünde bir nokta.
+
+5. Elif (ا) harfi hakkında hangisi doğru?
+   A) Kendinden sonraki harfe bağlanmaz  (*)
+   B) Her harfe iki yandan bağlanır
+   C) Hiç yazılmaz
+   D) Sadece kelime sonunda kullanılır
+   Açıklama: Bu yüzden بابا iki parça görünür.
+
+
+SEVİYE 2: ORTA
+------------------------------
+6. ك harfi Türkçe kelimelerde çoğunlukla hangi sesi verir?
+   A) k (bazen g veya ñ)  (*)
+   B) h
+   C) ç
+   D) z
+   Açıklama: Kef: kalın ve ince k, g ve nazal ñ için kullanılır.
+
+7. و harfi Türkçe kelimelerde hangi ünlüleri gösterir?
+   A) o, ö, u, ü  (*)
+   B) a, e
+   C) ı, i
+   D) sadece a
+   Açıklama: Vav ayrıca v ünsüzünü de gösterir.
+
+8. كتاب nasıl okunur?
+   A) kitâb  (*)
+   B) kâtib
+   C) mektûb
+   D) kütüb
+   Açıklama: k-t-ā-b.
+
+9. لر eki nedir?
+   A) çoğul eki -lar/-ler  (*)
+   B) soru eki -mı/-mi
+   C) bulunma eki -da/-de
+   D) iyelik eki -ım/-im
+   Açıklama: Türkçe kelimelerin sonuna eklenir: كتابلر kitâblar.
+
+10. Hangisi Türkçe ünlüleri yazmak için kullanılan harflerden biri değildir?
+   A) ث  (*)
+   B) ا
+   C) و
+   D) ى
+   Açıklama: ا و ى ه ünlü göstermek için kullanılır; ث bir ünsüzdür (s).
+
+
+SEVİYE 3: İLERİ
+------------------------------
+11. "Devlet-i Aliyye" hangi yapıdadır?
+   A) Farsça isim tamlaması (izafet)  (*)
+   B) Türkçe belirtili tamlama
+   C) Arapça çoğul
+   D) Fiil cümlesi
+   Açıklama: -i bağlantısıyla yapılan Farsça tamlama: yüce devlet.
+
+12. kâtib, mektûb ve kitâb kelimelerinin ortak kökü nedir?
+   A) k-t-b (yazmak)  (*)
+   B) m-k-t
+   C) k-b-r
+   D) t-b-k
+   Açıklama: Arapçada kelimeler üç harfli köklerden kalıplarla türer.
+
+13. Hangisi Arapça "-ât" çoğul ekiyle yapılmış bir kelimedir?
+   A) nebâtât  (*)
+   B) kitâblar
+   C) kütüb
+   D) ulemâ
+   Açıklama: nebât (bitki) → nebâtât (bitkiler). kütüb ve ulemâ kırık çoğuldur.
+
+14. "Bâb-ı Âlî" neyi ifade eder?
+   A) Osmanlı hükümeti ve sadrazamlık makamı (Yüce Kapı)  (*)
+   B) Topkapı Sarayı'nın mutfağı
+   C) Bir divan şiiri türü
+   D) İstanbul'un bir semti olan Eminönü
+   Açıklama: bâb = kapı, âlî = yüce.
+
+15. Rik'a nedir?
+   A) Günlük işlerde kullanılan hızlı bir el yazısı türü  (*)
+   B) Bir divan şiiri vezni
+   C) Bir Arapça çoğul eki
+   D) Matbu kitaplarda kullanılan tek yazı türü
+   Açıklama: Arşiv belgelerinin çoğu rik'a ile yazılmıştır.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. aşama (alfabe). Ders 1'den başla.
+  Başlangıç geçildi: 2. aşama (Türkçe kelimeleri okuma). Harfleri tanıyorsun.
+  Orta da geçildi: 3. aşama (Arapça ve Farsça kelimeler, kalıplar, tamlamalar).
+  Hepsi geçildi: 4.–5. aşama (gerçek metinler, rik'a, arşiv). Çok iyisin.
+
+
+============================================================
+JAPONCA (18 soru)
+============================================================
+
+SEVİYE 1: BAŞLANGIÇ
+------------------------------
+1. How do you read か?
+   A) ka  (*)
+   B) ki
+   C) ko
+   D) sa
+   Açıklama: か ka, き ki, く ku, け ke, こ ko.
+
+2. How do you read し?
+   A) shi  (*)
+   B) si
+   C) tsu
+   D) su
+   Açıklama: し = shi.
+
+3. こんにちは means…
+   A) hello  (*)
+   B) thank you
+   C) goodbye
+   D) good night
+   Açıklama: konnichiwa = merhaba.
+
+4. ありがとう means…
+   A) thank you  (*)
+   B) sorry
+   C) hello
+   D) yes
+   Açıklama: arigatō = teşekkürler.
+
+5. わたし means…
+   A) I  (*)
+   B) you
+   C) he
+   D) we
+   Açıklama: watashi = ben.
+
+6. ねこ means…
+   A) cat  (*)
+   B) dog
+   C) water
+   D) book
+   Açıklama: neko = kedi.
+
+
+SEVİYE 2: ORTA
+------------------------------
+7. コーヒー means…
+   A) coffee  (*)
+   B) cookie
+   C) copy
+   D) coat
+   Açıklama: Katakana: kōhī.
+
+8. これは ほんです。
+   A) This is a book.  (*)
+   B) That is a pen.
+   C) I am a student.
+   D) Where is the book?
+   Açıklama: kore = this, hon = book.
+
+9. Which particle shows possession, like Turkish -ın/-in?
+   A) の (no)  (*)
+   B) は (wa)
+   C) か (ka)
+   D) を (o)
+   Açıklama: わたしの ほん = benim kitabım.
+
+10. How do you read 三?
+   A) san (three)  (*)
+   B) ichi (one)
+   C) ni (two)
+   D) yon (four)
+   Açıklama: 一 ichi, 二 ni, 三 san.
+
+11. トイレは どこですか。
+   A) Where is the toilet?  (*)
+   B) This is the toilet.
+   C) Is this a toilet?
+   D) I want the toilet.
+   Açıklama: doko = where, desu ka = question.
+
+12. How do you write "Turkey" in Japanese?
+   A) トルコ  (*)
+   B) とるこ
+   C) ドイツ
+   D) トマト
+   Açıklama: Foreign names use katakana: Toruko.
+
+
+SEVİYE 3: İLERİ
+------------------------------
+13. たべます means…
+   A) to eat  (*)
+   B) to drink
+   C) to go
+   D) to see
+   Açıklama: tabemasu.
+
+14. The past form of いきます (go) is…
+   A) いきました  (*)
+   B) いきません
+   C) いきまして
+   D) いきたい
+   Açıklama: -mashita = past.
+
+15. The negative form of のみます (drink) is…
+   A) のみません  (*)
+   B) のみました
+   C) のみたい
+   D) のみます か
+   Açıklama: -masen = negative.
+
+16. How do you read 日本 (Japan)?
+   A) にほん (Nihon)  (*)
+   B) にちほん
+   C) ひもと
+   D) やまと
+   Açıklama: 日 = sun/day, 本 = origin.
+
+17. "Please wait" is…
+   A) まってください  (*)
+   B) まちます
+   C) まちました
+   D) まって います
+   Açıklama: Te-form + kudasai = please do.
+
+18. 山 means…
+   A) mountain  (*)
+   B) river
+   C) tree
+   D) person
+   Açıklama: yama. 川 = river, 木 = tree, 人 = person.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: 1. aşama (sesler ve hiragana). Lesson 1'den başla.
+  Başlangıç geçildi: 2. aşama (katakana ve ilk cümleler). Hiraganayı biliyorsun.
+  Orta da geçildi: 3. aşama (günlük hayat, -masu fiilleri, sayılar).
+  Hepsi geçildi: 4.–5. aşama (geçmiş zaman, te-formu, N5 hazırlığı). Çok iyisin.
+
+
