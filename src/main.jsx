@@ -7,7 +7,7 @@ import "./styles.css";
 
 /* Eski sitedeki linkler (#tarih-1) yeni adrese (#/test/tarih-1) gitsin. */
 const h = location.hash;
-if (h && !h.startsWith("#/")) location.replace("#/test/" + h.slice(1));
+if (h && !h.startsWith("#/") && !/access_token|error=|type=/.test(h)) location.replace("#/test/" + h.slice(1));
 
 const t = localStorage.getItem("wdik-theme");
 if (t) document.documentElement.dataset.theme = t;

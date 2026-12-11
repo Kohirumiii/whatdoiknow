@@ -13,7 +13,7 @@ export default function Login() {
     e.preventDefault(); setBusy(true); setMsg("");
     const r = mode === "in"
       ? await sb.auth.signInWithPassword({ email: f.email.trim(), password: f.password })
-      : await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { name: f.name.trim() } } });
+      : await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { name: f.name.trim() }, emailRedirectTo: location.origin + location.pathname } });
     setBusy(false);
     if (r.error) setMsg(tr(r.error.message));
     else if (mode === "up" && !r.data.session) setMsg("Hesap açıldı. E-postana gelen onay linkine tıkla, sonra buradan giriş yap.");
