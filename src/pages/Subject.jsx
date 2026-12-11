@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { subjectOf, lastPlacement, placeName } from "../lib/quiz.js";
-import { QuizCard, Feed, TopicMap } from "./parts.jsx";
+import { QuizCard, Feed, TopicMap, TopicResources } from "./parts.jsx";
 import { useNavigate } from "react-router-dom";
 import { NoteList, newNote } from "./Notes.jsx";
 import { ResourceList, useResourceActions } from "./Resources.jsx";
@@ -25,6 +25,7 @@ export default function Subject() {
       </div>
       {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level)})</small></h2>
         <TopicMap pid={s.placement.id} wrong={lp.wrong} asked={lp.asked} attempts={attempts} uid={uid} /></>}
+      {s.placement && <><h2 className="sec">Konular ve kaynaklar</h2><TopicResources pid={s.placement.id} attempts={attempts} uid={uid} /></>}
       <h2 className="sec">Notlar</h2>
       <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} attempts={attempts} />
       <div className="next"><button className="ghost" onClick={() => newNote(ins, nav, "text", s.code)}>Bu derse not yaz</button><button className="ghost" onClick={() => newNote(ins, nav, "drawing", s.code)}>Bu derse çizim yap</button></div>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
-import { topicReport, ytSearch } from "../data/topics.js";
+import { topicReport, ytSearch, TOPICS } from "../data/topics.js";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
 
@@ -47,10 +47,11 @@ export function Feed({ items, profileOf, uid, attempts }) {
 const ST = { good: ["✓", "Biliyorsun"], some: ["◐", "Kısmen biliyorsun"], weak: ["✗", "Çalışman gerekiyor"] };
 function Links({ t, attempts, uid }) {
   const z = t.quiz && findQuiz(t.quiz), lock = z && lockedBy(attempts, uid, z);
+  const vids = t.videos?.length ? t.videos : t.video ? [{ t: t.video.t + " (YouTube araması)", url: ytSearch(t.video.q) }] : [];
   return <span className="tlinks">
-    {z && !lock && <Link to={"/test/" + z.id}>Test: {z.lesson}</Link>}
-    {t.read && (t.read.url ? <a href={t.read.url} target="_blank" rel="noreferrer">Oku: {t.read.t}</a> : <span>Oku: {t.read.t}</span>)}
-    {t.video && <a href={ytSearch(t.video.q)} target="_blank" rel="noreferrer">Video: {t.video.t}</a>}
+    {z && !lock && <Link to={"/test/" + z.id}>📝 Test: {z.lesson}</Link>}
+    {vids.map(v => <a key={v.url} href={v.url} target="_blank" rel="noreferrer">▶ {v.t}</a>)}
+    {(t.links || []).map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">📄 {l.t}</a>)}
   </span>;
 }
 export function TopicMap({ pid, wrong, asked, attempts, uid }) {
@@ -69,4 +70,10 @@ export function TopicMap({ pid, wrong, asked, attempts, uid }) {
       </ul>
     </div>
   );
+}
+
+/* Dersin bütün konuları ve kaynakları (seviye testi çözülmemiş olsa da görünür). */
+export function TopicResources({ pid, attempts, uid }) {
+  const ts = TOPICS[pid]; if (!ts) return null;
+  return <div className="tres">{ts.map(t => <details key={t.name}><summary>{t.name}</summary><Links t={t} attempts={attempts} uid={uid} /></details>)}</div>;
 }

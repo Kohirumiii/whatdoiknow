@@ -346,3 +346,6 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .t-good .tic { background: var(--ok); }
 .t-some .tic { background: #c08a2e; }
 .t-weak .tic { background: var(--bad); }
+.tres { display: grid; gap: 8px; }
+.tres details { background: var(--tint); border-radius: 12px; padding: 10px 14px; }
+.tres summary { cursor: pointer; font-weight: 600; }

@@ -214,3 +214,104 @@ export function topicReport(pid, wrong, asked) {
     return { ...t, ok, n, status };
   });
 }
+
+/* Her konu için seçilmiş videolar (v) ve okuma linkleri (a): makaleler ve ücretsiz açık kitaplar.
+   Sıra TOPICS'teki konu sırasıyla aynı. Linkler 2026-12-11'de web aramasıyla bulundu. */
+const Y = id => "https://www.youtube.com/watch?v=" + id;
+const W = (lang, page) => `https://${lang}.wikipedia.org/wiki/${page}`;
+const AC = p => "https://www.accountingcoach.com/" + p;
+const BC = p => "https://learnenglish.britishcouncil.org/" + p;
+const TF = p => "https://www.tofugu.com/" + p;
+const SEP = p => "https://plato.stanford.edu/entries/" + p + "/";
+const PA = OS("principles-financial-accounting");
+const EARLE = "https://opentextbc.ca/physicalgeology2ed/wp-content/uploads/sites/298/2019/08/";
+
+const RES = {
+  "seviye-muhasebe": [
+    { v: [["Assets, Liabilities & Equity: Made Easy!", Y("p1k6EKTQHbs")]], a: [["AccountingCoach: Accounting Basics", AC("accounting-basics/explanation")], ["OpenStax Principles of Accounting Vol. 1, Bölüm 1", PA]] },
+    { v: [["The Accounting Equation for Beginners", Y("56xscQ4viWE")]], a: [["Saylor: Accounting Equation", "https://learn.saylor.org/mod/page/view.php?id=59132"], ["OpenStax Principles of Accounting Vol. 1, Bölüm 2", PA]] },
+    { v: [["Debits & Credits: Explained in (Almost) 2 Minutes", Y("mJfalbgYwzI")]], a: [["AccountingCoach: Debits and Credits", AC("debits-and-credits/explanation")], ["OpenStax Principles of Accounting Vol. 1, Bölüm 3", PA]] },
+    { v: [["Adjusting Journal Entries. Explained.", Y("7AhGA5wJois")]], a: [["AccountingCoach: Adjusting Entries", AC("adjusting-entries/explanation")], ["OpenStax Principles of Accounting Vol. 1, Bölüm 4", PA]] },
+    { v: [["Closing Entries: Everything You Need To Know", Y("e1z2lpdQyGQ")]], a: [["Lumen: Closing Entries", "https://courses.lumenlearning.com/tc3-accounting1/chapter/closing-entries"], ["OpenStax Principles of Accounting Vol. 1, Bölüm 5", PA]] },
+  ],
+  "seviye-ingilizce": [
+    { v: [["BBC: Take a 'tenses tour' (6 Minute Grammar)", Y("FGQPFqqduec")]], a: [["British Council: Present tense", BC("grammar/english-grammar-reference/present-tense")], ["British Council: Talking about the past", BC("grammar/english-grammar-reference/talking-about-past")]] },
+    { v: [["BBC: Present perfect and past simple (6 Minute Grammar)", Y("jwmKjgwlMk8")]], a: [["British Council: Present perfect", BC("grammar/english-grammar-reference/present-perfect")], ["British Council: Perfect aspect", BC("grammar/english-grammar-reference/perfect-aspect")]] },
+    { v: [["All conditionals: 0, 1, 2, 3 and mixed", Y("PiBLQfNb8RQ")]], a: [["British Council: Verbs in 'if' clauses", BC("grammar/english-grammar-reference/verbs-time-clauses-if-clauses")]] },
+    { v: [["Passive voice lesson", Y("Qe6dHB0MC94")]], a: [["British Council: Passives", BC("free-resources/grammar/b1-b2/passives")], ["British Council: Reported speech", BC("free-resources/grammar/english-grammar-reference/reported-speech")]] },
+    { v: [["Gerund (-ing) or infinitive (to)", Y("D4QJ_irvoyw")]], a: [["British Council: Verbs followed by the infinitive", BC("english-grammar-reference/verbs-followed-by-the-infinitive")], ["British Council: Clause structure and verb patterns", BC("free-resources/grammar/english-grammar-reference/clause-structure-verb-patterns")]] },
+    { v: [["BBC: Learn 10 idiomatic English expressions", Y("WHCsOQvDkeQ")]], a: [] },
+    { v: [["Inversion after negative adverbs", Y("-Guv_qUFCOk")]], a: [["British Council: Inversion and conditionals", BC("free-resources/grammar/c1/inversion-conditionals")]] },
+  ],
+  "seviye-tarih": [
+    { v: [["Crash Course: The Agricultural Revolution", Y("Yocja_N5s1I")], ["Crash Course: Mesopotamia", Y("sohXPx_XZ6Y")]], a: [["Wikipedia: Neolithic Revolution", W("en", "Neolithic_Revolution")], ["OpenStax World History Vol. 1", OS("world-history-volume-1")]] },
+    { v: [["TRT: Göktürk (Orhun) Yazıtları belgeseli", Y("e_ZvZ5Hqi1g")], ["Malazgirt Savaşı", Y("sLwB74ERKOw")]], a: [["Vikipedi: Orhun Yazıtları", W("tr", "Orhun_Yazıtları")], ["Vikipedi: Malazgirt Muharebesi", W("tr", "Malazgirt_Meydan_Muharebesi")]] },
+    { v: [["Osmanlı İmparatorluğu tarihi: kuruluşundan yıkılışına", Y("czIS3zSrRao")]], a: [["Vikipedi: Tanzimat Fermanı", W("tr", "Tanzimat_Fermanı")], ["Vikipedi: Sevr Antlaşması", W("tr", "Sevr_Antlaşması")]] },
+    { v: [["Crash Course: The French Revolution", Y("lTTvKwCylFY")], ["Crash Course: Coal, Steam and the Industrial Revolution", Y("zhL5DCizj5c")]], a: [["Wikipedia: Industrial Revolution", W("en", "Industrial_Revolution")], ["OpenStax World History Vol. 2", OS("world-history-volume-2")]] },
+  ],
+  "seviye-matematik": [
+    { v: [["Khan Academy: Introduction to order of operations", Y("ClYdw4d4OmA")]], a: [["Khan Academy: Order of operations review", "https://www.khanacademy.org/math/cc-sixth-grade-math/x0267d782:cc-6th-exponents-and-order-of-operations/x0267d782:more-on-order-of-operations/a/order-of-operations-review"]] },
+    { v: [["Khan Academy: Finding a percentage", Y("FaDtge_vkbg")]], a: [["OpenStax Prealgebra 2e (kesirler, yüzdeler)", OS("prealgebra-2e")]] },
+    { v: [["Khan Academy: Linear equations 1", Y("bAerID24QJ0")]], a: [["Khan Academy: Algebra basics", "https://www.khanacademy.org/math/algebra-basics"], ["OpenStax Elementary Algebra 2e", OS("elementary-algebra-2e")]] },
+    { v: [["Khan Academy: Introduction to the Pythagorean theorem", Y("s9t7rNhaBp8")], ["Khan Academy: Intro to slope", Y("ggglhtB3qNk")]], a: [["Khan Academy: Pythagorean theorem", "https://www.khanacademy.org/math/geometry/hs-geo-trig/hs-geo-pythagorean-theorem/v/pythagorean-theorem"]] },
+    { v: [["Khan Academy: Probability of a sum on dice", Y("ApBl8pb0xwM")], ["Khan Academy: Statistics, the average", Y("uhxtUt_-GyM")]], a: [["OpenStax Introductory Statistics 2e", OS("introductory-statistics-2e")]] },
+  ],
+  "seviye-jeoloji": [
+    { v: [["Earth's layers: structure of the Earth explained", Y("-rrQuSJq66s")]], a: [["Physical Geology (Earle), Bölüm 9: Earth's Interior (PDF)", EARLE + "Physical-Geology-2nd-Edition-Chapter-9-Earths-Interior.pdf"]] },
+    { v: [["Rock cycle and 3 types of rocks", Y("_1Ru_JkB5cw")]], a: [["Physical Geology (Earle), Bölüm 3: Igneous Rocks (PDF)", EARLE + "Physical-Geology-2nd-Edition-Chapter-3-Intrusive-Igneous-Rocks.pdf"]] },
+    { v: [["Prof. Dr. İhsan Ketin'in anlatımıyla deprem (1986)", Y("UDr-lmHA2pc")], ["Kuzey Anadolu Fay Hattı", Y("iJ2CWn8tlkI")]], a: [["Physical Geology (Earle), Bölüm 10: Plate Tectonics (PDF)", EARLE + "Physical-Geology-2nd-Ed-Chapter-10-Plate-Tectonics.pdf"]] },
+    { v: [["Absolute dating: radiometric dating", Y("FXn1kaNHBEg")]], a: [["Physical Geology (Earle), bütün kitap", "https://opentextbc.ca/physicalgeology2ed/"]] },
+  ],
+  "seviye-finans": [
+    { v: [["The 50/30/20 budget rule, explained simply", Y("RCQPEIFY_-A")]], a: [["OpenStax Principles of Finance", OS("principles-finance")]] },
+    { v: [["Khan Academy: Compound interest introduction", Y("Rm6UdfRs3gw")], ["Real rate of return explained", Y("Kz58FvLo-SI")]], a: [["Wikipedia: Compound interest", W("en", "Compound_interest")], ["Wikipedia: Real interest rate", W("en", "Real_interest_rate")]] },
+    { v: [["Index funds for beginners", Y("DZbH_PD-GBc")]], a: [["Wikipedia: Index fund", W("en", "Index_fund")], ["Wikipedia: Diversification (finance)", W("en", "Diversification_(finance)")]] },
+  ],
+  "seviye-biyoloji": [
+    { v: [["Crash Course: A tour of the cell", Y("jsDxw63QqK0")]], a: [["Khan Academy: Cell parts and functions", "https://www.khanacademy.org/science/ms-biology/x0c5bb03129646fd6:cells-and-organisms/x0c5bb03129646fd6:cell-parts-and-functions/a/cell-parts-and-functions-tx-8th"], ["OpenStax Biology 2e", OS("biology-2e")]] },
+    { v: [["TED-Ed: How do vaccines work?", Y("rb7TVW77ZCs")]], a: [["Wikipedia: Vaccine", W("en", "Vaccine")]] },
+    { v: [["Crash Course: Photosynthesis", Y("sQK3Yr4Sc_k")], ["Crash Course: Ecosystem ecology", Y("Jh4UsA2see0")]], a: [["OpenStax Biology 2e, Bölüm 8", OS("biology-2e")]] },
+    { v: [["Crash Course: DNA structure and replication", Y("8kK2zwjRV0M")], ["Crash Course: Natural selection", Y("aTftyFboC_M")]], a: [["OpenStax Biology 2e", OS("biology-2e")]] },
+  ],
+  "seviye-inanclar": [
+    { v: [["Crash Course: Buddha and Ashoka", Y("8Nn5uqE3C9w")]], a: [["Wikipedia: Four Noble Truths", W("en", "Four_Noble_Truths")], ["Vikipedi: Tengricilik", W("tr", "Tengricilik")]] },
+    { v: [["The Socratic method", Y("_VTdup6dQI0")], ["What is Stoicism? A 3-minute crash course", Y("VQ4LCfPQxmc")]], a: [["Stanford Encyclopedia: Stoicism", SEP("stoicism")], ["Stanford Encyclopedia: Ancient Ethical Theory", SEP("ethics-ancient")]] },
+    { v: [["Crash Course Philosophy: Existentialism", Y("YaDvRdLMkHs")], ["Crash Course Philosophy: Kant & categorical imperatives", Y("8bIys6JoEDw")]], a: [["Stanford Encyclopedia: Existentialism", SEP("existentialism")], ["Stanford Encyclopedia: Kant's Moral Philosophy", SEP("kant-moral")]] },
+  ],
+  "seviye-iktisat": [
+    { v: [["Crash Course Economics #1: Intro", Y("3ez10ADR_gM")]], a: [["Wikipedia: Opportunity cost", W("en", "Opportunity_cost")], ["OpenStax Principles of Economics 3e", OS("principles-economics-3e")]] },
+    { v: [["Crash Course Economics: Supply and demand", Y("g9aDizJpd_s")]], a: [["Wikipedia: Price elasticity of demand", W("en", "Price_elasticity_of_demand")]] },
+    { v: [["Crash Course Economics: Macroeconomics", Y("d8uTB5XorBw")], ["Crash Course Economics: Recession, hyperinflation, stagflation", Y("BHw4NStQsT8")]], a: [["Wikipedia: Gross domestic product", W("en", "Gross_domestic_product")]] },
+    { v: [["Crash Course Economics: Specialization and trade", Y("NI9TLDIPVcs")], ["Crash Course Economics: Economic schools of thought", Y("tZvjh1dxz08")]], a: [["Wikipedia: Comparative advantage", W("en", "Comparative_advantage")]] },
+  ],
+  "seviye-latince": [
+    { v: [["Latin pronunciation guide (Classical Latin)", Y("7NN30fapfBU")]], a: [["Wikipedia: Latin phonology and orthography", W("en", "Latin_phonology_and_orthography")]] },
+    { v: [["Present forms of sum, esse", Y("7DnNjSrb9Oc")]], a: [["Wikibooks: Latin Lesson 3, Present Verbs", "https://en.wikibooks.org/wiki/Latin/Lesson_3-Present_Verbs"]] },
+    { v: [["First declension nouns", Y("G19gamTxqBI")]], a: [["Wikipedia: Latin declension", W("en", "Latin_declension")]] },
+    { v: [["The perfect tense in Latin", Y("pG_esKTnEhE")]], a: [["Wikibooks: Latin Lesson 5, Perfect Indicative", "https://en.wikibooks.org/wiki/Latin/Lesson_5-Perfect_Indicative"]] },
+  ],
+  "seviye-turkce": [
+    { v: [["Ek ve bağlaç olan de'nin yazımı", Y("bdrVJFEcjuc")], ["Bağlaç olan ki ve ek olan ki'nin yazımı", Y("MmL6X_5rJ6k")]], a: [["TDK: Bağlaç olan da, de'nin yazılışı", "https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/"], ["TDK: Bağlaç olan ki'nin yazılışı", "https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-kinin-yazilisi/"]] },
+    { v: [["Atasözü ve deyimler, ayrıntılı konu anlatımı", Y("3xquuDyVZic")]], a: [["TDK Güncel Türkçe Sözlük", "https://sozluk.gov.tr/"]] },
+    { v: [["Anlatım bozuklukları (konu anlatımı ve örnek metinler)", Y("r6msgIIafuA")]], a: [["TDK: Noktalama işaretleri", "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/"]] },
+    { v: [["Fiilimsiler: isim-fiil, sıfat-fiil, zarf-fiil", Y("JPP4w9nWu_M")]], a: [["Vikipedi: Fiilimsi", W("tr", "Fiilimsi")]] },
+    { v: [["Huzur romanı analizi", Y("yP14mv2UXBc")], ["Tutunamayanlar roman incelemesi", Y("9FEylNqrOMM")]], a: [["Vikipedi: Huzur (roman)", W("tr", "Huzur_(roman)")]] },
+  ],
+  "seviye-osmanlica": [
+    { v: [["Osmanlıca Dersi 1: Harflerin tanıtımı ve ses karşılıkları", Y("kp1EaQS5vgU")]], a: [] },
+    { v: [["Osmanlıca Dersleri (Türkçe Unsurlar) 01", Y("uFkcw1l9Teo")]], a: [] },
+    { v: [["Farsçada tamlamalar", Y("4ctxnHpz74s")], ["Arapça tamlamalar", Y("rnWar4sKAv8")]], a: [] },
+  ],
+  "seviye-japonca": [
+    { v: [["Learn all hiragana in 1 hour", Y("6p9Il_j0zjc")]], a: [["Tofugu: Learn Hiragana", TF("japanese/learn-hiragana/")]] },
+    { v: [["Japanese self introduction and greetings", Y("UjyFct0WXsU")]], a: [["Tofugu: Jikoshoukai, how to introduce yourself", TF("japanese/jikoshoukai/")]] },
+    { v: [["Wa, mo, ka, no particles (JLPT N5)", Y("_Hkvm-CbRL0")]], a: [["Tofugu: Particle は (topic marker)", TF("japanese-grammar/particle-wa/")]] },
+    { v: [["Past tense and past negative of masu verbs", Y("L6UU-AYJuVI")]], a: [["Tofugu: 〜ます polite form", TF("japanese-grammar/masu/")]] },
+    { v: [["Learn 117 basic kanji for JLPT N5", Y("HQCkq4rIv-E")]], a: [["Tofugu: How should you learn kanji?", TF("japanese/how-to-learn-kanji/")]] },
+  ],
+};
+for (const [pid, list] of Object.entries(RES)) list.forEach((r, i) => {
+  const t = TOPICS[pid]?.[i]; if (!t) return;
+  t.videos = r.v.map(([t, url]) => ({ t, url }));
+  t.links = r.a.map(([t, url]) => ({ t, url }));
+});
