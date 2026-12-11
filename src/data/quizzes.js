@@ -1,3 +1,4 @@
+import { JAPANESE } from "./japanese.js";
 import { ACCT1A } from "./acct1a.js";
 /* What do I know?: tüm sorular burada.
    Yeni test eklemek için listeye bir nesne daha ekle:
@@ -103,5 +104,6 @@ export const QUIZZES = [
 {q:"Which word makes a question, like Turkish \"mi?\"",ok:"ka",no:["wa","desu","san"],why:"Gakusei desu ka? = Öğrenci misin?"},
 {q:"The letter は is normally read \"ha\". But in わたしは (watashi wa), as the topic marker, how do you read it?",ok:"wa",no:["ha","ba","a"],why:"It is written は but said wa."},
 {q:"Can you use -san after your own name?",ok:"No, never",no:["Yes, always","Only with friends","Only in writing"],why:"-san is only for other people."},
-{q:"ねこ means…",ok:"cat",no:["water","student","book"],why:"neko = kedi. みず (mizu) = water."}]}
+{q:"ねこ means…",ok:"cat",no:["water","student","book"],why:"neko = kedi. みず (mizu) = water."}]},
+...JAPANESE,
 ];
