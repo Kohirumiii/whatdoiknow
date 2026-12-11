@@ -1,3 +1,4 @@
+import { QT } from "../data/qt.js";
 /* Test kuralları: karıştırma, kilit (%70), seviye testi (%60 / seviye). */
 import { QUIZZES } from "../data/quizzes.js";
 import { PLACEMENT } from "../data/placement.js";
@@ -11,7 +12,7 @@ export const lvName = n => LV[n] || "Seviye " + n;
 export const placeName = n => ["Başlangıç", "Orta", "İleri", "İleri+"][n] || "Başlangıç";
 
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
+export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, qt: QT[z.id + ":" + k], opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
 
 /* Dersler: kodu ve adıyla, testleri sırasıyla. */
 const num = id => +(id.match(/(\d+)$/) || [0, 0])[1];

@@ -349,3 +349,5 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .tres { display: grid; gap: 8px; }
 .tres details { background: var(--tint); border-radius: 12px; padding: 10px 14px; }
 .tres summary { cursor: pointer; font-weight: 600; }
+
+.qt{display:block;font-size:.8em;font-weight:400;color:var(--soft);margin-top:6px;line-height:1.35}

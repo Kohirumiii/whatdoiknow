@@ -168,7 +168,7 @@ export default function Quiz() {
           </div>
           <div className="review">
             {st.items.map((it, k) => { const pk = st.picks[k], good = pk === it.a, dir = it.ar ? "auto" : undefined;
-              return <div key={k} className={"rv" + (good ? "" : " bad")}><p dir={dir}>{k + 1}. {it.q}</p>
+              return <div key={k} className={"rv" + (good ? "" : " bad")}><p dir={dir}>{k + 1}. {it.q}{it.qt && <small className="qt">{it.qt}</small>}</p>
                 <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">Senin cevabın: {it.opts[pk]}</span><br /><span className="c">Doğru: {it.opts[it.a]}</span></>}<br />{it.why}</div></div>; })}
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function Quiz() {
       <div className="lay" style={{ "--sc": subjectColor(st.z.code) }}>
         <section aria-live="polite" ref={secRef}>
           <div className="qno">Soru {st.i + 1} / {n}{st.z.id === "karisik" || st.z.id === "tekrar" ? " · " + it.src : ""}</div>
-          <p className="q" dir={dir}><bdi>{it.q}</bdi></p>
+          <p className="q" dir={dir}><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
           <div className="opts">
             {it.opts.map((o, j) => {
               let c = "opt";
