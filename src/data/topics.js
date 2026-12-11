@@ -6,21 +6,16 @@ const OS = slug => "https://openstax.org/details/books/" + slug;
 
 export const TOPICS = {
   "seviye-muhasebe": [
-    { name: "Temel kavramlar: varlık, borç, gelir, gider", qs: [0, 1, 2, 3, 4], quiz: "muhasebe-1",
-      read: { t: "OpenStax Principles of Accounting Vol. 1, Bölüm 1 (Role of Accounting in Society)", url: OS("principles-financial-accounting") },
-      video: { t: "Accounting basics (Accounting Stuff kanalı)", q: "Accounting Stuff accounting basics explained" } },
-    { name: "Muhasebe denklemi ve finansal tablolar", qs: [5, 8, 9], quiz: "muhasebe-2",
-      read: { t: "OpenStax Principles of Accounting Vol. 1, Bölüm 2 (Introduction to Financial Statements)", url: OS("principles-financial-accounting") },
-      video: { t: "Accounting equation ve finansal tablolar", q: "accounting equation financial statements explained" } },
-    { name: "Borç-alacak (debit/credit) ve kayıtların etkisi", qs: [6, 7], quiz: "muhasebe-3",
-      read: { t: "OpenStax Principles of Accounting Vol. 1, Bölüm 3 (Analyzing and Recording Transactions)", url: OS("principles-financial-accounting") },
-      video: { t: "Debits and credits", q: "debits and credits explained journal entries" } },
-    { name: "Dönem sonu düzeltme kayıtları", qs: [10, 11, 12, 13], quiz: "muhasebe-4",
-      read: { t: "OpenStax Principles of Accounting Vol. 1, Bölüm 4 (The Adjustment Process)", url: OS("principles-financial-accounting") },
-      video: { t: "Adjusting entries", q: "adjusting entries accruals deferrals explained" } },
-    { name: "Kapanış kayıtları ve dönemi bitirme", qs: [14],
-      read: { t: "OpenStax Principles of Accounting Vol. 1, Bölüm 5 (Completing the Accounting Cycle)", url: OS("principles-financial-accounting") },
-      video: { t: "Closing entries", q: "closing entries accounting cycle explained" } },
+    { name: "Ch. 1–2: işlemler, T-hesaplar, temel tablolar", qs: [0, 1, 2], quiz: "acct-1" },
+    { name: "Ch. 3: düzeltme kayıtları (adjusting entries)", qs: [3, 4, 5], quiz: "acct-2" },
+    { name: "Ch. 4: stok alım ve satımı (FOB, indirimler)", qs: [6, 7], quiz: "acct-3" },
+    { name: "Ch. 5: stok maliyeti (FIFO, LIFO, ortalama)", qs: [8, 9], quiz: "acct-4" },
+    { name: "Ch. 6–7: nakit (banka mutabakatı) ve alacaklar", qs: [10, 11], quiz: "acct-5" },
+    { name: "Ch. 8: duran varlıklar ve amortisman", qs: [12, 13], quiz: "acct-6" },
+    { name: "Ch. 9: kısa vadeli borçlar, garanti, şarta bağlı borçlar", qs: [14, 15], quiz: "acct-7" },
+    { name: "Ch. 10: bonolar (discount, premium)", qs: [16, 17], quiz: "acct-8" },
+    { name: "Ch. 11: özkaynak, temettü, bölünme, geri alınan hisseler", qs: [18, 19], quiz: "acct-9" },
+    { name: "Ch. 12: nakit akış tablosu (indirect)", qs: [20, 21], quiz: "acct-10" },
   ],
   "seviye-ingilizce": [
     { name: "Temel yapılar: be, present simple, past simple, karşılaştırma", qs: [0, 1, 2, 3, 4, 5], quiz: "ingilizce-1",
@@ -226,13 +221,20 @@ const SEP = p => "https://plato.stanford.edu/entries/" + p + "/";
 const PA = OS("principles-financial-accounting");
 const EARLE = "https://opentextbc.ca/physicalgeology2ed/wp-content/uploads/sites/298/2019/08/";
 
+const HV = (ch, id) => ["Dersin kendi videosu: " + ch + " paketi", "https://youtu.be/" + id];
+
 const RES = {
   "seviye-muhasebe": [
-    { v: [["Assets, Liabilities & Equity: Made Easy!", Y("p1k6EKTQHbs")]], a: [["AccountingCoach: Accounting Basics", AC("accounting-basics/explanation")], ["OpenStax Principles of Accounting Vol. 1, Bölüm 1", PA]] },
-    { v: [["The Accounting Equation for Beginners", Y("56xscQ4viWE")]], a: [["Saylor: Accounting Equation", "https://learn.saylor.org/mod/page/view.php?id=59132"], ["OpenStax Principles of Accounting Vol. 1, Bölüm 2", PA]] },
-    { v: [["Debits & Credits: Explained in (Almost) 2 Minutes", Y("mJfalbgYwzI")]], a: [["AccountingCoach: Debits and Credits", AC("debits-and-credits/explanation")], ["OpenStax Principles of Accounting Vol. 1, Bölüm 3", PA]] },
-    { v: [["Adjusting Journal Entries. Explained.", Y("7AhGA5wJois")]], a: [["AccountingCoach: Adjusting Entries", AC("adjusting-entries/explanation")], ["OpenStax Principles of Accounting Vol. 1, Bölüm 4", PA]] },
-    { v: [["Closing Entries: Everything You Need To Know", Y("e1z2lpdQyGQ")]], a: [["Lumen: Closing Entries", "https://courses.lumenlearning.com/tc3-accounting1/chapter/closing-entries"], ["OpenStax Principles of Accounting Vol. 1, Bölüm 5", PA]] },
+    { v: [HV("Ch. 1–2", "WEJd8FTYzIs"), ["Assets, Liabilities & Equity: Made Easy!", Y("p1k6EKTQHbs")], ["Debits & Credits: Explained in (Almost) 2 Minutes", Y("mJfalbgYwzI")], ["Closing Entries: Everything You Need To Know", Y("e1z2lpdQyGQ")]], a: [["AccountingCoach: Debits and Credits", AC("debits-and-credits/explanation")], ["AccountingCoach: Accounting Basics", AC("accounting-basics/explanation")]] },
+    { v: [HV("Ch. 3", "qpApQ0B5gAQ"), ["Adjusting Journal Entries. Explained.", Y("7AhGA5wJois")]], a: [["AccountingCoach: Adjusting Entries", AC("adjusting-entries/explanation")]] },
+    { v: [HV("Ch. 4", "xJeK742rvN4")], a: [["OpenStax Principles of Accounting Vol. 1 (merchandising)", PA]] },
+    { v: [HV("Ch. 5", "j4L3dSdtaN0")], a: [["OpenStax Principles of Accounting Vol. 1 (inventory)", PA]] },
+    { v: [HV("Ch. 6–7", "c0pFhQBGeNg")], a: [["OpenStax Principles of Accounting Vol. 1 (receivables)", PA]] },
+    { v: [HV("Ch. 8", "Ojw_b6nLSHM")], a: [["OpenStax Principles of Accounting Vol. 1 (long-term assets)", PA]] },
+    { v: [HV("Ch. 9", "y2qOg-mhAHw")], a: [["OpenStax Principles of Accounting Vol. 1 (current liabilities)", PA]] },
+    { v: [HV("Ch. 10", "4bTlYkx6Zb0")], a: [["OpenStax Principles of Accounting Vol. 1 (long-term liabilities)", PA]] },
+    { v: [HV("Ch. 11", "x1WuQ5Dr4f4")], a: [["OpenStax Principles of Accounting Vol. 1 (corporation accounting)", PA]] },
+    { v: [HV("Ch. 12", "2LugXxKi8ek")], a: [["OpenStax Principles of Accounting Vol. 1 (statement of cash flows)", PA]] },
   ],
   "seviye-ingilizce": [
     { v: [["BBC: Take a 'tenses tour' (6 Minute Grammar)", Y("FGQPFqqduec")]], a: [["British Council: Present tense", BC("grammar/english-grammar-reference/present-tense")], ["British Council: Talking about the past", BC("grammar/english-grammar-reference/talking-about-past")]] },
