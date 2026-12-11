@@ -160,3 +160,99 @@ end $$;
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on all tables in schema public to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
+
+-- =====================================================================
+-- 3-5. aşama: Notlar, çizimler, kaynaklar, PDF üstü çizimler
+-- =====================================================================
+
+-- Notlar. kind: text (yazı) | drawing (çizim). shared=false ise sadece yazan görür.
+create table if not exists public.notes (
+  id bigint generated always as identity primary key,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  subject text not null default '',
+  kind text not null default 'text' check (kind in ('text', 'drawing')),
+  title text not null default '',
+  body jsonb not null default '{}',
+  shared boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Kaynaklar. kind: book | video | link | pdf. PDF dosyası gizli "pdfs" deposunda durur.
+create table if not exists public.resources (
+  id bigint generated always as identity primary key,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  subject text not null default '',
+  kind text not null default 'link' check (kind in ('book', 'video', 'link', 'pdf')),
+  title text not null check (char_length(title) between 1 and 200),
+  url text not null default '',
+  note text not null default '',
+  file_path text not null default '',
+  status text not null default 'todo' check (status in ('todo', 'doing', 'done')),
+  created_at timestamptz not null default now()
+);
+
+-- PDF sayfalarının üstüne çizilen kalem izleri: kişi başına, sayfa başına bir satır.
+create table if not exists public.annotations (
+  id bigint generated always as identity primary key,
+  resource_id bigint not null references public.resources(id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  page int not null,
+  strokes jsonb not null default '[]',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (resource_id, user_id, page)
+);
+
+alter table public.notes enable row level security;
+alter table public.resources enable row level security;
+alter table public.annotations enable row level security;
+
+drop policy if exists "not okur" on public.notes;
+create policy "not okur" on public.notes for select to authenticated using (shared or created_by = auth.uid());
+drop policy if exists "not ekler" on public.notes;
+create policy "not ekler" on public.notes for insert to authenticated with check (created_by = auth.uid());
+drop policy if exists "not düzenler" on public.notes;
+create policy "not düzenler" on public.notes for update to authenticated using (shared or created_by = auth.uid()) with check (shared or created_by = auth.uid());
+drop policy if exists "not siler" on public.notes;
+create policy "not siler" on public.notes for delete to authenticated using (created_by = auth.uid());
+
+drop policy if exists "kaynak okur" on public.resources;
+create policy "kaynak okur" on public.resources for select to authenticated using (true);
+drop policy if exists "kaynak ekler" on public.resources;
+create policy "kaynak ekler" on public.resources for insert to authenticated with check (created_by = auth.uid());
+drop policy if exists "kaynak düzenler" on public.resources;
+create policy "kaynak düzenler" on public.resources for update to authenticated using (true) with check (true);
+drop policy if exists "kaynak siler" on public.resources;
+create policy "kaynak siler" on public.resources for delete to authenticated using (created_by = auth.uid());
+
+drop policy if exists "iz okur" on public.annotations;
+create policy "iz okur" on public.annotations for select to authenticated using (true);
+drop policy if exists "iz ekler" on public.annotations;
+create policy "iz ekler" on public.annotations for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "iz düzenler" on public.annotations;
+create policy "iz düzenler" on public.annotations for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "iz siler" on public.annotations;
+create policy "iz siler" on public.annotations for delete to authenticated using (user_id = auth.uid());
+
+do $$ declare t text; begin
+  foreach t in array array['notes', 'resources', 'annotations'] loop
+    begin execute format('alter publication supabase_realtime add table public.%I', t);
+    exception when duplicate_object then null; end;
+  end loop;
+end $$;
+
+-- PDF deposu: gizli. Sadece giriş yapan ikiniz okuyup yükleyebilirsiniz. Dosya başına en fazla 50 MB.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('pdfs', 'pdfs', false, 52428800, array['application/pdf'])
+on conflict (id) do nothing;
+
+drop policy if exists "pdf okur" on storage.objects;
+create policy "pdf okur" on storage.objects for select to authenticated using (bucket_id = 'pdfs');
+drop policy if exists "pdf yükler" on storage.objects;
+create policy "pdf yükler" on storage.objects for insert to authenticated with check (bucket_id = 'pdfs' and owner = auth.uid());
+drop policy if exists "pdf siler" on storage.objects;
+create policy "pdf siler" on storage.objects for delete to authenticated using (bucket_id = 'pdfs' and owner = auth.uid());
+
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;

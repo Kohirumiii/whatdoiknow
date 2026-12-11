@@ -1,8 +1,8 @@
 /* Uygulamanın ortak durumu: oturum, profiller, test denemeleri. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { REMOTE, sb, LOCAL_USER, listAttempts, addAttempt, watchAttempts, listProfiles, saveProfile, listTable, insertRow, deleteRow, watchTable } from "./lib/db.js";
+import { REMOTE, sb, LOCAL_USER, listAttempts, addAttempt, watchAttempts, listProfiles, saveProfile, listTable, insertRow, deleteRow, watchTable, updateRow } from "./lib/db.js";
 
-export const TABLES = ["goals", "checks", "penalties", "rewards", "ledger"];
+export const TABLES = ["goals", "checks", "penalties", "rewards", "ledger", "notes", "resources", "annotations"];
 const EMPTY = Object.fromEntries(TABLES.map(t => [t, []]));
 
 const Ctx = createContext(null);
@@ -56,6 +56,14 @@ export function DataProvider({ children }) {
     setTables(s => ({ ...s, [t]: s[t].filter(x => x.id !== id) }));
   }, []);
 
+  const upd = useCallback(async (t, id, patch) => {
+    const r = await updateRow(t, id, patch);
+    if (r) setTables(s => ({ ...s, [t]: s[t].map(x => x.id === id ? { ...x, ...r } : x) }));
+    return r;
+  }, []);
+  /* Sunucudan gelen bir satırı yerel listeye koy (örneğin upsert sonrası) */
+  const put = useCallback((t, row) => setTables(s => ({ ...s, [t]: s[t].some(x => x.id === row.id) ? s[t].map(x => x.id === row.id ? row : x) : [...s[t], row] })), []);
+
   const updateMe = useCallback(async patch => {
     const row = await saveProfile(uid, patch);
     setProfiles(ps => ps.some(p => p.id === row.id) ? ps.map(p => p.id === row.id ? { ...p, ...row } : p) : [...ps, row]);
@@ -66,9 +74,9 @@ export function DataProvider({ children }) {
     const partner = profiles.find(p => p.id !== uid) || null;
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, tables, ins, del, status, errText, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
-  }, [session, uid, profiles, attempts, tables, ins, del, status, errText, add, updateMe, reload]);
+  }, [session, uid, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

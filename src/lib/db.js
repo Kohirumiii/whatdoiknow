@@ -2,7 +2,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_URL, SUPABASE_KEY } from "../config.js";
 
-export const REMOTE = !!(SUPABASE_URL && SUPABASE_KEY);
+export const REMOTE = !!(SUPABASE_URL && SUPABASE_KEY) && !import.meta.env.VITE_LOCAL; /* VITE_LOCAL=1: test için deneme modu */
 export const sb = REMOTE ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
 const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
@@ -79,3 +79,45 @@ export function watchTable(table, cb) {
   const ch = sb.channel("t-" + table).on("postgres_changes", { event: "*", schema: "public", table }, () => cb()).subscribe();
   return () => { sb.removeChannel(ch); };
 }
+
+export async function updateRow(table, id, patch) {
+  if (!sb) {
+    const rows = get(T(table), []).map(r => r.id === id ? { ...r, ...patch } : r);
+    set(T(table), rows);
+    return rows.find(r => r.id === id);
+  }
+  const { data, error } = await sb.from(table).update(patch).eq("id", id).select().single();
+  if (error) throw error;
+  return data;
+}
+
+/* Kalem izleri: (kaynak, kişi, sayfa) başına tek satır */
+export async function saveStrokes(resource_id, user_id, page, strokes) {
+  if (!sb) {
+    const all = get(T("annotations"), []), i = all.findIndex(a => a.resource_id === resource_id && a.page === page);
+    const row = { id: i >= 0 ? all[i].id : Date.now(), resource_id, user_id: "local", page, strokes, updated_at: new Date().toISOString() };
+    if (i >= 0) all[i] = row; else all.push(row);
+    set(T("annotations"), all); return row;
+  }
+  const { data, error } = await sb.from("annotations").upsert({ resource_id, user_id, page, strokes, updated_at: new Date().toISOString() }, { onConflict: "resource_id,user_id,page" }).select().single();
+  if (error) throw error;
+  return data;
+}
+
+/* PDF deposu (gizli) */
+const localPdfs = new Map(); /* deneme modu: PDF sadece bu oturumda açılır */
+export async function uploadPdf(file, uid) {
+  if (!sb) { const path = "local/" + Date.now(); localPdfs.set(path, URL.createObjectURL(file)); return path; }
+  const safe = file.name.normalize("NFKD").replace(/[^\w.-]+/g, "_").slice(-80);
+  const path = `${uid}/${Date.now()}-${safe}`;
+  const { error } = await sb.storage.from("pdfs").upload(path, file, { contentType: "application/pdf", upsert: false });
+  if (error) throw error;
+  return path;
+}
+export async function pdfUrl(path) {
+  if (!sb) { const u = localPdfs.get(path); if (!u) throw new Error("Deneme modunda PDF sadece yüklendiği oturumda açılır."); return u; }
+  const { data, error } = await sb.storage.from("pdfs").createSignedUrl(path, 3600);
+  if (error) throw error;
+  return data.signedUrl;
+}
+export async function removePdf(path) { if (sb && path) await sb.storage.from("pdfs").remove([path]); }
