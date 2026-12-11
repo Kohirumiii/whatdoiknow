@@ -1,0 +1,74 @@
+/* Test kuralları: karıştırma, kilit (%70), seviye testi (%60 / seviye). */
+import { QUIZZES } from "../data/quizzes.js";
+import { PLACEMENT } from "../data/placement.js";
+export { QUIZZES, PLACEMENT };
+
+export const PASS = 0.7;
+export const PLACE_PASS = 0.6;
+export const L = "ABCD";
+const LV = { 1: "Başlangıç", 2: "Orta", 3: "İleri" };
+export const lvName = n => LV[n] || "Seviye " + n;
+export const placeName = n => ["Başlangıç", "Orta", "İleri", "İleri+"][n] || "Başlangıç";
+
+export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
+
+/* Dersler: kodu ve adıyla, testleri sırasıyla. */
+const num = id => +(id.match(/(\d+)$/) || [0, 0])[1];
+export const SUBJECTS = (() => {
+  const m = new Map();
+  for (const z of [...PLACEMENT, ...QUIZZES]) if (!m.has(z.code)) m.set(z.code, { code: z.code, name: z.subject });
+  return [...m.values()].map(s => ({
+    ...s,
+    placement: PLACEMENT.find(p => p.code === s.code) || null,
+    quizzes: QUIZZES.filter(z => z.code === s.code).sort((a, b) => (a.level || 1) - (b.level || 1) || num(a.id) - num(b.id)),
+  }));
+})();
+export const subjectOf = code => SUBJECTS.find(s => s.code === code);
+export const findQuiz = id => PLACEMENT.find(z => z.id === id) || QUIZZES.find(z => z.id === id) || null;
+
+export const pct = r => r.score / r.total;
+export const passed = (attempts, uid, id) => attempts.some(r => r.user_id === uid && r.quiz === id && !r.part && pct(r) >= PASS);
+export const near = (z, d) => { const c = subjectOf(z.code)?.quizzes || [], k = c.indexOf(z); return k < 0 ? null : c[k + d] || null; };
+export const lockedBy = (attempts, uid, z) => { if (z.start) return null; const p = near(z, -1); return p && !passed(attempts, uid, p.id) ? p : null; };
+export const bestOf = (attempts, uid, id) => attempts.filter(r => r.user_id === uid && r.quiz === id && !r.part).reduce((b, r) => !b || pct(r) > pct(b) ? r : b, null);
+export const lastPlacement = (attempts, uid, id) => attempts.find(r => r.user_id === uid && r.quiz === id && !r.part) || null;
+
+export function placementResult(items, picks) {
+  const by = {};
+  items.forEach((it, k) => { const b = by[it.lv] = by[it.lv] || { n: 0, ok: 0 }; b.n++; if (picks[k] === it.a) b.ok++; });
+  const lvs = Object.keys(by).map(Number).sort((a, b) => a - b);
+  let reached = 0;
+  for (const l of lvs) { if (by[l].ok / by[l].n >= PLACE_PASS) reached = l; else break; }
+  return { by, lvs, reached };
+}
+
+/* Gün hesabı: yerel saatle "2026-12-11". */
+export const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+export function streak(attempts, uid) {
+  const days = new Set(attempts.filter(r => r.user_id === uid).map(r => dayKey(r.created_at)));
+  const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+export const fmt = t => { const d = new Date(t); return d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); };
+
+/* Yanlışların tekrarı: bir sorunun SON cevabı yanlışsa listede kalır, doğru yapılınca çıkar. */
+export function questionOf(qi) {
+  const i = qi.lastIndexOf(":"), z = findQuiz(qi.slice(0, i)), q = z?.qs[+qi.slice(i + 1)];
+  return q ? { z, q, k: +qi.slice(i + 1) } : null;
+}
+export function wrongIds(attempts, uid) {
+  const last = new Map();
+  const rows = attempts.filter(r => r.user_id === uid).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+  for (const r of rows) {
+    const wrong = new Set(r.wrong || []);
+    let asked = r.asked && r.asked.length ? r.asked : null;
+    if (!asked && !r.part) { const z = findQuiz(r.quiz); asked = z ? z.qs.map((_, k) => r.quiz + ":" + k) : []; }
+    for (const q of asked || []) last.set(q, wrong.has(q));
+    for (const q of wrong) last.set(q, true);
+  }
+  return [...last].filter(([q, w]) => w && questionOf(q)).map(([q]) => q);
+}

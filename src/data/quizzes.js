@@ -3,7 +3,7 @@
    {id:"tarih-2", code:"TA", subject:"Dünya tarihi", level:1, lesson:"Ders 2", title:"...", doc:"(isteğe bağlı link)",
     qs:[ {q:"Soru", ok:"Doğru cevap", no:["Yanlış 1","Yanlış 2","Yanlış 3"], why:"Kısa açıklama"} ]}
    level = seviye (1 = başlangıç, 2 = orta, 3 = ileri). id her test için farklı olmalı. */
-window.QUIZZES=[
+export const QUIZZES = [
 {id:"ingilizce-1",code:"EN",subject:"İngilizce",level:1,lesson:"Ders 1",title:"Small mistakes that make a big difference",doc:"https://claude.ai/artifact/PhJ4pmMkFgjgzjdLXxdGTn",qs:[
 {q:"Which sentence is correct in writing?",ok:"I want to improve myself.",no:["I wanna improve myself.","I want improve myself.","I wanna to improve myself."],why:"\"Wanna\" is spoken English. In writing, use \"want to\"."},
 {q:"I want to be ___ intellectual person.",ok:"an",no:["a","the","—"],why:"Use \"an\" before a vowel sound: an intellectual, an idea, an apple."},

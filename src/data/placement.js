@@ -4,7 +4,7 @@
    Sonuç: bir seviyedeki soruların en az %60'ı doğruysa o seviye "geçildi" sayılır.
    Seviyeler sırayla geçilmelidir; ilk geçilemeyen seviye senin seviyendir.
    start = sonuca göre derse nereden başlamalı (0 = hiçbir seviye geçilmedi, 3 = hepsi geçildi). */
-window.PLACEMENT = [
+export const PLACEMENT = [
 {id:"seviye-ingilizce",code:"EN",subject:"İngilizce",start:{
   0:"Başlangıç (A1). Temel cümle yapısıyla başla: to be, şimdiki zaman, a/an.",
   1:"Orta (B1). Temel dil bilgisi tamam. Zamanlar, edilgen yapı ve if cümleleriyle devam et.",

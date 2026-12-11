@@ -1,35 +1,27 @@
 # What do I know?
 
-Kendi test sitem. Adres: https://kohirumiii.github.io/whatdoiknow/ Dosyalar:
+İki kişilik çalışma sitesi: dersler, testler, (yakında) notlar, kaynaklar ve hedefler.
+Adres: https://kohirumiii.github.io/whatdoiknow/
 
-- `index.html`: sayfa
-- `style.css`: görünüş
-- `quizzes.js`: **bütün sorular burada**. Yeni test eklemek için buraya bir nesne eklenir.
-- `app.js`: sayfanın çalışma mantığı
-- `config.js`: puanların saklandığı Supabase bilgileri (boşsa puanlar sadece o tarayıcıda kalır)
-- `supabase.sql`: Supabase'de puan tablosunu kuran komut
+## Klasörler
+- `src/data/quizzes.js`: ders testleri. Yeni test = listeye yeni bir nesne.
+- `src/data/placement.js`: seviye testleri.
+- `src/pages/`: sayfalar (Bugün, Dersler, Test, Profil…).
+- `src/config.js`: Supabase adresi ve "anon public" anahtarı.
+- `supabase/schema.sql`: veritabanı tabloları ve güvenlik kuralları.
+- `.github/workflows/deploy.yml`: GitHub'a her gönderimde siteyi otomatik yayınlar.
 
-## Bilgisayarda açmak
-`index.html` dosyasına çift tıkla. Tarayıcıda açılır.
-VS Code'da düzenlemek için: VS Code > File > Open Folder > bu klasör.
+## Kurulum (bir kez)
+1. Supabase'de proje aç. SQL Editor'e `supabase/schema.sql` dosyasını yapıştır, Run de.
+2. Authentication > Sign In / Providers > Email: "Confirm email" kapat (ya da onay mailine tıklarsınız).
+3. Project Settings > API: Project URL ve anon public anahtarı `src/config.js` içine yaz.
+4. Authentication > URL Configuration > Site URL: `https://kohirumiii.github.io/whatdoiknow/`
+5. GitHub > repo > Settings > Pages > Source: "GitHub Actions".
+6. İkiniz de sitede "Hesap aç" deyin. Sonra Supabase'de "Allow new users to sign up" ayarını kapatın.
 
-## Yeni test eklemek
-`quizzes.js` içindeki listeye ekle:
+## Bilgisayarda denemek
+Node.js kurulu olmalı. `npm install`, sonra `npm run dev`.
 
-```js
-{id:"tarih-2", code:"TA", subject:"Dünya tarihi", level:1, lesson:"Ders 2", title:"Farming and the first cities",
- qs:[ {q:"Soru?", ok:"Doğru cevap", no:["Yanlış 1","Yanlış 2","Yanlış 3"], why:"Kısa açıklama"} ]},
-```
-
-`level`: 1 = Başlangıç, 2 = Orta, 3 = İleri. `id` her testte farklı olmalı.
-
-## Kilit
-Aynı `subject` içindeki testler sırayla açılır: önce `level`'a, sonra `id`'nin sonundaki numaraya göre sıralanır
-(`japonca-1`, `japonca-2`, …). Bir test, bir öncekinden tam testte en az %70 alınınca açılır.
-Bu yüzden aynı dersin testlerinde `subject` birebir aynı yazılmalı ve `id` bir numarayla bitmeli.
-
-## Seviye testleri
-`placement.js` içinde her ders için 3 seviyeli bir seviye testi var (`seviye-ingilizce`, `seviye-tarih`, …).
-Her sorunun `lv` alanı seviyesidir (1 Başlangıç, 2 Orta, 3 İleri). Bir seviyedeki soruların en az %60'ı doğruysa o seviye geçilir;
-seviyeler sırayla geçilir. `start` alanı sonuca göre derse nereden başlanacağını yazar.
-Okunabilir bir kopyası `seviye-testleri.txt` dosyasında. Bu testler kilit sistemine dahil değil, her zaman açık.
+## Güvenlik
+- `service_role` / secret anahtarını ve veritabanı şifresini hiçbir yere yazma.
+- Telif hakkı olan kitapların PDF'lerini herkese açık yere koyma. Kaynaklar bölümü gelince PDF'ler gizli depoda, sadece ikinize açık olacak.
