@@ -316,3 +316,17 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .inkc.pen,.inkc.hl,.inkc.erase{touch-action:none;cursor:crosshair}
 .inkc.erase{cursor:cell}
 .pno{position:absolute;right:8px;bottom:6px;font:600 12px/1 Barlow,sans-serif;color:#7a6555;background:rgb(255 255 255/.8);padding:2px 6px;border-radius:6px}
+/* ---------- haftanın yarışı ---------- */
+.race{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--tint)}
+.race.compact{padding:14px 18px}
+.racehead h2{font-size:clamp(26px,3.5vw,34px);margin:4px 0 12px}
+.race.compact .racehead h2{font-size:24px;margin-bottom:8px}
+.lane{display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:6px 0}
+.lane .who{font-weight:600}
+.lane .who small{color:var(--soft);font-weight:400}
+.bar2{height:16px;border-radius:8px;background:var(--bg);overflow:hidden;display:block}
+.bar2 span{display:block;height:100%;background:var(--c);border-radius:8px;transition:width .4s}
+.lane b{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end;font:700 20px/1 "Barlow Condensed",sans-serif}
+.confirm{display:inline-flex;gap:4px}
+.ghost.sm{min-height:34px;padding:4px 10px;font-size:14px}
+.hero+.race{margin-top:20px}

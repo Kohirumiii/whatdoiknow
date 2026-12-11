@@ -23,7 +23,7 @@ export default function Subject() {
         {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
       </div>
       <h2 className="sec">Notlar</h2>
-      <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} />
+      <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} attempts={attempts} />
       <div className="next"><button className="ghost" onClick={() => newNote(ins, nav, "text", s.code)}>Bu derse not yaz</button><button className="ghost" onClick={() => newNote(ins, nav, "drawing", s.code)}>Bu derse çizim yap</button></div>
       <h2 className="sec">Kaynaklar</h2>
       <ResourceList items={tables.resources.filter(r => r.subject === s.code)} uid={uid} profileOf={profileOf} {...actions} />

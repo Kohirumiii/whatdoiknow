@@ -23,7 +23,7 @@ export function QuizCard({ z, attempts, uid, showSubject = true }) {
   return <Link className={"card" + (isPlace ? " place" : "")} style={style} to={"/test/" + z.id}>{body}</Link>;
 }
 
-export function Feed({ items, profileOf, uid }) {
+export function Feed({ items, profileOf, uid, attempts }) {
   if (!items.length) return <p className="hint">Henüz bir şey yok. İlk testi çözünce burada görünür.</p>;
   return (
     <ul className="feed">
@@ -34,7 +34,7 @@ export function Feed({ items, profileOf, uid }) {
             <b style={{ color: p?.color || "var(--blue)" }}>{r.user_id === uid ? "Sen" : p?.name || "?"}</b>
             <span>{r.subject}{r.part && r.kind !== "review" ? " (yanlışlar)" : ""}{r.kind === "placement" ? `: ${placeName(r.level)}` : ""}</span>
             <span className="num">{r.score}/{r.total}</span>
-            <span className="earn">+{beansOf(r)}<Bean size={15} /></span>
+            <span className="earn">+{beansOf(r, attempts)}<Bean size={15} /></span>
           </li>
         );
       })}

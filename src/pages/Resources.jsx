@@ -6,6 +6,7 @@ import { SUBJECTS } from "../lib/quiz.js";
 import { subjectColor } from "../lib/beans.js";
 import { uploadPdf, removePdf } from "../lib/db.js";
 import { subjName } from "./Notes.jsx";
+import { ConfirmX } from "./Goals.jsx";
 
 export const KINDS = { book: ["Kitap", "📖"], video: ["Video", "▶"], link: ["Link", "🔗"], pdf: ["PDF", "📄"] };
 export const STATUS = { todo: "Sırada", doing: "Devam ediyor", done: "Bitti" };
@@ -29,7 +30,7 @@ export function ResourceList({ items, uid, profileOf, onStatus, onDelete }) {
               <small>{KINDS[r.kind][0]} · {subjName(r.subject)} · ekleyen {r.created_by === uid ? "sen" : p?.name || "?"}{r.note && <> · {r.note}</>}</small>
             </div>
             <button className={"stat " + (r.status || "todo")} onClick={() => onStatus(r)} title="Durumu değiştir">{STATUS[r.status || "todo"]}</button>
-            {r.created_by === uid && <button className="x" aria-label="Sil" onClick={() => onDelete(r)}>×</button>}
+            {r.created_by === uid && <ConfirmX label={`"${r.title}" kaynağını sil`} onYes={() => onDelete(r)} />}
           </li>
         );
       })}

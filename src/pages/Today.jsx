@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, wrongIds, subjectOf } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/beans.js";
-import { yesterday } from "../lib/goals.js";
+import { RaceCard } from "./Goals.jsx";
 import { QuizCard, Feed } from "./parts.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
@@ -24,7 +24,6 @@ function Person({ p, attempts, you }) {
 
 export default function Today() {
   const { me, partner, uid, attempts, tables, status, errText, profileOf, remote } = useData();
-  const owed = yesterday(uid, { attempts, checks: tables.checks, goals: tables.goals, ledger: tables.ledger }).state === "owed";
   const next = [];
   for (const s of SUBJECTS) {
     const z = s.quizzes.find(q => !passed(attempts, uid, q.id) && !lockedBy(attempts, uid, q));
@@ -43,8 +42,6 @@ export default function Today() {
       {status === "err" && <p className="msg">Veriler yüklenemedi. İnternet bağlantını kontrol et ve sayfayı yenile.{errText && <><br /><small>Hata: {errText}</small></>}</p>}
       {!remote && <p className="msg info">Deneme modu: henüz giriş yok, çekirdeklerin sadece bu tarayıcıda saklanıyor.</p>}
 
-      {owed && <Link className="msg owed" to="/hedefler">Dün hedeflerin eksik kaldı. Cezanı çek ya da joker kullan →</Link>}
-
       <section className="mission">
         <Cup fill={today / DAILY_GOAL} size={132} />
         <div className="mtext">
@@ -58,6 +55,8 @@ export default function Today() {
           </div>
         </div>
       </section>
+
+      <div style={{ marginTop: 24 }}><RaceCard compact /></div>
 
       <h2 className="sec">Bugün ikimiz</h2>
       <div className="duo">
@@ -77,7 +76,7 @@ export default function Today() {
       </>}
 
       <h2 className="sec">Son hareketler</h2>
-      <Feed items={attempts.slice(0, 12)} profileOf={profileOf} uid={uid} />
+      <Feed items={attempts.slice(0, 12)} profileOf={profileOf} uid={uid} attempts={attempts} />
     </>
   );
 }

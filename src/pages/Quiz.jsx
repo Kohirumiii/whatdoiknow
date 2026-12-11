@@ -32,6 +32,7 @@ export default function Quiz() {
   const [st, setSt] = useState(null);
   const [saveMsg, setSaveMsg] = useState("");
   const [passedNow, setPassedNow] = useState(false);
+  const [savedId, setSavedId] = useState(null);
   const savedRef = useRef(null);
   const focusRef = useRef(false);
 
@@ -40,7 +41,7 @@ export default function Quiz() {
     if (!ready) return;
     const b = build(id, attempts, uid);
     setSt(b ? fresh(b.z, b.items, true) : "none");
-    setSaveMsg(""); setPassedNow(false); savedRef.current = null;
+    setSaveMsg(""); setPassedNow(false); setSavedId(null); savedRef.current = null;
     window.scrollTo?.(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, ready]);
@@ -74,10 +75,10 @@ export default function Quiz() {
     return { i: s.i + 1 < s.items.length && s.picks[s.i + 1] === null ? s.i + 1 : k };
   });
   const goRow = k => up(s => (s.view === "quiz" && (s.picks[k] !== null || k === s.i) ? { i: k } : {}));
-  const again = () => { const b = build(id, attempts, uid); if (b) { setSt(fresh(b.z, b.items, true)); savedRef.current = null; setSaveMsg(""); setPassedNow(false); } };
+  const again = () => { const b = build(id, attempts, uid); if (b) { setSt(fresh(b.z, b.items, true)); savedRef.current = null; setSaveMsg(""); setSavedId(null); setPassedNow(false); } };
   const onlyWrong = () => {
     const w = st.items.filter((it, k) => st.picks[k] !== it.a).map(it => { const o = shuffle(it.opts); return { ...it, opts: o, a: o.indexOf(it.opts[it.a]) }; });
-    setSt(fresh(st.z, w, false)); savedRef.current = null; setSaveMsg(""); setPassedNow(false);
+    setSt(fresh(st.z, w, false)); savedRef.current = null; setSaveMsg(""); setSavedId(null); setPassedNow(false);
   };
 
   /* Klavye */
@@ -120,7 +121,7 @@ export default function Quiz() {
       kind: st.z.start ? "placement" : st.z.id === "karisik" ? "mix" : st.z.id === "tekrar" ? "review" : "lesson",
       level: isPlace ? placementResult(st.items, st.picks).reached : st.z.level || 0,
       score: ok, total: n, wrong: st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi), asked: st.items.map(it => it.qi), part: !st.full || st.z.id === "tekrar",
-    }).then(() => setSaveMsg("Puanın kaydedildi."), e => { console.error(e); setSaveMsg("Puanın kaydedilemedi. İnternet bağlantını kontrol et."); });
+    }).then(row => { setSavedId(row.id); setSaveMsg("Puanın kaydedildi."); }, e => { console.error(e); setSaveMsg("Puanın kaydedilemedi. İnternet bağlantını kontrol et."); });
   }, [st, add]);
 
   if (!ready || !st) return <p className="hint">Yükleniyor…</p>;
@@ -153,7 +154,7 @@ export default function Quiz() {
             <div className="score">
               <div className="num">{ok}<small> / {n}</small></div>
               <p><b>%{p}</b>{isPlace ? "" : " · " + msg}</p>
-              <p className="earned">+{beansOf({ score: ok, total: n, part: !st.full || st.z.id === "tekrar", kind: st.z.start ? "placement" : findQuiz(st.z.id) ? "lesson" : "other" })} <Bean size={22} /> çekirdek kazandın</p>
+              {savedId !== null && <p className="earned">{(() => { const b = beansOf({ id: savedId }, attempts); return b ? <>+{b} <Bean size={22} /> çekirdek kazandın</> : "Bu soruların çekirdeğini bugün zaten almıştın."; })()}</p>}
               {isPlace && <div className="place-res"><h3>Seviyen: {placeName(pr.reached)}</h3><p>{st.z.start[pr.reached] || ""}</p>
                 {pr.lvs.map(l => { const b = pr.by[l], pc = Math.round(b.ok / b.n * 100);
                   return <div className="lvrow" key={l}><span>{lvName(l)}</span><span className="track"><span style={{ width: pc + "%" }} className={b.ok / b.n >= PLACE_PASS ? "g" : "r"} /></span><b>{b.ok}/{b.n}</b></div>; })}

@@ -14,6 +14,7 @@ export default function Note() {
   const note = tables.notes.find(n => String(n.id) === id);
   const [title, setTitle] = useState(null);
   const [saved, setSaved] = useState("");
+  const [ask, setAsk] = useState(false);
   const timer = useRef(null), pending = useRef(null);
 
   /* Kaydetme: yazmayı bırakınca 0,8 sn sonra */
@@ -44,7 +45,8 @@ export default function Note() {
         </select>
         {mine && <label className="tog"><input type="checkbox" checked={!note.shared} onChange={e => save({ shared: !e.target.checked })} /> Sadece ben</label>}
         <span className="saved" role="status">{saved}</span>
-        {mine && <button className="ghost danger" onClick={async () => { await del("notes", note.id); nav("/notlar"); }}>Sil</button>}
+        {mine && (ask ? <span className="confirm"><button className="ghost danger" onClick={async () => { await del("notes", note.id); nav("/notlar"); }}>Evet, sil</button><button className="ghost" onClick={() => setAsk(false)}>Vazgeç</button></span>
+          : <button className="ghost danger" onClick={() => setAsk(true)}>Sil</button>)}
       </div>
       {note.kind === "drawing"
         ? <Suspense fallback={<p className="hint">Çizim aracı yükleniyor…</p>}><Drawing key={note.id} initial={note.body} onChange={body => save({ body })} /></Suspense>
