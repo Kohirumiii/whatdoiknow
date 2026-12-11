@@ -56,6 +56,6 @@ export function rankOf(n) {
 }
 
 /* Her dersin kendi rengi: [açık mod, koyu mod] */
-const SC = { EN: ["#2e6b8a", "#7fb6d4"], TA: ["#9a5426", "#e0a070"], MA: ["#5e6a22", "#b8c46a"], JE: ["#6b5844", "#c2a688"], FI: ["#2f7558", "#79c8a2"], "Bİ": ["#4a7d2c", "#9ccf78"],
+const SC = { MU: ["#3f5f8a", "#9cb6e0"], EN: ["#2e6b8a", "#7fb6d4"], TA: ["#9a5426", "#e0a070"], MA: ["#5e6a22", "#b8c46a"], JE: ["#6b5844", "#c2a688"], FI: ["#2f7558", "#79c8a2"], "Bİ": ["#4a7d2c", "#9ccf78"],
   "İK": ["#8a6514", "#e0bd62"], LA: ["#8c3434", "#e58f8f"], TR: ["#b0432a", "#f08f72"], OS: ["#4f437f", "#a99be0"], JA: ["#a63a5c", "#ec8fae"], "İN": ["#6a4a7a", "#c49ad6"] };
 export const subjectColor = code => { const c = SC[code]; return c ? `light-dark(${c[0]}, ${c[1]})` : "var(--blue)"; };

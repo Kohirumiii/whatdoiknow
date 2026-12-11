@@ -330,3 +330,4 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .confirm{display:inline-flex;gap:4px}
 .ghost.sm{min-height:34px;padding:4px 10px;font-size:14px}
 .hero+.race{margin-top:20px}
+.srcnote{color:var(--soft);font-size:13px}

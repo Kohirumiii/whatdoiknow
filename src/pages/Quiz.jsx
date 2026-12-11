@@ -135,7 +135,7 @@ export default function Quiz() {
   const back = st.z.code && st.z.id !== "karisik" && st.z.id !== "tekrar" ? "/ders/" + encodeURIComponent(st.z.code) : "/";
   const head = (suffix = "") => (
     <div className="bar"><div><h2>{st.z.subject}{suffix}</h2><div className="sub">{st.z.start ? "Seviye testi" : st.z.lesson}{st.z.title ? " · " + st.z.title : ""}
-      {st.z.doc && /^https:\/\//.test(st.z.doc) && <> · <a className="doc" href={st.z.doc} target="_blank" rel="noopener noreferrer">Dersi aç</a></>}</div></div>
+      {st.z.doc && /^https:\/\//.test(st.z.doc) && <> · <a className="doc" href={st.z.doc} target="_blank" rel="noopener noreferrer">{st.z.source ? "Kaynağı aç" : "Dersi aç"}</a></>}{st.z.source && <><br /><small className="srcnote">{st.z.source}</small></>}</div></div>
       <Link className="ghost" to={back}>Geri dön</Link></div>
   );
 

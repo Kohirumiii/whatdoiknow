@@ -5,6 +5,27 @@
    Seviyeler sırayla geçilmelidir; ilk geçilemeyen seviye senin seviyendir.
    start = sonuca göre derse nereden başlamalı (0 = hiçbir seviye geçilmedi, 3 = hepsi geçildi). */
 export const PLACEMENT = [
+{id:"seviye-muhasebe",code:"MU",subject:"Muhasebe",start:{
+  0:"Başlangıç. Ders 1'den başla: muhasebenin temel kavramları.",
+  1:"Orta. Temel kavramlar tamam. Ders 2 (muhasebe denklemi, finansal tablolar) ve Ders 3 (borç-alacak) ile devam et.",
+  2:"İleri. Kayıt mantığını biliyorsun. Ders 4 (düzeltme kayıtları) ile devam et.",
+  3:"İleri+. Temeller sağlam. Ders 4'ü gözden geçir, sonra stoklar, alacaklar ve duran varlıklar gibi konulara geç."},
+ source:"OpenStax, Principles of Accounting Vol. 1 temel alınarak yazıldı (CC BY 4.0)",qs:[
+{lv:1,q:"Hangisi bir varlıktır (asset)?",ok:"Şirketin bilgisayarları",no:["Bankadan alınan kredi","Ödenecek vergiler","Sahiplerin koyduğu sermaye"],why:"Varlık, şirketin sahip olduğu ve gelecekte fayda sağlayacak kaynaktır."},
+{lv:1,q:"Gelir (revenue) nedir?",ok:"Mal veya hizmet satarak kazanılan tutar",no:["Bankadan alınan kredi","Sahiplerin şirkete koyduğu para","Kasadaki toplam para"],why:"Kredi bir borçtur, sahiplerin parası özkaynaktır. Gelir satıştan kazanılır."},
+{lv:1,q:"Bu ay kullanılan dükkânın kirası ne tür bir kalemdir?",ok:"Gider",no:["Varlık","Gelir","Özkaynak"],why:"Dönem içinde tüketilen kaynak giderdir."},
+{lv:1,q:"'Accounts receivable' ne demektir?",ok:"Alacaklar: müşterilerden ileride alınacak paralar",no:["Satıcılara borçlar","Kasadaki nakit","Peşin alınan gelirler"],why:"Veresiye satış yapınca müşteriden alacak doğar; bu bir varlıktır."},
+{lv:1,q:"Hangisi finansal tabloların dış kullanıcısıdır?",ok:"Şirkete kredi veren banka",no:["Şirketin genel müdürü","Üretim müdürü","Şirketin muhasebe departmanı"],why:"Dış kullanıcılar şirketin içinde çalışmayan yatırımcılar, bankalar ve devlettir."},
+{lv:2,q:"Varlıklar 80.000 TL, özkaynak 50.000 TL. Borçlar ne kadardır?",ok:"30.000 TL",no:["130.000 TL","50.000 TL","80.000 TL"],why:"Borçlar = Varlıklar − Özkaynak = 30.000 TL."},
+{lv:2,q:"Hangi hesap alacak (credit) ile artar?",ok:"Hizmet geliri",no:["Nakit","Kira gideri","Ekipman"],why:"Gelirler, borçlar ve özkaynak credit ile artar. Varlıklar ve giderler debit ile artar."},
+{lv:2,q:"1.500 TL'lik malzeme peşin (nakit) satın alındı. Muhasebe denklemine etkisi nedir?",ok:"Bir varlık artar, başka bir varlık azalır; toplam değişmez",no:["Varlıklar ve borçlar artar","Varlıklar ve özkaynak azalır","Varlıklar ve özkaynak artar"],why:"Malzeme +1.500, Nakit −1.500. Sadece varlıkların içinde yer değiştirme olur."},
+{lv:2,q:"Hangisi gelir tablosunda yer almaz?",ok:"Alacaklar",no:["Satış geliri","Maaş gideri","Kira gideri"],why:"Alacaklar bilançoda bir varlıktır."},
+{lv:2,q:"Sahiplere yapılan dağıtım (dividends) özkaynağı nasıl etkiler?",ok:"Azaltır ama gider değildir",no:["Artırır","Gider olarak net kârı azaltır","Hiç etkilemez"],why:"Dağıtım, kârın sahiplere verilmesidir; net kârı değil, dağıtılmamış kârları (retained earnings) azaltır."},
+{lv:3,q:"Kazanılmamış gelir (unearned revenue) bilançonun neresinde görünür?",ok:"Borçlar (liabilities) arasında",no:["Varlıklar arasında","Gelir tablosunda gelir olarak","Özkaynakta"],why:"Para alınmış ama hizmet henüz verilmemiştir; şirket müşteriye hizmet borçludur."},
+{lv:3,q:"Peşin ödenmiş kira için dönem sonunda düzeltme kaydı yapılmazsa ne olur?",ok:"Giderler eksik, varlıklar fazla görünür",no:["Giderler fazla, varlıklar eksik görünür","Hiçbir şey değişmez","Sadece nakit yanlış görünür"],why:"Kullanılan kira gidere aktarılmadığı için hâlâ varlık (prepaid rent) olarak durur."},
+{lv:3,q:"Hangisi tahakkuk etmiş gelire (accrued revenue) örnektir?",ok:"Aralık'ta verilen ama henüz faturalanmamış danışmanlık hizmeti",no:["Müşterinin peşin ödediği yıllık abonelik","Ocak'ta verilecek hizmet için Aralık'ta alınan para","Satıcıya ödenen fatura"],why:"Gelir kazanılmış ama para henüz alınmamış ve kaydedilmemiştir. Kayıt: Borç Alacaklar / Alacak Gelir."},
+{lv:3,q:"Ekipman 40.000 TL, birikmiş amortisman 15.000 TL. Defter değeri (book value) nedir?",ok:"25.000 TL",no:["55.000 TL","40.000 TL","15.000 TL"],why:"Defter değeri = Maliyet − Birikmiş amortisman = 25.000 TL."},
+{lv:3,q:"Kapanış kayıtları (closing entries) hangi hesapları sıfırlar?",ok:"Gelir, gider ve dağıtım (dividends) hesaplarını",no:["Bütün varlık hesaplarını","Borç hesaplarını","Nakit hesabını"],why:"Geçici hesaplar dönem sonunda dağıtılmamış kârlara (retained earnings) kapatılır. Bilanço hesapları kalıcıdır."}]},
 {id:"seviye-ingilizce",code:"EN",subject:"İngilizce",start:{
   0:"Başlangıç (A1). Temel cümle yapısıyla başla: to be, şimdiki zaman, a/an.",
   1:"Orta (B1). Temel dil bilgisi tamam. Zamanlar, edilgen yapı ve if cümleleriyle devam et.",
