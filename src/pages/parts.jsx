@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf } from "../lib/quiz.js";
+import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
+import { topicReport, ytSearch } from "../data/topics.js";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
 
@@ -39,5 +40,33 @@ export function Feed({ items, profileOf, uid, attempts }) {
         );
       })}
     </ul>
+  );
+}
+
+/* Seviye testinin konu haritası: ne biliyorsun, neyi çalışmalısın, nereden başlamalısın. */
+const ST = { good: ["✓", "Biliyorsun"], some: ["◐", "Kısmen biliyorsun"], weak: ["✗", "Çalışman gerekiyor"] };
+function Links({ t, attempts, uid }) {
+  const z = t.quiz && findQuiz(t.quiz), lock = z && lockedBy(attempts, uid, z);
+  return <span className="tlinks">
+    {z && !lock && <Link to={"/test/" + z.id}>Test: {z.lesson}</Link>}
+    {t.read && (t.read.url ? <a href={t.read.url} target="_blank" rel="noreferrer">Oku: {t.read.t}</a> : <span>Oku: {t.read.t}</span>)}
+    {t.video && <a href={ytSearch(t.video.q)} target="_blank" rel="noreferrer">Video: {t.video.t}</a>}
+  </span>;
+}
+export function TopicMap({ pid, wrong, asked, attempts, uid }) {
+  const rep = topicReport(pid, wrong, asked);
+  if (!rep) return null;
+  const list = rep.filter(t => t.status !== "na"), start = list.find(t => t.status !== "good");
+  return (
+    <div className="tmap">
+      {start ? <div className="tstart"><span className="eyebrow">Buradan başla</span><h3>{start.name}</h3><Links t={start} attempts={attempts} uid={uid} /></div>
+        : <div className="tstart"><span className="eyebrow">Harika</span><h3>Bu testteki bütün konuları biliyorsun.</h3><p className="hint">Ders testleriyle daha ileri konulara geçebilirsin.</p></div>}
+      <ul className="tlist">
+        {list.map(t => <li key={t.name} className={"t-" + t.status}>
+          <span className="tic" aria-hidden="true">{ST[t.status][0]}</span>
+          <div><b>{t.name}</b> <small>{ST[t.status][1]}</small>{t.status !== "good" && t !== start && <Links t={t} attempts={attempts} uid={uid} />}</div>
+        </li>)}
+      </ul>
+    </div>
   );
 }

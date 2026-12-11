@@ -331,3 +331,18 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .ghost.sm{min-height:34px;padding:4px 10px;font-size:14px}
 .hero+.race{margin-top:20px}
 .srcnote{color:var(--soft);font-size:13px}
+
+/* ---------- seviye haritası ---------- */
+.plv { margin: 4px 0 8px; }
+.tmap { margin-top: 14px; display: grid; gap: 14px; text-align: left; }
+.tstart { background: var(--tint); border: 2px solid var(--blue); border-radius: 16px; padding: 14px 16px; }
+.tstart h3 { margin: 4px 0 8px; }
+.tlinks { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: .92rem; }
+.tlinks a { color: var(--blue); }
+.tlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.tlist li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--tint); }
+.tlist small { opacity: .75; }
+.tic { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.t-good .tic { background: var(--ok); }
+.t-some .tic { background: #c08a2e; }
+.t-weak .tic { background: var(--bad); }

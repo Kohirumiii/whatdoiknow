@@ -30,7 +30,13 @@ export const findQuiz = id => PLACEMENT.find(z => z.id === id) || QUIZZES.find(z
 export const pct = r => r.score / r.total;
 export const passed = (attempts, uid, id) => attempts.some(r => r.user_id === uid && r.quiz === id && !r.part && pct(r) >= PASS);
 export const near = (z, d) => { const c = subjectOf(z.code)?.quizzes || [], k = c.indexOf(z); return k < 0 ? null : c[k + d] || null; };
-export const lockedBy = (attempts, uid, z) => { if (z.start) return null; const p = near(z, -1); return p && !passed(attempts, uid, p.id) ? p : null; };
+/* Önceki test geçilmediyse kilitli. Seviye testinde temel seviyeyi geçtiysen (level >= 1) ilk seviyelerdeki testler açılır. */
+export const lockedBy = (attempts, uid, z) => {
+  if (z.start) return null;
+  const p = near(z, -1); if (!p || passed(attempts, uid, p.id)) return null;
+  const pl = subjectOf(z.code)?.placement, r = pl && attempts.find(a => a.user_id === uid && a.quiz === pl.id && !a.part);
+  return r && (r.level || 0) >= Math.max(1, (z.level || 1) - 1) ? null : p;
+};
 export const bestOf = (attempts, uid, id) => attempts.filter(r => r.user_id === uid && r.quiz === id && !r.part).reduce((b, r) => !b || pct(r) > pct(b) ? r : b, null);
 export const lastPlacement = (attempts, uid, id) => attempts.find(r => r.user_id === uid && r.quiz === id && !r.part) || null;
 

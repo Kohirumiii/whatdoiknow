@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
+import { TopicMap } from "./parts.jsx";
 import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, wrongIds, questionOf } from "../lib/quiz.js";
 
 const MIX = { id: "karisik", code: "10", subject: "Karışık test", lesson: "Rastgele 10 soru", title: "" };
@@ -152,13 +153,10 @@ export default function Quiz() {
         <div className="res">
           <div>
             <div className="score">
-              <div className="num">{ok}<small> / {n}</small></div>
-              <p><b>%{p}</b>{isPlace ? "" : " · " + msg}</p>
+              {isPlace ? <><span className="eyebrow">Seviye haritan</span><h3 className="plv">Genel seviyen: {placeName(pr.reached)}</h3></>
+                : <><div className="num">{ok}<small> / {n}</small></div><p><b>%{p}</b> · {msg}</p></>}
               {savedId !== null && <p className="earned">{(() => { const b = beansOf({ id: savedId }, attempts); return b ? <>+{b} <Bean size={22} /> çekirdek kazandın</> : "Bu soruların çekirdeğini bugün zaten almıştın."; })()}</p>}
-              {isPlace && <div className="place-res"><h3>Seviyen: {placeName(pr.reached)}</h3><p>{st.z.start[pr.reached] || ""}</p>
-                {pr.lvs.map(l => { const b = pr.by[l], pc = Math.round(b.ok / b.n * 100);
-                  return <div className="lvrow" key={l}><span>{lvName(l)}</span><span className="track"><span style={{ width: pc + "%" }} className={b.ok / b.n >= PLACE_PASS ? "g" : "r"} /></span><b>{b.ok}/{b.n}</b></div>; })}
-                <p className="hint">Bir seviyeyi geçmek için o seviyedeki soruların en az %{Math.round(PLACE_PASS * 100)}'ı doğru olmalı.</p></div>}
+              {isPlace && <TopicMap pid={st.z.id} wrong={st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi)} asked={st.items.map(it => it.qi)} attempts={attempts} uid={uid} />}
               {!isPlace && nx && (pass ? <p>Sonraki test açıldı: <b>{nx.lesson}</b></p> : <p>Sonraki test ({nx.lesson}) için en az %{Math.round(PASS * 100)} gerekiyor.</p>)}
               <div className="next">
                 {nx && pass ? <><button className="solid" onClick={() => nav("/test/" + nx.id)}>Sonraki teste geç</button><button className="ghost" onClick={again}>Baştan çöz</button></>
