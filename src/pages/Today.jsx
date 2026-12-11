@@ -23,7 +23,7 @@ function Person({ p, attempts, you }) {
 }
 
 export default function Today() {
-  const { me, partner, uid, attempts, tables, status, profileOf, remote } = useData();
+  const { me, partner, uid, attempts, tables, status, errText, profileOf, remote } = useData();
   const owed = yesterday(uid, { attempts, checks: tables.checks, goals: tables.goals, ledger: tables.ledger }).state === "owed";
   const next = [];
   for (const s of SUBJECTS) {
@@ -40,7 +40,7 @@ export default function Today() {
         <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
         <p>{new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</p>
       </section>
-      {status === "err" && <p className="msg">Veriler yüklenemedi. İnternet bağlantını kontrol et ve sayfayı yenile.</p>}
+      {status === "err" && <p className="msg">Veriler yüklenemedi. İnternet bağlantını kontrol et ve sayfayı yenile.{errText && <><br /><small>Hata: {errText}</small></>}</p>}
       {!remote && <p className="msg info">Deneme modu: henüz giriş yok, çekirdeklerin sadece bu tarayıcıda saklanıyor.</p>}
 
       {owed && <Link className="msg owed" to="/hedefler">Dün hedeflerin eksik kaldı. Cezanı çek ya da joker kullan →</Link>}

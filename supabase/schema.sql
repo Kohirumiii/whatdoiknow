@@ -152,3 +152,11 @@ do $$ declare t text; begin
     exception when duplicate_object then null; end;
   end loop;
 end $$;
+
+-- =====================================================================
+-- Yetkiler: yeni Supabase projelerinde tablolar giriş yapanlara otomatik açılmıyor.
+-- (Güvenlik kuralları yukarıdaki RLS ile korunuyor; bu satırlar sadece kapıyı açar.)
+-- =====================================================================
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;

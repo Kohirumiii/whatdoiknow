@@ -13,6 +13,7 @@ export function DataProvider({ children }) {
   const [profiles, setProfiles] = useState([]);
   const [attempts, setAttempts] = useState([]);
   const [status, setStatus] = useState("wait"); /* wait | ok | err */
+  const [errText, setErrText] = useState("");
   const [tables, setTables] = useState(EMPTY);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export function DataProvider({ children }) {
     try {
       const [p, a, ...ts] = await Promise.all([listProfiles(), listAttempts(), ...TABLES.map(t => listTable(t).catch(e => { console.error(t, e); return []; }))]);
       setProfiles(p); setAttempts(a); setTables(Object.fromEntries(TABLES.map((t, i) => [t, ts[i]]))); setStatus("ok");
-    } catch (e) { console.error(e); setStatus("err"); }
+    } catch (e) { console.error(e); setErrText(e?.message || String(e)); setStatus("err"); }
   }, []);
 
   useEffect(() => {
@@ -65,9 +66,9 @@ export function DataProvider({ children }) {
     const partner = profiles.find(p => p.id !== uid) || null;
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, tables, ins, del, status, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, session, uid, me, partner, profiles, attempts, tables, ins, del, status, errText, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
-  }, [session, uid, profiles, attempts, tables, ins, del, status, add, updateMe, reload]);
+  }, [session, uid, profiles, attempts, tables, ins, del, status, errText, add, updateMe, reload]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
