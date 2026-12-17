@@ -14,7 +14,7 @@ The site's interface is in Turkish.
 - **Coffee beans:** 1 bean for each correct answer. One question only gives a bean once a day, so you can't farm the same quiz. Bonus beans for passing a quiz (70%+) or finishing a placement test.
 - **Daily goals:** fill the cup (20 beans a day), plus goals we set for ourselves or for both of us.
 - **Notes:** a rich text editor and a drawing board.
-- **Resources:** upload PDFs and read them inside the site.
+- **Resources:** save books, videos and links, or upload PDFs and read them inside the site.
 - **Small Turkish translations** under each question, so the English questions are easier to follow (not shown in language subjects).
 
 ## Built with
