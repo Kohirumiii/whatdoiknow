@@ -1,27 +1,69 @@
-# What do I know?
+# What do I know? ☕
 
-İki kişilik çalışma sitesi: dersler, testler, (yakında) notlar, kaynaklar ve hedefler.
-Adres: https://kohirumiii.github.io/whatdoiknow/
+A small study website I built for me and a friend. We take quizzes, collect coffee beans for every right answer, write notes, keep our study files in one place, and set daily goals for each other.
 
-## Klasörler
-- `src/data/quizzes.js`: ders testleri. Yeni test = listeye yeni bir nesne.
-- `src/data/placement.js`: seviye testleri.
-- `src/pages/`: sayfalar (Bugün, Dersler, Test, Profil…).
-- `src/config.js`: Supabase adresi ve "anon public" anahtarı.
-- `supabase/schema.sql`: veritabanı tabloları ve güvenlik kuralları.
-- `.github/workflows/deploy.yml`: GitHub'a her gönderimde siteyi otomatik yayınlar.
+**Live site:** https://kohirumiii.github.io/whatdoiknow/
+(You need an account to sign in. Sign-ups are closed, so it is only for the two of us.)
 
-## Kurulum (bir kez)
-1. Supabase'de proje aç. SQL Editor'e `supabase/schema.sql` dosyasını yapıştır, Run de.
-2. Authentication > Sign In / Providers > Email: "Confirm email" kapat (ya da onay mailine tıklarsınız).
-3. Project Settings > API: Project URL ve anon public anahtarı `src/config.js` içine yaz.
-4. Authentication > URL Configuration > Site URL: `https://kohirumiii.github.io/whatdoiknow/`
-5. GitHub > repo > Settings > Pages > Source: "GitHub Actions".
-6. İkiniz de sitede "Hesap aç" deyin. Sonra Supabase'de "Allow new users to sign up" ayarını kapatın.
+The site's interface is in Turkish.
 
-## Bilgisayarda denemek
-Node.js kurulu olmalı. `npm install`, sonra `npm run dev`.
+## Features
 
-## Güvenlik
-- `service_role` / secret anahtarını ve veritabanı şifresini hiçbir yere yazma.
-- Telif hakkı olan kitapların PDF'lerini herkese açık yere koyma. Kaynaklar bölümü gelince PDF'ler gizli depoda, sadece ikinize açık olacak.
+- **Placement tests:** 12 subjects, about 200 questions, split into levels. You need 60% to pass a level.
+- **Lesson quizzes:** short quizzes for each topic, from accounting chapters (Ch. 1–12) to English grammar, history, math, geology, personal finance, biology, philosophy and Japanese.
+- **Coffee beans:** 1 bean for each correct answer. One question only gives a bean once a day, so you can't farm the same quiz. Bonus beans for passing a quiz (70%+) or finishing a placement test.
+- **Daily goals:** fill the cup (20 beans a day), plus goals we set for ourselves or for both of us.
+- **Notes:** a rich text editor and a drawing board.
+- **Resources:** upload PDFs and read them inside the site.
+- **Small Turkish translations** under each question, so the English questions are easier to follow (not shown in language subjects).
+
+## Built with
+
+- [React](https://react.dev/) + [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/)
+- [Supabase](https://supabase.com/) for accounts, the database and file storage
+- [Tiptap](https://tiptap.dev/) for the note editor
+- [Excalidraw](https://excalidraw.com/) for drawings
+- [PDF.js](https://mozilla.github.io/pdf.js/) for reading PDFs
+- GitHub Actions + GitHub Pages for deploying
+
+## Project structure
+
+```
+src/
+  pages/      every page (Today, Subjects, Quiz, Notes, Resources, Goals, Profile…)
+  data/       quiz questions, placement tests and topic lists
+  lib/        quiz logic, bean scoring, goals, database helpers
+  config.js   Supabase URL and public key
+supabase/
+  schema.sql  database tables and security rules
+.github/workflows/deploy.yml   builds and publishes the site on every push to main
+```
+
+Adding a new quiz is easy: add a new object to `src/data/quizzes.js`.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org/) installed.
+
+```bash
+npm install
+npm run dev
+```
+
+If `SUPABASE_URL` and `SUPABASE_KEY` in `src/config.js` are empty, the site runs in **demo mode**: no sign-in, and scores are only saved in your browser.
+
+## Set up your own copy
+
+1. Create a project on Supabase. Paste `supabase/schema.sql` into the SQL Editor and run it.
+2. In **Authentication → Sign In / Providers → Email**, turn off "Confirm email" (or click the confirmation emails).
+3. In **Project Settings → API**, copy the Project URL and the "anon public" key into `src/config.js`.
+4. In **Authentication → URL Configuration**, set the Site URL to your GitHub Pages address.
+5. On GitHub, go to **Settings → Pages → Source** and choose "GitHub Actions".
+6. Create your accounts on the site, then turn off "Allow new users to sign up" in Supabase.
+
+> **Security:** the "anon public" key is safe to keep in the code. Never put the `service_role` / secret key or the database password anywhere in this repo.
+
+## License
+
+[MIT](LICENSE)
