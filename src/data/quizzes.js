@@ -1,5 +1,6 @@
 import { JAPANESE } from "./japanese.js";
 import { ACCT1A } from "./acct1a.js";
+import { PHYSICS_QUIZZES } from "./physics.js";
 /* What do I know?: tüm sorular burada.
    Yeni test eklemek için listeye bir nesne daha ekle:
    {id:"tarih-2", code:"TA", subject:"Dünya tarihi", level:1, lesson:"Ders 2", title:"...", doc:"(isteğe bağlı link)",
@@ -106,4 +107,5 @@ export const QUIZZES = [
 {q:"Can you use -san after your own name?",ok:"No, never",no:["Yes, always","Only with friends","Only in writing"],why:"-san is only for other people."},
 {q:"ねこ means…",ok:"cat",no:["water","student","book"],why:"neko = kedi. みず (mizu) = water."}]},
 ...JAPANESE,
+...PHYSICS_QUIZZES,
 ];

@@ -18,7 +18,7 @@ export default function Subjects() {
               <h3>{s.name}</h3>
               <small>
                 {s.quizzes.length} ders testi · {done} geçildi
-                <br />{lp ? <span className="best">Seviyen: {placeName(lp.level)}</span> : <span className="lock">Seviye testi çözülmedi</span>}
+                <br />{lp ? <span className="best">Seviyen: {placeName(lp.level, s.code)}</span> : <span className="lock">Seviye testi çözülmedi</span>}
               </small>
               <span className="prog" aria-hidden="true"><span style={{ width: (s.quizzes.length ? done / s.quizzes.length * 100 : 0) + "%" }} /></span>
             </Link>

@@ -153,7 +153,7 @@ export default function Quiz() {
         <div className="res">
           <div>
             <div className="score">
-              {isPlace ? <><span className="eyebrow">Seviye haritan</span><h3 className="plv">Genel seviyen: {placeName(pr.reached)}</h3></>
+              {isPlace ? <><span className="eyebrow">Seviye haritan</span><h3 className="plv">Genel seviyen: {placeName(pr.reached, st.z.code)}</h3></>
                 : <><div className="num">{ok}<small> / {n}</small></div><p><b>%{p}</b> · {msg}</p></>}
               {savedId !== null && <p className="earned">{(() => { const b = beansOf({ id: savedId }, attempts); return b ? <>+{b} <Bean size={22} /> çekirdek kazandın</> : "Bu soruların çekirdeğini bugün zaten almıştın."; })()}</p>}
               {isPlace && <TopicMap pid={st.z.id} wrong={st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi)} asked={st.items.map(it => it.qi)} attempts={attempts} uid={uid} />}

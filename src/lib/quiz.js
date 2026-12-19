@@ -8,8 +8,11 @@ export const PASS = 0.7;
 export const PLACE_PASS = 0.6;
 export const L = "ABCD";
 const LV = { 1: "Başlangıç", 2: "Orta", 3: "İleri" };
-export const lvName = n => LV[n] || "Seviye " + n;
-export const placeName = n => ["Başlangıç", "Orta", "İleri", "İleri+"][n] || "Başlangıç";
+const PN = ["Başlangıç", "Orta", "İleri", "İleri+"];
+/* Bazı derslerin kendi seviye adları var (fizik: F1–F5). Seviye testinde lvNames / placeNames ile tanımlanır. */
+const ownLevels = code => code && PLACEMENT.find(p => p.code === code);
+export const lvName = (n, code) => ownLevels(code)?.lvNames?.[n] || LV[n] || "Seviye " + n;
+export const placeName = (n, code) => { const o = ownLevels(code)?.placeNames; return o ? o[n] || o[0] : PN[n] || "Başlangıç"; };
 
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, qt: QT[z.id + ":" + k], opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };

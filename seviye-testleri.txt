@@ -1,5 +1,5 @@
 WHAT DO I KNOW? SEVİYE TESTLERİ
-12 ders, 201 soru. Doğru cevap her soruda (*) ile işaretli.
+14 ders, 229 soru. Doğru cevap her soruda (*) ile işaretli.
 Bir seviyeyi geçmek için o seviyedeki soruların en az %60'ı doğru olmalı. Seviyeler sırayla geçilir.
 Sitede bu testler placement.js dosyasından yüklenir; bu dosya okumak ve yedek içindir.
 
@@ -1636,5 +1636,235 @@ SONUCA GÖRE NEREDEN BAŞLAMALI
   Başlangıç geçildi: 2. aşama (katakana ve ilk cümleler). Hiraganayı biliyorsun.
   Orta da geçildi: 3. aşama (günlük hayat, -masu fiilleri, sayılar).
   Hepsi geçildi: 4.–5. aşama (geçmiş zaman, te-formu, N5 hazırlığı). Çok iyisin.
+
+
+============================================================
+TEMEL FİZİK (15 soru)
+============================================================
+
+SEVİYE 1: F1
+------------------------------
+1. A car travels 120 km in 2 hours. What is its average speed?
+   A) 60 km/h  (*)
+   B) 240 km/h
+   C) 30 km/h
+   D) 120 km/h
+   Açıklama: Ortalama hız = yol ÷ zaman = 120 ÷ 2 = 60 km/h.
+
+2. What is the SI unit of force?
+   A) newton (N)  (*)
+   B) joule (J)
+   C) watt (W)
+   D) pascal (Pa)
+   Açıklama: Kuvvet newton. Joule enerji, watt güç, pascal basınç birimi.
+
+3. The net force on a moving object is zero. What happens to it?
+   A) It keeps moving at a constant velocity  (*)
+   B) It slows down and stops
+   C) It speeds up
+   D) It must be at rest
+   Açıklama: Newton'un 1. yasası: net kuvvet yoksa hız değişmez.
+
+4. An object is dropped from rest (no air resistance, g = 10 m/s²). What is its speed after 2 s?
+   A) 20 m/s  (*)
+   B) 10 m/s
+   C) 5 m/s
+   D) 40 m/s
+   Açıklama: v = g·t = 10 × 2 = 20 m/s.
+
+5. What net force gives a 5 kg box an acceleration of 2 m/s²?
+   A) 10 N  (*)
+   B) 2.5 N
+   C) 7 N
+   D) 3 N
+   Açıklama: F = m·a = 5 × 2 = 10 N.
+
+
+SEVİYE 2: F2
+------------------------------
+6. What is the kinetic energy of a 2 kg ball moving at 3 m/s?
+   A) 9 J  (*)
+   B) 6 J
+   C) 18 J
+   D) 3 J
+   Açıklama: KE = ½·m·v² = ½ × 2 × 9 = 9 J.
+
+7. A 2 kg cart moving at 4 m/s hits a 2 kg cart at rest. They stick together. What is their speed after the collision?
+   A) 2 m/s  (*)
+   B) 4 m/s
+   C) 1 m/s
+   D) 8 m/s
+   Açıklama: Momentum korunur: 2 × 4 = (2 + 2)·v → v = 2 m/s.
+
+8. Two 6 Ω resistors are connected in parallel. What is the total resistance?
+   A) 3 Ω  (*)
+   B) 12 Ω
+   C) 6 Ω
+   D) 36 Ω
+   Açıklama: Paralelde: 1/R = 1/6 + 1/6 = 1/3 → R = 3 Ω.
+
+9. A wave has a frequency of 5 Hz and a wavelength of 2 m. What is its speed?
+   A) 10 m/s  (*)
+   B) 2.5 m/s
+   C) 7 m/s
+   D) 0.4 m/s
+   Açıklama: v = f·λ = 5 × 2 = 10 m/s.
+
+10. The distance between two charges is doubled. What happens to the electric force between them?
+   A) It becomes one quarter  (*)
+   B) It becomes half
+   C) It doubles
+   D) It stays the same
+   Açıklama: Coulomb yasası: F ∝ 1/r². Uzaklık 2 katı → kuvvet 1/4.
+
+
+SEVİYE 3: F3
+------------------------------
+11. The position of an object is x(t) = 3t² + 2t (meters). What is its velocity at t = 2 s?
+   A) 14 m/s  (*)
+   B) 16 m/s
+   C) 12 m/s
+   D) 8 m/s
+   Açıklama: v = dx/dt = 6t + 2. t = 2'de v = 14 m/s.
+
+12. A ball is thrown straight up at 20 m/s (g = 10 m/s²). What is its maximum height?
+   A) 20 m  (*)
+   B) 40 m
+   C) 10 m
+   D) 2 m
+   Açıklama: h = v² ÷ (2g) = 400 ÷ 20 = 20 m.
+
+13. A solid disk and a thin ring have the same mass and radius. Both roll down the same slope without slipping. Which reaches the bottom first?
+   A) The solid disk  (*)
+   B) The ring
+   C) They arrive at the same time
+   D) It depends on the mass
+   Açıklama: Diskin eylemsizlik momenti (½MR²) halkanınkinden (MR²) küçük. Enerjinin daha azı dönmeye gider, disk daha hızlı iner.
+
+14. A force F(x) = 2x newtons acts from x = 0 to x = 3 m. How much work does it do?
+   A) 9 J  (*)
+   B) 6 J
+   C) 18 J
+   D) 3 J
+   Açıklama: W = ∫F dx = ∫₀³ 2x dx = x² |₀³ = 9 J.
+
+15. A conducting sphere carries a static charge. What is the electric field inside it?
+   A) Zero  (*)
+   B) Largest at the center
+   C) The same as at the surface
+   D) It grows with distance from the center
+   Açıklama: Durgun yükte iletkenin içinde alan sıfırdır; yük yüzeyde toplanır (Gauss yasası).
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: F1 (lise temel). Birimler, hız ve vektörlerle başla: Ders 1.
+  F1 geçildi: F2 (lise ileri). Hareket ve Newton yasaları tamam. Enerji, momentum, dalgalar ve elektrikle devam et.
+  F2 geçildi: F3 (üniversite giriş). Calculus'lu fiziğe geç: türev ve integralle hareket, iş, dönme, Gauss yasası.
+  F3 geçildi: Temel Fizik tamam. İleri Fizik'in seviye testini çöz.
+
+
+============================================================
+İLERİ FİZİK (13 soru)
+============================================================
+
+SEVİYE 1: F4
+------------------------------
+1. The motion x″ + 2βx′ + ω₀²x = 0 is critically damped when…
+   A) β = ω₀  (*)
+   B) β < ω₀
+   C) β > ω₀
+   D) β = 0
+   Açıklama: β = ω₀ kritik sönüm, β < ω₀ zayıf sönüm (salınır), β > ω₀ aşırı sönüm.
+
+2. Gauss's law in differential form says ∇·E equals…
+   A) ρ/ε₀  (*)
+   B) 0 everywhere
+   C) −∂B/∂t
+   D) μ₀J
+   Açıklama: ∇·E = ρ/ε₀. −∂B/∂t, ∇×E'nin (Faraday) karşılığıdır.
+
+3. Which equation is Faraday's law in differential form?
+   A) ∇×E = −∂B/∂t  (*)
+   B) ∇·E = −∂B/∂t
+   C) ∇×B = −∂E/∂t
+   D) ∇·B = ρ/ε₀
+   Açıklama: Değişen manyetik alan, dönen (curl'lü) bir elektrik alan oluşturur.
+
+4. What is the de Broglie wavelength of a particle with momentum p?
+   A) h/p  (*)
+   B) h·p
+   C) p/h
+   D) h/(mc)
+   Açıklama: λ = h/p. h/(mc), Compton dalga boyudur.
+
+5. A clock moves at v = 0.6c. What is the Lorentz factor γ?
+   A) 1.25  (*)
+   B) 1.6
+   C) 0.8
+   D) 1.67
+   Açıklama: γ = 1/√(1 − 0.36) = 1/0.8 = 1.25.
+
+6. The Fourier series of an odd function contains only…
+   A) sine terms  (*)
+   B) cosine terms
+   C) a constant term
+   D) both sine and cosine terms
+   Açıklama: sin tek, cos çift fonksiyondur. Tek fonksiyonda sabit ve cos katsayıları sıfır olur.
+
+
+SEVİYE 2: F5
+------------------------------
+7. The Lagrangian of a system is defined as…
+   A) L = T − V  (*)
+   B) L = T + V
+   C) L = V − T
+   D) L = T·V
+   Açıklama: L = T − V. T + V genelde Hamiltonyen'dir (toplam enerji).
+
+8. The Lagrangian does not depend on a coordinate q (q is cyclic). What follows?
+   A) The momentum conjugate to q is conserved  (*)
+   B) q̇ is zero
+   C) Energy is not conserved
+   D) q stays constant
+   Açıklama: ∂L/∂q = 0 ise Euler–Lagrange denklemi d/dt(∂L/∂q̇) = 0 verir: p_q korunur.
+
+9. In an infinite square well, how do the energy levels depend on n?
+   A) Eₙ ∝ n²  (*)
+   B) Eₙ ∝ n
+   C) Eₙ ∝ √n
+   D) Eₙ ∝ 1/n²
+   Açıklama: Eₙ = n²π²ħ²/(2ma²). 1/n² hidrojen atomudur.
+
+10. What is the commutator [x, p]?
+   A) iħ  (*)
+   B) 0
+   C) −iħ
+   D) ħ
+   Açıklama: Kanonik komütasyon bağıntısı: [x, p] = iħ. Belirsizlik ilkesi buradan gelir.
+
+11. What is the ground state energy of the quantum harmonic oscillator?
+   A) ħω/2  (*)
+   B) 0
+   C) ħω
+   D) 3ħω/2
+   Açıklama: Eₙ = (n + ½)ħω. n = 0'da bile enerji sıfır değil (sıfır nokta enerjisi).
+
+12. In the canonical ensemble, the probability of a state with energy E is proportional to…
+   A) e^(−E/kT)  (*)
+   B) e^(E/kT)
+   C) E/kT
+   D) 1/E
+   Açıklama: Boltzmann faktörü: yüksek enerjili durumlar üstel olarak daha az olasıdır.
+
+13. You measure S_z for a spin-½ particle. What results are possible?
+   A) +ħ/2 or −ħ/2  (*)
+   B) Any value between −ħ/2 and +ħ/2
+   C) 0 or ħ
+   D) Only +ħ/2
+   Açıklama: Spin-½'de S_z'nin sadece iki öz değeri vardır: ±ħ/2.
+
+SONUCA GÖRE NEREDEN BAŞLAMALI
+  Hiçbir seviye geçilmedi: F4 (üniversite 2. sınıf). Titreşimler, elektromanyetizma ve modern fizikle başla. Eksik temel varsa Temel Fizik F3'e dön.
+  F4 geçildi: F5 (üniversite 3. sınıf). Analitik mekanik, kuantum ve istatistiksel fiziğe geç: Ders 1.
+  F5 geçildi: F5 tamam. Çok iyisin. MIT OCW ödev ve sınavlarıyla derinleş.
 
 

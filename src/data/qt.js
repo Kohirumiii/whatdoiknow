@@ -1,6 +1,28 @@
 /* Soruların küçük Türkçe çevirisi (sorunun altında gösterilir). Anahtar: "testId:soruSırası".
    Dil dersleri (İngilizce, Latince, Japonca, Türkçe, Osmanlıca) bilerek çevrilmez. Sadece sayı olan sorular da çevrilmez. */
 export const QT = {
+/* ---------- Temel Fizik ---------- */
+"seviye-fizik:0":"Bir araba 2 saatte 120 km yol alıyor. Ortalama hızı nedir?",
+"seviye-fizik:1":"Kuvvetin SI birimi nedir?",
+"seviye-fizik:2":"Hareket eden bir cisme etki eden net kuvvet sıfır. Cisme ne olur?",
+"seviye-fizik:3":"Bir cisim durgun hâlden bırakılıyor (hava direnci yok, g = 10 m/s²). 2 saniye sonra hızı nedir?",
+"seviye-fizik:4":"5 kg'lık bir kutuya 2 m/s² ivme kazandıran net kuvvet nedir?",
+"seviye-fizik:5":"3 m/s hızla giden 2 kg'lık bir topun kinetik enerjisi nedir?",
+"seviye-fizik:6":"4 m/s hızla giden 2 kg'lık bir araba, duran 2 kg'lık bir arabaya çarpıyor ve birbirlerine yapışıyorlar. Çarpışmadan sonraki hızları nedir?",
+"seviye-fizik:7":"İki tane 6 Ω'luk direnç paralel bağlanıyor. Toplam direnç nedir?",
+"seviye-fizik:8":"Bir dalganın frekansı 5 Hz, dalga boyu 2 m. Hızı nedir?",
+"seviye-fizik:9":"İki yük arasındaki uzaklık iki katına çıkıyor. Aralarındaki elektrik kuvvetine ne olur?",
+"seviye-fizik:10":"Bir cismin konumu x(t) = 3t² + 2t (metre). t = 2 s'deki hızı nedir?",
+"seviye-fizik:11":"Bir top 20 m/s hızla dik yukarı atılıyor (g = 10 m/s²). Çıkabileceği en büyük yükseklik nedir?",
+"seviye-fizik:12":"Dolu bir disk ve ince bir halkanın kütleleri ve yarıçapları aynı. İkisi de aynı eğik düzlemden kaymadan yuvarlanıyor. Hangisi aşağıya önce varır?",
+"seviye-fizik:13":"F(x) = 2x newtonluk bir kuvvet x = 0'dan x = 3 m'ye kadar etki ediyor. Ne kadar iş yapar?",
+"seviye-fizik:14":"İletken bir küre durgun bir yük taşıyor. Kürenin içindeki elektrik alan nedir?",
+"fizik-1:0":"1 km'de kaç metre var?",
+"fizik-1:1":"Bir araba 72 km/h hızla gidiyor. Bu kaç m/s eder?",
+"fizik-1:2":"Sürat (speed) ile hız (velocity) arasındaki fark nedir?",
+"fizik-1:3":"3 m doğuya, sonra 4 m kuzeye yürüyorsun. Başladığın yerden ne kadar uzaktasın?",
+"fizik-1:4":"Bunlardan hangisi bir vektördür?",
+"fizik-1:5":"Bir araba 4 saniyede 0'dan 20 m/s'ye çıkıyor. Ortalama ivmesi nedir?",
 /* ---------- ACCT 1A: Ch. 1–2 ---------- */
 "acct-1:0":"Bir müşteri, şirketin gelecek yıl yapacağı hizmet için 50.000 $ ödüyor. Kayıt nedir?",
 "acct-1:1":"Şirket bugün gelecek yılı kapsayan bir sigorta poliçesi için 12.000 $ ödüyor. Kayıt nedir?",

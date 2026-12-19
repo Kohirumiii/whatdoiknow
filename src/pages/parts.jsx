@@ -14,9 +14,9 @@ export function QuizCard({ z, attempts, uid, showSubject = true }) {
     <h3>{showSubject ? name : isPlace ? "Seviye testi" : z.lesson}</h3>
     <small>
       {isPlace ? <>{showSubject && "Seviye testi · "}{z.qs.length} soru · kolaydan zora</>
-        : <>{showSubject && z.lesson + ": "}{z.title}<span className="lvl">{lvName(z.level || 1)}</span> · {z.qs.length} soru</>}
+        : <>{showSubject && z.lesson + ": "}{z.title}<span className="lvl">{lvName(z.level || 1, z.code)}</span> · {z.qs.length} soru</>}
       {lock ? <><br /><span className="lock">Kilitli: önce {lock.lesson} testinden en az %{Math.round(PASS * 100)} al</span></>
-        : b && <><br /><span className="best">{isPlace ? `Son sonucun: ${placeName(b.level)}` : `En iyi puanın: ${b.score}/${b.total}`}</span></>}
+        : b && <><br /><span className="best">{isPlace ? `Son sonucun: ${placeName(b.level, z.code)}` : `En iyi puanın: ${b.score}/${b.total}`}</span></>}
     </small>
   </>;
   const style = { "--sc": subjectColor(z.code) };
@@ -33,7 +33,7 @@ export function Feed({ items, profileOf, uid, attempts }) {
         return (
           <li key={r.id}>
             <b style={{ color: p?.color || "var(--blue)" }}>{r.user_id === uid ? "Sen" : p?.name || "?"}</b>
-            <span>{r.subject}{r.part && r.kind !== "review" ? " (yanlışlar)" : ""}{r.kind === "placement" ? `: ${placeName(r.level)}` : ""}</span>
+            <span>{r.subject}{r.part && r.kind !== "review" ? " (yanlışlar)" : ""}{r.kind === "placement" ? `: ${placeName(r.level, findQuiz(r.quiz)?.code)}` : ""}</span>
             <span className="num">{r.score}/{r.total}</span>
             <span className="earn">+{beansOf(r, attempts)}<Bean size={15} /></span>
           </li>

@@ -1,3 +1,4 @@
+import { PHYSICS_PLACEMENT } from "./physics.js";
 /* What do I know?: SEVİYE TESTLERİ
    Her ders için 3 seviyeli bir seviye belirleme testi. Sorular kolaydan zora gider.
    lv = sorunun seviyesi (1 = Başlangıç, 2 = Orta, 3 = İleri).
@@ -305,5 +306,6 @@ export const PLACEMENT = [
 {lv:3,q:"The negative form of のみます (drink) is…",ok:"のみません",no:["のみました","のみたい","のみます か"],why:"-masen = negative."},
 {lv:3,q:"How do you read 日本 (Japan)?",ok:"にほん (Nihon)",no:["にちほん","ひもと","やまと"],why:"日 = sun/day, 本 = origin."},
 {lv:3,q:"\"Please wait\" is…",ok:"まってください",no:["まちます","まちました","まって います"],why:"Te-form + kudasai = please do."},
-{lv:3,q:"山 means…",ok:"mountain",no:["river","tree","person"],why:"yama. 川 = river, 木 = tree, 人 = person."}]}
+{lv:3,q:"山 means…",ok:"mountain",no:["river","tree","person"],why:"yama. 川 = river, 木 = tree, 人 = person."}]},
+...PHYSICS_PLACEMENT,
 ];

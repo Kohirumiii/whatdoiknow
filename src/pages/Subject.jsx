@@ -23,7 +23,7 @@ export default function Subject() {
         {s.placement && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
         {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
       </div>
-      {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level)})</small></h2>
+      {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level, s.code)})</small></h2>
         <TopicMap pid={s.placement.id} wrong={lp.wrong} asked={lp.asked} attempts={attempts} uid={uid} /></>}
       {s.placement && <><h2 className="sec">Konular ve kaynaklar</h2><TopicResources pid={s.placement.id} attempts={attempts} uid={uid} /></>}
       <h2 className="sec">Notlar</h2>

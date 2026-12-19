@@ -194,6 +194,52 @@ export const TOPICS = {
       read: { t: "Tae Kim's Guide: Kanji bölümü", url: "https://guidetojapanese.org/learn/" },
       video: { t: "Beginner kanji", q: "JLPT N5 kanji for beginners" } },
   ],
+  "seviye-fizik": [
+    { name: "F1: birimler, hız, ivme ve serbest düşme", qs: [0, 1, 3], quiz: "fizik-1",
+      read: { t: "OpenStax College Physics 2e, Bölüm 1-2 (cebirle, başlangıç için)", url: OS("college-physics-2e") },
+      video: { t: "Khan Academy: one-dimensional motion", q: "Khan Academy one dimensional motion physics" } },
+    { name: "F1: Newton yasaları ve kuvvet", qs: [2, 4],
+      read: { t: "OpenStax College Physics 2e, Bölüm 4 (Newton's laws)", url: OS("college-physics-2e") },
+      video: { t: "Newton's laws", q: "Khan Academy Newton's laws of motion" } },
+    { name: "F2: enerji ve momentum", qs: [5, 6],
+      read: { t: "OpenStax College Physics 2e, Bölüm 7-8 (work, energy, momentum)", url: OS("college-physics-2e") },
+      video: { t: "Energy ve momentum", q: "Khan Academy kinetic energy momentum conservation" } },
+    { name: "F2: dalgalar", qs: [8],
+      read: { t: "OpenStax College Physics 2e, Bölüm 16 (oscillations and waves)", url: OS("college-physics-2e") },
+      video: { t: "Wave speed, frequency, wavelength", q: "wave speed frequency wavelength physics lesson" } },
+    { name: "F2: elektrik ve devreler", qs: [7, 9],
+      read: { t: "OpenStax College Physics 2e, Bölüm 18-21 (electric charge, circuits)", url: OS("college-physics-2e") },
+      video: { t: "Coulomb's law ve circuits", q: "Khan Academy Coulomb's law resistors in parallel" } },
+    { name: "F3: calculus'lu hareket ve iş", qs: [10, 11, 13],
+      read: { t: "OpenStax University Physics Vol. 1, Bölüm 3 ve 7", url: OS("university-physics-volume-1") },
+      video: { t: "MIT 8.01 Classical Mechanics", q: "MIT 8.01 classical mechanics lecture" } },
+    { name: "F3: dönme hareketi", qs: [12],
+      read: { t: "OpenStax University Physics Vol. 1, Bölüm 10-11 (rotation, rolling)", url: OS("university-physics-volume-1") },
+      video: { t: "Rolling motion ve moment of inertia", q: "rolling without slipping moment of inertia disk ring race" } },
+    { name: "F3: elektrik alan ve Gauss yasası", qs: [14],
+      read: { t: "OpenStax University Physics Vol. 2, Bölüm 6 (Gauss's law)", url: OS("university-physics-volume-2") },
+      video: { t: "MIT 8.02 Electricity and Magnetism", q: "MIT 8.02 Gauss's law lecture" } },
+  ],
+  "seviye-ileri-fizik": [
+    { name: "F4: titreşimler ve matematiksel yöntemler (Fourier)", qs: [0, 5],
+      read: { t: "MIT OCW 8.03 Vibrations and Waves (notlar, ödevler, çözümler)", url: "https://ocw.mit.edu/search/?q=8.03" },
+      video: { t: "Damped oscillations, Fourier series", q: "MIT 8.03 damped harmonic oscillator lecture" } },
+    { name: "F4: elektromanyetizma (Maxwell denklemleri)", qs: [1, 2],
+      read: { t: "David Tong, Electromagnetism ders notları (link olarak)", url: "https://davidtong.org/teaching/" },
+      video: { t: "MIT 8.07 / Maxwell's equations", q: "Maxwell's equations differential form lecture" } },
+    { name: "F4: modern fizik ve özel görelilik", qs: [3, 4],
+      read: { t: "OpenStax University Physics Vol. 3, Bölüm 5-6 (relativity, photons and matter waves)", url: OS("university-physics-volume-3") },
+      video: { t: "Special relativity", q: "MIT 8.20 special relativity lecture" } },
+    { name: "F5: analitik mekanik (Lagrange, Hamilton)", qs: [6, 7], quiz: "ileri-fizik-1",
+      read: { t: "David Tong, Classical Dynamics ders notları (link olarak)", url: "https://davidtong.org/teaching/" },
+      video: { t: "Susskind: The Theoretical Minimum, Classical Mechanics", q: "Susskind Theoretical Minimum classical mechanics lecture 1" } },
+    { name: "F5: kuantum mekaniği", qs: [8, 9, 10, 12],
+      read: { t: "MIT OCW 8.04 Quantum Physics I (notlar, ödevler, sınavlar)", url: "https://ocw.mit.edu/search/?q=8.04" },
+      video: { t: "MIT 8.04 Quantum Physics I", q: "MIT 8.04 quantum physics Allan Adams lecture" } },
+    { name: "F5: istatistiksel fizik", qs: [11],
+      read: { t: "MIT OCW 8.044 Statistical Physics I", url: "https://ocw.mit.edu/search/?q=8.044" },
+      video: { t: "Boltzmann distribution", q: "canonical ensemble Boltzmann factor lecture" } },
+  ],
 };
 
 export const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
@@ -221,6 +267,9 @@ const SEP = p => "https://plato.stanford.edu/entries/" + p + "/";
 const PA = OS("principles-financial-accounting");
 const EARLE = "https://opentextbc.ca/physicalgeology2ed/wp-content/uploads/sites/298/2019/08/";
 
+const PH = sim => `https://phet.colorado.edu/sims/html/${sim}/latest/${sim}_all.html`;
+const HP = p => "http://hyperphysics.phy-astr.gsu.edu/hbase/" + p;
+const TONG = p => "https://davidtong.org/teaching/" + p + "/";
 const HV = (ch, id) => ["Dersin kendi videosu: " + ch + " paketi", "https://youtu.be/" + id];
 
 const RES = {
@@ -310,6 +359,24 @@ const RES = {
     { v: [["Wa, mo, ka, no particles (JLPT N5)", Y("_Hkvm-CbRL0")]], a: [["Tofugu: Particle は (topic marker)", TF("japanese-grammar/particle-wa/")]] },
     { v: [["Past tense and past negative of masu verbs", Y("L6UU-AYJuVI")]], a: [["Tofugu: 〜ます polite form", TF("japanese-grammar/masu/")]] },
     { v: [["Learn 117 basic kanji for JLPT N5", Y("HQCkq4rIv-E")]], a: [["Tofugu: How should you learn kanji?", TF("japanese/how-to-learn-kanji/")]] },
+  ],
+  "seviye-fizik": [
+    { v: [], a: [["OpenStax College Physics 2e", OS("college-physics-2e")], ["PhET: Forces and Motion Basics", PH("forces-and-motion-basics")], ["HyperPhysics: Motion", HP("mot.html")]] },
+    { v: [], a: [["OpenStax College Physics 2e", OS("college-physics-2e")], ["HyperPhysics: Newton's laws", HP("newt.html")]] },
+    { v: [], a: [["OpenStax College Physics 2e", OS("college-physics-2e")], ["PhET: Energy Skate Park: Basics", PH("energy-skate-park-basics")], ["PhET: Collision Lab", PH("collision-lab")]] },
+    { v: [], a: [["OpenStax College Physics 2e", OS("college-physics-2e")], ["PhET: Wave on a String", PH("wave-on-a-string")]] },
+    { v: [], a: [["OpenStax College Physics 2e", OS("college-physics-2e")], ["PhET: Circuit Construction Kit: DC", PH("circuit-construction-kit-dc")], ["PhET: Coulomb's Law", PH("coulombs-law")]] },
+    { v: [], a: [["OpenStax University Physics Vol. 1", OS("university-physics-volume-1")], ["PhET: Projectile Motion", PH("projectile-motion")]] },
+    { v: [], a: [["OpenStax University Physics Vol. 1", OS("university-physics-volume-1")], ["HyperPhysics: Rotation", HP("rotcon.html")]] },
+    { v: [], a: [["OpenStax University Physics Vol. 2", OS("university-physics-volume-2")], ["HyperPhysics: Gauss's law", HP("electric/gaulaw.html")]] },
+  ],
+  "seviye-ileri-fizik": [
+    { v: [], a: [["MIT OCW 8.03 Vibrations and Waves", "https://ocw.mit.edu/search/?q=8.03"], ["LibreTexts Physics", "https://phys.libretexts.org"]] },
+    { v: [], a: [["David Tong: Electromagnetism (ders notları)", TONG("electromagnetism")], ["MIT OCW 8.07 Electromagnetism II", "https://ocw.mit.edu/search/?q=8.07"]] },
+    { v: [], a: [["OpenStax University Physics Vol. 3", OS("university-physics-volume-3")], ["David Tong: Dynamics and Relativity", TONG("dynamics-and-relativity")]] },
+    { v: [], a: [["David Tong: Classical Dynamics (ders notları)", TONG("classical-dynamics")], ["MIT OCW 8.09 Classical Mechanics III", "https://ocw.mit.edu/search/?q=8.09"]] },
+    { v: [], a: [["David Tong: Quantum Mechanics (ders notları)", TONG("quantum-mechanics")], ["MIT OCW 8.04 Quantum Physics I", "https://ocw.mit.edu/search/?q=8.04"]] },
+    { v: [], a: [["David Tong: Statistical Physics (ders notları)", TONG("statistical-physics")], ["MIT OCW 8.044 Statistical Physics I", "https://ocw.mit.edu/search/?q=8.044"]] },
   ],
 };
 for (const [pid, list] of Object.entries(RES)) list.forEach((r, i) => {
