@@ -15,7 +15,7 @@ export const lvName = (n, code) => ownLevels(code)?.lvNames?.[n] || LV[n] || "Se
 export const placeName = (n, code) => { const o = ownLevels(code)?.placeNames; return o ? o[n] || o[0] : PN[n] || "Başlangıç"; };
 
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, qt: QT[z.id + ":" + k], opts, a: opts.indexOf(q.ok), why: q.why || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
+export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, qt: QT[z.id + ":" + k], opts, a: opts.indexOf(q.ok), why: q.why || "", we: q.we || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
 
 /* Dersler: kodu ve adıyla, testleri sırasıyla. */
 const num = id => +(id.match(/(\d+)$/) || [0, 0])[1];

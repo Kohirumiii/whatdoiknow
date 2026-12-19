@@ -1,6 +1,26 @@
 /* Soruların küçük Türkçe çevirisi (sorunun altında gösterilir). Anahtar: "testId:soruSırası".
    Dil dersleri (İngilizce, Latince, Japonca, Türkçe, Osmanlıca) bilerek çevrilmez. Sadece sayı olan sorular da çevrilmez. */
 export const QT = {
+/* ---------- İleri Fizik ---------- */
+"seviye-ileri-fizik:0":"x″ + 2βx′ + ω₀²x = 0 hareketi ne zaman kritik sönümlüdür?",
+"seviye-ileri-fizik:1":"Gauss yasasının diferansiyel hâline göre ∇·E neye eşittir?",
+"seviye-ileri-fizik:2":"Hangisi Faraday yasasının diferansiyel hâlidir?",
+"seviye-ileri-fizik:3":"Momentumu p olan bir parçacığın de Broglie dalga boyu nedir?",
+"seviye-ileri-fizik:4":"Bir saat v = 0,6c hızla hareket ediyor. Lorentz faktörü γ nedir?",
+"seviye-ileri-fizik:5":"Tek fonksiyonun (odd function) Fourier serisi sadece neleri içerir?",
+"seviye-ileri-fizik:6":"Bir sistemin Lagrangian'ı nasıl tanımlanır?",
+"seviye-ileri-fizik:7":"Lagrangian bir q koordinatına bağlı değil (q döngüsel). Bundan ne çıkar?",
+"seviye-ileri-fizik:8":"Sonsuz kare kuyuda enerji seviyeleri n'ye nasıl bağlıdır?",
+"seviye-ileri-fizik:9":"[x, p] komütatörü nedir?",
+"seviye-ileri-fizik:10":"Kuantum harmonik osilatörün taban durum enerjisi nedir?",
+"seviye-ileri-fizik:11":"Kanonik toplulukta enerjisi E olan bir durumun olasılığı neyle orantılıdır?",
+"seviye-ileri-fizik:12":"Spin-½ bir parçacık için S_z'yi ölçüyorsun. Hangi sonuçlar mümkün?",
+"ileri-fizik-1:0":"Euler–Lagrange denklemi hangisidir?",
+"ileri-fizik-1:1":"L = ½mẋ² − ½kx² için hareket denklemi nedir?",
+"ileri-fizik-1:2":"Basit bir sarkacın (sabit uzunluk, bir düzlemde sallanıyor) kaç genelleştirilmiş koordinata ihtiyacı var?",
+"ileri-fizik-1:3":"Noether teoremi: fizik yasaları zamanla değişmiyorsa ne korunur?",
+"ileri-fizik-1:4":"Hamiltonyen, Lagrangian'dan nasıl kurulur?",
+"ileri-fizik-1:5":"Hamilton denklemlerinde q̇ neye eşittir?",
 /* ---------- Temel Fizik ---------- */
 "seviye-fizik:0":"Bir araba 2 saatte 120 km yol alıyor. Ortalama hızı nedir?",
 "seviye-fizik:1":"Kuvvetin SI birimi nedir?",

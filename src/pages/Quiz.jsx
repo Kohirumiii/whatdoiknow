@@ -169,7 +169,7 @@ export default function Quiz() {
           <div className="review">
             {st.items.map((it, k) => { const pk = st.picks[k], good = pk === it.a, dir = it.ar ? "auto" : undefined;
               return <div key={k} className={"rv" + (good ? "" : " bad")}><p dir={dir}>{k + 1}. {it.q}{it.qt && <small className="qt">{it.qt}</small>}</p>
-                <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">Senin cevabın: {it.opts[pk]}</span><br /><span className="c">Doğru: {it.opts[it.a]}</span></>}<br />{it.why}</div></div>; })}
+                <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">Senin cevabın: {it.opts[pk]}</span><br /><span className="c">Doğru: {it.opts[it.a]}</span></>}<br />{it.why}{it.we && <small className="qt">{it.we}</small>}</div></div>; })}
           </div>
         </div>
       </>
@@ -200,7 +200,7 @@ export default function Quiz() {
             </div>
             <p className="keys">İpucu: A, B, C, D veya 1–4 tuşlarıyla seç, Enter ile cevapla. Ctrl+Z geri alır, Ctrl+Y yineler.</p>
           </> : <>
-            <div className={"fb " + (p === it.a ? "ok" : "bad")}><b>{p === it.a ? "Doğru!" : "Yanlış. Doğru cevap: " + L[it.a]}</b>{it.why}</div>
+            <div className={"fb " + (p === it.a ? "ok" : "bad")}><b>{p === it.a ? "Doğru!" : "Yanlış. Doğru cevap: " + L[it.a]}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>
             <div className="next">
               {last ? <button className="solid" onClick={() => { window.scrollTo?.(0, 0); up(() => ({ view: "done" })); }}>Sonucu gör</button>
                 : <button className="solid" onClick={next}>Sonraki soru</button>}
