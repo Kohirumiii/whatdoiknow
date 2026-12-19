@@ -1,14 +1,17 @@
 import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
-import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, wrongIds, subjectOf } from "../lib/quiz.js";
+import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, reviewPlan, subjectOf, dayKey } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/beans.js";
 import { QuizCard, Feed } from "./parts.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
 const hello = () => { const h = new Date().getHours(); return h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; };
 
+const todaySubjects = (attempts, id) => [...new Set(attempts.filter(r => r.user_id === id && dayKey(r.created_at) === dayKey(Date.now())).map(r => r.subject))];
+
 function Person({ p, attempts, you }) {
   const tot = totalBeans(attempts, p.id), today = todayBeans(attempts, p.id), r = rankOf(tot), s = streak(attempts, p.id);
+  const subs = todaySubjects(attempts, p.id);
   return (
     <div className="person" style={{ "--c": p.color || "var(--blue)" }}>
       <Cup fill={today / DAILY_GOAL} size={72} />
@@ -16,20 +19,21 @@ function Person({ p, attempts, you }) {
         <h3>{p.name || "Sen"} <span className="rank">{r.name}</span></h3>
         <p className="pline"><b>{today}</b>/{DAILY_GOAL} bugün · <b>{tot}</b> toplam <Bean size={14} /> · <b>{s}</b> gün seri</p>
         <p className={"done " + (today >= DAILY_GOAL ? "y" : "n")}>{today >= DAILY_GOAL ? "Bugünün fincanı doldu ✓" : today ? "Fincan doluyor…" : "Bugün henüz başlamadı"}</p>
+        {!you && subs.length > 0 && <p className="hint">Bugün çalıştığı: {subs.join(", ")}</p>}
       </div>
     </div>
   );
 }
 
 export default function Today() {
-  const { me, uid, attempts, tables, status, errText, profileOf, remote } = useData();
+  const { me, partner, uid, attempts, theirs, everyone, status, errText, profileOf, remote } = useData();
   const next = [];
   for (const s of SUBJECTS) {
     const z = s.quizzes.find(q => !passed(attempts, uid, q.id) && !lockedBy(attempts, uid, q));
     if (z) next.push(z);
   }
   const place = SUBJECTS.map(s => s.placement).filter(p => p && !lastPlacement(attempts, uid, p.id));
-  const wrong = wrongIds(attempts, uid).length;
+  const plan = reviewPlan(attempts, uid), wrong = plan.due.length;
   const today = todayBeans(attempts, uid), full = today >= DAILY_GOAL;
   const main = next[0] || place[0];
   return (
@@ -49,14 +53,18 @@ export default function Today() {
           <p><b>{today}</b> / {DAILY_GOAL} <Bean size={16} /> Her doğru cevap 1 çekirdek. Bir testten %{Math.round(PASS * 100)} alırsan +{BONUS_PASS}.</p>
           <div className="next">
             {main && <Link className="solid" to={"/test/" + main.id}>{subjectOf(main.code)?.name}: {main.start ? "seviye testi" : main.lesson}</Link>}
-            {wrong > 0 && <Link className="ghost" to="/test/tekrar">Yanlışları tekrar et ({wrong})</Link>}
+            {wrong > 0 && <Link className="ghost" to="/test/tekrar">Bugünkü tekrar ({wrong} soru)</Link>}
             <Link className="ghost" to="/test/karisik">Karışık 10 soru</Link>
           </div>
+          {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Tekrar sırası: yarın {plan.tomorrow} soru{plan.later > 0 ? `, daha sonra ${plan.later} soru` : ""}. Yanlış yaptığın sorular 1, 3 ve 7 gün sonra tekrar gelir.</p>}
         </div>
       </section>
 
-      <h2 className="sec">Durumun</h2>
-      <div className="duo">{me && <Person p={me} you attempts={attempts} />}</div>
+      <h2 className="sec">{partner ? "Bugün ikimiz" : "Durumun"}</h2>
+      <div className="duo">
+        {me && <Person p={me} you attempts={attempts} />}
+        {partner && <Person p={partner} attempts={theirs} />}
+      </div>
 
       {next.length > 0 && <>
         <h2 className="sec">Sıradaki testler</h2>
@@ -69,7 +77,7 @@ export default function Today() {
       </>}
 
       <h2 className="sec">Son hareketler</h2>
-      <Feed items={attempts.slice(0, 12)} profileOf={profileOf} uid={uid} attempts={attempts} />
+      <Feed items={everyone.slice(0, 12)} profileOf={profileOf} uid={uid} attempts={everyone} />
     </>
   );
 }

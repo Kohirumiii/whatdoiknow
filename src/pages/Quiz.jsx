@@ -5,10 +5,10 @@ import { useData } from "../state.jsx";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
 import { TopicMap } from "./parts.jsx";
-import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, wrongIds, questionOf } from "../lib/quiz.js";
+import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf } from "../lib/quiz.js";
 
 const MIX = { id: "karisik", code: "10", subject: "Karışık test", lesson: "Rastgele 10 soru", title: "" };
-const REVIEW = { id: "tekrar", code: "↺", subject: "Yanlışların tekrarı", lesson: "Daha önce yanlış yaptığın sorular", title: "" };
+const REVIEW = { id: "tekrar", code: "↺", subject: "Yanlışların tekrarı", lesson: "Bugün tekrar zamanı gelen sorular (1-3-7 gün)", title: "" };
 
 function build(id, attempts, uid) {
   if (id === "karisik") {
@@ -16,7 +16,7 @@ function build(id, attempts, uid) {
     return { z: MIX, items };
   }
   if (id === "tekrar") {
-    const items = shuffle(wrongIds(attempts, uid)).slice(0, 10).map(qi => { const x = questionOf(qi); return makeItem(x.q, x.z, x.k); });
+    const items = shuffle(reviewPlan(attempts, uid).due).slice(0, 10).map(qi => { const x = questionOf(qi); return makeItem(x.q, x.z, x.k); });
     return items.length ? { z: REVIEW, items } : null;
   }
   const z = findQuiz(id);

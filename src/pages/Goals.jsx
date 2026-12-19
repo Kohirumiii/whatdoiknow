@@ -9,7 +9,7 @@ const fmtWeek = w => { const d = new Date(w + "T00:00:00"), e = new Date(d); e.s
   const o = { day: "numeric", month: "short" }; return d.toLocaleDateString("tr-TR", o) + " – " + e.toLocaleDateString("tr-TR", o); };
 
 export default function Goals() {
-  const { uid, attempts, tables, ins, del } = useData();
+  const { uid, attempts, tables, ins, del, partner, theirs, theirTables } = useData();
   const { goals, checks } = tables;
   const ctx = { attempts, checks };
   const [busy, setBusy] = useState(false), [err, setErr] = useState("");
@@ -49,6 +49,17 @@ export default function Goals() {
         </table>
       </div>
       <AddGoal busy={busy} onAdd={title => act(() => ins("goals", { title, who: uid }))} />
+
+      {partner && <>
+        <h2 className="sec">{partner.name || "Sevgilin"} bugün</h2>
+        <p className="hint">Sadece görmek için. Onun hedeflerini o işaretler.</p>
+        <ul className="pgoals">
+          {[FINCAN, ...theirTables.goals].map(g => {
+            const done = isDone(g, partner.id, t, { attempts: theirs, checks: theirTables.checks });
+            return <li key={g.id} className={done ? "on" : ""}><span className={"tick sm" + (done ? " on" : "")} aria-hidden="true">{done ? "✓" : ""}</span>{g.title}{g.auto && <small className="auto"> · {todayBeans(theirs, partner.id)}/{DAILY_GOAL}</small>}</li>;
+          })}
+        </ul>
+      </>}
 
       <h2 className="sec">Geçmiş haftalar</h2>
       {past.length ? (

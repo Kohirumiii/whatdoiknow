@@ -33,6 +33,10 @@ export default function Me() {
       </>}
       <h3>Görünüm</h3>
       <div className="chips">{[["", "Otomatik"], ["light", "Açık"], ["dark", "Koyu"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>
+      <h3>Telefona kur</h3>
+      <p className="hint">Site uygulama gibi ana ekrana eklenir, tam ekran açılır ve internet yokken de açılır.
+        <br /><b>iPhone:</b> Safari'de aç → Paylaş düğmesi → "Ana Ekrana Ekle".
+        <br /><b>Android:</b> Chrome'da aç → sağ üstteki ⋮ menü → "Uygulamayı yükle" ya da "Ana ekrana ekle".</p>
       {msg && <p className="hint" role="status">{msg}</p>}
       {remote && <button className="ghost" onClick={signOut}>Çıkış yap</button>}
     </section>

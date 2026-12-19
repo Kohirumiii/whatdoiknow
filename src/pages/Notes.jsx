@@ -17,7 +17,7 @@ export function NoteList({ notes, profileOf, uid }) {
           <Link key={n.id} className="card note" style={{ "--sc": subjectColor(n.subject) }} to={"/not/" + n.id}>
             <span className="code">{n.kind === "drawing" ? "✎" : n.subject || "•"}</span>
             <h3>{n.title || (n.kind === "drawing" ? "Adsız çizim" : "Adsız not")}</h3>
-            <small>{subjName(n.subject)} · {n.kind === "drawing" ? "çizim" : "yazı"}
+            <small>{subjName(n.subject)} · {n.kind === "drawing" ? "çizim" : "yazı"}{n.created_by === uid && n.shared && <span className="lvl">paylaşıldı</span>}
               <br />{n.created_by === uid ? "Sen" : p?.name || "?"} · {fmt(n.updated_at || n.created_at)}</small>
           </Link>
         );

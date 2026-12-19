@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { useData } from "../state.jsx";
 import { Link } from "react-router-dom";
 import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
 import { topicReport, ytSearch, TOPICS } from "../data/topics.js";
@@ -52,7 +54,24 @@ function Links({ t, attempts, uid }) {
     {z && !lock && <Link to={"/test/" + z.id}>📝 Test: {z.lesson}</Link>}
     {vids.map(v => <a key={v.url} href={v.url} target="_blank" rel="noreferrer">▶ {v.t}</a>)}
     {(t.links || []).map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">📄 {l.t}</a>)}
+    {t.read && !(t.links || []).some(l => l.url === t.read.url) && <Read r={t.read} />}
   </span>;
+}
+
+/* Okuma önerisi. Linki varsa ücretsiz açık kaynak (OpenStax gibi kitapların sayfasında PDF indirme de var).
+   buy = satın alınacak kitap: "Kitaplarıma ekle" der, Kaynaklar'da okuma listesine düşer. own = kitap sende var. */
+const FREE_PDF = /openstax\.org|opentextbc\.ca/;
+function Read({ r }) {
+  const { tables, ins } = useData();
+  const [busy, setBusy] = useState(false);
+  const title = r.book || r.t.split(/[,:]/)[0].trim();
+  const listed = tables.resources.some(x => x.kind === "book" && x.title.toLocaleLowerCase("tr") === title.toLocaleLowerCase("tr"));
+  if (r.url) return <a href={r.url} target="_blank" rel="noreferrer">📖 Oku: {r.t} <em className="tag free">{FREE_PDF.test(r.url) ? "ücretsiz · PDF var" : "ücretsiz"}</em></a>;
+  if (r.own) return <span>📖 {r.t} <em className="tag">kitabın sende</em></span>;
+  if (r.buy) return <span>📖 {r.t} <em className="tag buy">satın alınacak</em>{" "}
+    {listed ? <em className="tag">Kitaplarımda ✓</em>
+      : <button className="ghost sm" disabled={busy} onClick={async () => { setBusy(true); try { await ins("resources", { kind: "book", title, note: r.t, status: "todo" }); } catch (e) { console.error(e); } setBusy(false); }}>Kitaplarıma ekle</button>}</span>;
+  return <span>💡 {r.t}</span>;
 }
 export function TopicMap({ pid, wrong, asked, attempts, uid }) {
   const rep = topicReport(pid, wrong, asked);

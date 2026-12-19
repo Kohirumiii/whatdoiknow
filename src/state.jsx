@@ -70,15 +70,20 @@ export function DataProvider({ children }) {
   }, [uid]);
 
   const value = useMemo(() => {
-    /* Bireysel site: herkes sadece kendi verisini görür. */
+    /* Herkes kendi verisiyle çalışır; sevgilinin ilerlemesi yarış olmadan, sadece görmek için gelir.
+       attempts / tables = senin. theirs = sevgilinin denemeleri; theirTables = onun hedefleri ve tikleri.
+       Notlarda: kendi notların + onun "paylaş" dediği notlar. */
     const me = profiles.find(p => p.id === uid) || (uid ? { ...LOCAL_USER, id: uid, name: "" } : null);
-    const partner = null;
-    const own = r => (r.user_id ?? r.created_by ?? uid) === uid;
+    const partner = profiles.find(p => p.id !== uid) || null;
+    const owner = r => r.user_id ?? r.created_by ?? uid;
+    const own = r => owner(r) === uid;
     const mine = attempts.filter(own);
-    const myTables = Object.fromEntries(TABLES.map(t => [t, tables[t].filter(own)]));
+    const theirs = partner ? attempts.filter(r => owner(r) === partner.id) : [];
+    const myTables = Object.fromEntries(TABLES.map(t => [t, tables[t].filter(t === "notes" ? r => own(r) || r.shared : own)]));
+    const theirTables = partner ? { goals: tables.goals.filter(r => owner(r) === partner.id), checks: tables.checks.filter(r => owner(r) === partner.id) } : { goals: [], checks: [] };
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, session, uid, me, partner, profiles: me ? [me] : [], attempts: mine, tables: myTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, session, uid, me, partner, profiles: [me, partner].filter(Boolean), attempts: mine, theirs, everyone: attempts, tables: myTables, theirTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
   }, [session, uid, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload]);
 

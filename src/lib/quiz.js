@@ -82,3 +82,33 @@ export function wrongIds(attempts, uid) {
   }
   return [...last].filter(([q, w]) => w && questionOf(q)).map(([q]) => q);
 }
+
+/* Aralıklı tekrar (1-3-7 gün). Sadece yanlış yapılmış sorular takip edilir.
+   Yanlış → hemen tekrar listesine girer. Tekrarda doğru → 1 gün sonra tekrar gelir, sonra 3 gün, sonra 7 gün.
+   7 gün sonra da doğruysa öğrenilmiş sayılır ve listeden çıkar. Arada bir kez yanlış yapılırsa baştan başlar.
+   Vaktinden önce (mesela karışık testte) doğru yapmak sırayı ilerletmez. Ayrı tablo gerekmez: geçmiş denemelerden hesaplanır. */
+const GAPS = [1, 3, 7];
+const addDays = (day, n) => { const d = new Date(day + "T12:00:00"); d.setDate(d.getDate() + n); return dayKey(d); };
+export function reviewPlan(attempts, uid) {
+  const st = new Map(); /* soru -> { step, due }  step 0 = ilk doğruyu bekliyor */
+  const rows = attempts.filter(r => r.user_id === uid).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+  for (const r of rows) {
+    const day = dayKey(r.created_at), wrong = new Set(r.wrong || []);
+    let asked = r.asked && r.asked.length ? r.asked : null;
+    if (!asked && !r.part) { const z = findQuiz(r.quiz); asked = z ? z.qs.map((_, k) => r.quiz + ":" + k) : []; }
+    for (const q of new Set([...(asked || []), ...wrong])) {
+      if (wrong.has(q)) { st.set(q, { step: 0, due: day }); continue; }
+      const s = st.get(q);
+      if (!s || day < s.due) continue;
+      if (s.step >= GAPS.length) st.delete(q);
+      else st.set(q, { step: s.step + 1, due: addDays(day, GAPS[s.step]) });
+    }
+  }
+  const today = dayKey(Date.now()), tomorrow = addDays(today, 1);
+  const live = [...st].filter(([q]) => questionOf(q));
+  return {
+    due: live.filter(([, s]) => s.due <= today).map(([q]) => q),
+    tomorrow: live.filter(([, s]) => s.due === tomorrow).length,
+    later: live.filter(([, s]) => s.due > tomorrow).length,
+  };
+}
