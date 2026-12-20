@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useData } from "../state.jsx";
 import { totalBeans, rankOf, DAILY_GOAL, BONUS_PASS, BONUS_PLACE } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
+import { badges } from "../lib/badges.js";
 
 const COLORS = ["#7b4a2a", "#b0432a", "#2f7558", "#2e6b8a", "#a63a5c", "#8a6514"];
 
@@ -23,6 +24,11 @@ export default function Me() {
           <p className="hint">{r.next} olmak için {r.need} çekirdek daha.</p></>}
         <p className="hint">Nasıl kazanılır: her doğru cevap 1 çekirdek, bir ders testinden %70 ve üstü +{BONUS_PASS}, seviye testini bitirmek +{BONUS_PLACE}. Aynı soru günde sadece bir kez çekirdek verir. Günlük hedef {DAILY_GOAL} çekirdek. Haftalık toplamlarını Hedefler sayfasında görürsün.</p>
       </div>
+      <h2 className="sec">Rozetlerin</h2>
+      <ul className="badges">
+        {badges(attempts, uid).map(b => <li key={b.name} className={b.on ? "on" : ""} title={b.how}>
+          <span className="bi" aria-hidden="true">{b.icon}</span><b>{b.name}</b><small>{b.on ? "Kazandın ✓" : b.how}{!b.on && b.note ? ` · ${b.note}` : ""}</small></li>)}
+      </ul>
       <form onSubmit={e => { e.preventDefault(); save({ name: name.trim().slice(0, 40) }); }} className="row2">
         <label>Adın<input value={name} onChange={e => setName(e.target.value)} maxLength={40} required /></label>
         <button className="solid">Kaydet</button>

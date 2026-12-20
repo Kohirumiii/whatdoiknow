@@ -361,3 +361,29 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .tag{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--soft);margin-left:4px;white-space:nowrap}
 .tag.free{background:var(--okbg);color:var(--ok)}
 .tag.buy{background:var(--badbg);color:var(--bad)}
+
+/* Kartlar */
+.decks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.decks li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--sc);border-radius:14px;background:var(--bg)}
+.decks li>div{display:grid;gap:4px;min-width:0;flex:1}
+.decks .dd{color:var(--soft);font-size:13px}
+.decks .track{max-width:260px}
+.flash{max-width:560px;margin:0 auto}
+.fcard{display:grid;place-items:center;gap:12px;width:100%;min-height:240px;padding:28px 18px;margin:8px 0 14px;border:2px solid var(--sc);border-radius:20px;background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:center}
+.fcard .front{font-size:clamp(28px,8vw,46px);font-weight:700;line-height:1.25}
+.fcard .back{font-size:22px;font-weight:600;color:var(--sc)}
+.fcard .ex{font-size:15px;color:var(--soft)}
+.fcard .tap{font-size:14px;color:var(--soft)}
+.fcard.on{cursor:default}
+.next.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghost.bad{border-color:var(--bad);color:var(--bad)}
+.cardend{text-align:center;padding:24px 0}
+
+/* Rozetler */
+.badges{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badges li{display:grid;justify-items:center;text-align:center;gap:3px;padding:12px 8px;border:1px dashed var(--line);border-radius:14px;opacity:.55;filter:grayscale(1)}
+.badges li.on{opacity:1;filter:none;border-style:solid;background:var(--tint)}
+.badges .bi{font-size:28px}
+.badges small{color:var(--soft);font-size:12px}
+
+.weeksum{width:100%;border-collapse:collapse}.weeksum th,.weeksum td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.weeksum td:first-child{color:var(--soft)}

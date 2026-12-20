@@ -4,12 +4,13 @@ import { useData } from "../state.jsx";
 import { weeks, weekStart, todayBeans, DAILY_GOAL } from "../lib/beans.js";
 import { FINCAN, today, isDone, checkOf } from "../lib/goals.js";
 import { Bean } from "./icons.jsx";
+import { dayKey } from "../lib/quiz.js";
 
 const fmtWeek = w => { const d = new Date(w + "T00:00:00"), e = new Date(d); e.setDate(e.getDate() + 6);
   const o = { day: "numeric", month: "short" }; return d.toLocaleDateString("tr-TR", o) + " – " + e.toLocaleDateString("tr-TR", o); };
 
 export default function Goals() {
-  const { uid, attempts, tables, ins, del, partner, theirs, theirTables } = useData();
+  const { uid, me, attempts, tables, ins, del, partner, theirs, theirTables } = useData();
   const { goals, checks } = tables;
   const ctx = { attempts, checks };
   const [busy, setBusy] = useState(false), [err, setErr] = useState("");
@@ -61,6 +62,9 @@ export default function Goals() {
         </ul>
       </>}
 
+      <h2 className="sec">Bu hafta{partner ? " ikimiz" : ""}</h2>
+      <WeekSummary people={[[me, attempts], ...(partner ? [[partner, theirs]] : [])]} uid={uid} />
+
       <h2 className="sec">Geçmiş haftalar</h2>
       {past.length ? (
         <div className="scroll"><table>
@@ -86,5 +90,30 @@ function AddGoal({ onAdd, busy }) {
       <input value={v} onChange={e => setV(e.target.value)} placeholder="Yeni günlük hedef: örneğin 20 dakika kitap oku" maxLength={120} aria-label="Yeni günlük hedef" />
       <button className="ghost" disabled={busy || !v.trim()}>Ekle</button>
     </form>
+  );
+}
+
+/* Haftanın özeti: pazartesiden bugüne. Kazanan yok, sadece ne yapıldı. */
+function WeekSummary({ people, uid }) {
+  const cur = weekStart(Date.now());
+  const rows = people.map(([p, att]) => {
+    const w = att.filter(r => r.user_id === p.id && weekStart(r.created_at) === cur);
+    const tests = w.filter(r => r.kind !== "cards"), cards = w.filter(r => r.kind === "cards");
+    const bySubj = new Map(); for (const r of tests) { const k = r.subject.replace(/ \(.*\)$/, ""); bySubj.set(k, (bySubj.get(k) || 0) + 1); }
+    const top = [...bySubj].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+    return { p, beans: weeks(att).find(x => x.week === cur)?.beans[p.id] || 0, days: new Set(w.map(r => dayKey(r.created_at))).size, tests: tests.length,
+      correct: tests.reduce((n, r) => n + r.score, 0), cards: cards.reduce((n, r) => n + r.total, 0), top };
+  });
+  return (
+    <div style={{ overflowX: "auto" }}><table className="weeksum">
+      <thead><tr><th></th>{rows.map(r => <th key={r.p.id}>{r.p.id === uid ? "Sen" : r.p.name || "Sevgilin"}</th>)}</tr></thead>
+      <tbody>
+        <tr><td>Çalışılan gün</td>{rows.map(r => <td key={r.p.id}>{r.days} / 7</td>)}</tr>
+        <tr><td>Çekirdek</td>{rows.map(r => <td key={r.p.id}>{r.beans}</td>)}</tr>
+        <tr><td>Çözülen test</td>{rows.map(r => <td key={r.p.id}>{r.tests} ({r.correct} doğru)</td>)}</tr>
+        <tr><td>Çalışılan kart</td>{rows.map(r => <td key={r.p.id}>{r.cards}</td>)}</tr>
+        <tr><td>En çok çalışılan</td>{rows.map(r => <td key={r.p.id}>{r.top.join(", ") || "—"}</td>)}</tr>
+      </tbody>
+    </table></div>
   );
 }

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
+import { cardState, allDue } from "../lib/cards.js";
 import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, reviewPlan, subjectOf, dayKey } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/beans.js";
 import { QuizCard, Feed } from "./parts.jsx";
@@ -33,7 +34,7 @@ export default function Today() {
     if (z) next.push(z);
   }
   const place = SUBJECTS.map(s => s.placement).filter(p => p && !lastPlacement(attempts, uid, p.id));
-  const plan = reviewPlan(attempts, uid), wrong = plan.due.length;
+  const plan = reviewPlan(attempts, uid), wrong = plan.due.length, cardsDue = allDue(cardState(attempts, uid));
   const today = todayBeans(attempts, uid), full = today >= DAILY_GOAL;
   const main = next[0] || place[0];
   return (
@@ -54,6 +55,7 @@ export default function Today() {
           <div className="next">
             {main && <Link className="solid" to={"/test/" + main.id}>{subjectOf(main.code)?.name}: {main.start ? "seviye testi" : main.lesson}</Link>}
             {wrong > 0 && <Link className="ghost" to="/test/tekrar">Bugünkü tekrar ({wrong} soru)</Link>}
+            <Link className="ghost" to="/kartlar">{cardsDue > 0 ? `Kartlar (${cardsDue} tekrar)` : "Kelime kartları"}</Link>
             <Link className="ghost" to="/test/karisik">Karışık 10 soru</Link>
           </div>
           {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Tekrar sırası: yarın {plan.tomorrow} soru{plan.later > 0 ? `, daha sonra ${plan.later} soru` : ""}. Yanlış yaptığın sorular 1, 3 ve 7 gün sonra tekrar gelir.</p>}

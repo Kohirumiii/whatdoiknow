@@ -11,6 +11,8 @@ The site's interface is in Turkish.
 
 - **Placement tests:** 15 subjects, about 250 questions, split into levels. You need 60% to pass a level.
 - **Lesson quizzes:** short quizzes for each topic, from accounting chapters (Ch. 1–12) to English grammar, history, math, geology, personal finance, biology, philosophy, Japanese and physics.
+- **Flashcards:** decks for English, Japanese (hiragana, katakana, N5), Ottoman letters, Latin, accounting terms and physics formulas. Cards you don't know come back the same day; cards you know come back after 1, 3, 7 and 30 days. Card sessions are saved in the attempts table (kind = "cards"), so no new table is needed.
+- **Badges and weekly summary:** small personal badges on the profile page, and a "this week" summary for both of you on the Goals page. Nothing is a race.
 - **Physics, two courses:** Basic Physics starts from zero, and Advanced Physics is for a 2nd-year physics student. Physics has no official level system like A1–C2 or JLPT N5–N1, so the site uses its own levels: F1–F3 in Basic Physics (high school to first-year university) and F4–F5 in Advanced Physics (2nd and 3rd year).
 - **Coffee beans:** 1 bean for each correct answer. One question only gives a bean once a day, so you can't farm the same quiz. Bonus beans for passing a quiz (70%+) or finishing a placement test.
 - **Daily goals:** fill the cup (20 beans a day), plus goals we set for ourselves or for both of us.
