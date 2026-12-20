@@ -37,6 +37,7 @@ export const near = (z, d) => { const c = subjectOf(z.code)?.quizzes || [], k = 
 /* Önceki test geçilmediyse kilitli. Seviye testinde temel seviyeyi geçtiysen (level >= 1) ilk seviyelerdeki testler açılır. */
 export const lockedBy = (attempts, uid, z) => {
   if (z.start) return null;
+  if (passed(attempts, uid, z.id)) return null; /* geçtiğin test sonradan araya ders eklense de açık kalır */
   const p = near(z, -1); if (!p || passed(attempts, uid, p.id)) return null;
   const pl = subjectOf(z.code)?.placement, r = pl && attempts.find(a => a.user_id === uid && a.quiz === pl.id && !a.part);
   return r && (r.level || 0) >= Math.max(1, (z.level || 1) - 1) ? null : p;
