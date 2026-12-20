@@ -240,6 +240,29 @@ export const TOPICS = {
       read: { t: "MIT OCW 8.044 Statistical Physics I", url: "https://ocw.mit.edu/search/?q=8.044" },
       video: { t: "Boltzmann distribution", q: "canonical ensemble Boltzmann factor lecture" } },
   ],
+  "seviye-cince": [
+    { name: "HSK 1: pinyin ve dört ton", qs: [0], quiz: "cince-1",
+      read: { t: "Chinese Grammar Wiki, HSK 1 konuları", url: "https://resources.allsetlearning.com/chinese/grammar/HSK_1" },
+      video: { t: "Pinyin ve tonlar", q: "Mandarin Chinese four tones pinyin lesson for beginners" } },
+    { name: "HSK 1: selamlaşma ve tanışma", qs: [1, 2, 4], quiz: "cince-2",
+      read: { t: "Chinese Grammar Wiki, A1 dilbilgisi", url: "https://resources.allsetlearning.com/chinese/grammar/A1" },
+      video: { t: "Kendini tanıtmak", q: "introduce yourself in Mandarin Chinese beginner" } },
+    { name: "HSK 1: sayılar, tarih ve para", qs: [3], quiz: "cince-3",
+      read: { t: "Chinese Grammar Wiki, HSK 1 konuları", url: "https://resources.allsetlearning.com/chinese/grammar/HSK_1" },
+      video: { t: "Çince sayılar", q: "Chinese numbers 1-100 lesson beginners" } },
+    { name: "HSK 2: soru eki 吗 ve olumsuzluk 不", qs: [5, 7],
+      read: { t: "Chinese Grammar Wiki, HSK 2 konuları", url: "https://resources.allsetlearning.com/chinese/grammar/HSK_2" },
+      video: { t: "吗 soruları ve 不", q: "Chinese grammar ma questions bu negation beginner" } },
+    { name: "HSK 2: ölçü kelimeleri, kelime sırası ve saat", qs: [6, 8, 9],
+      read: { t: "Chinese Grammar Wiki, HSK 2 konuları", url: "https://resources.allsetlearning.com/chinese/grammar/HSK_2" },
+      video: { t: "Measure words (量词)", q: "Chinese measure words ge ben lesson" } },
+    { name: "HSK 3: 了, 过 ve 正在", qs: [10, 12, 13, 14],
+      read: { t: "Chinese Grammar Wiki, HSK 3 konuları", url: "https://resources.allsetlearning.com/chinese/grammar/HSK_3" },
+      video: { t: "了 ve 过 farkı", q: "Chinese grammar le vs guo explained" } },
+    { name: "HSK 3: karşılaştırma (比)", qs: [11],
+      read: { t: "Chinese Grammar Wiki, HSK 3 konuları", url: "https://resources.allsetlearning.com/chinese/grammar/HSK_3" },
+      video: { t: "比 ile karşılaştırma", q: "Chinese comparison bi sentence grammar" } },
+  ],
 };
 
 export const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
@@ -378,6 +401,7 @@ const RES = {
     { v: [], a: [["David Tong: Quantum Mechanics (ders notları)", TONG("quantum-mechanics")], ["MIT OCW 8.04 Quantum Physics I", "https://ocw.mit.edu/search/?q=8.04"]] },
     { v: [], a: [["David Tong: Statistical Physics (ders notları)", TONG("statistical-physics")], ["MIT OCW 8.044 Statistical Physics I", "https://ocw.mit.edu/search/?q=8.044"]] },
   ],
+  "seviye-cince": Array.from({ length: 7 }, () => ({ v: [], a: [["MDBG Çince sözlük (ücretsiz, CC-CEDICT)", "https://www.mdbg.net/chinese/dictionary"]] })),
 };
 for (const [pid, list] of Object.entries(RES)) list.forEach((r, i) => {
   const t = TOPICS[pid]?.[i]; if (!t) return;

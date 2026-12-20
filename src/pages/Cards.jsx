@@ -104,7 +104,7 @@ function Session({ id }) {
     <div className="flash" style={{ "--sc": subjectColor(deck.code) }}>
       <div className="qno">Kalan {q.length} kart{cid in first ? " · tekrar" : ""}</div>
       <button className={"fcard" + (flip ? " on" : "")} onClick={() => setFlip(true)} aria-label={flip ? "Kartın arka yüzü" : "Kartı çevir"}>
-        <span className="front" lang={deck.code === "JA" ? "ja" : deck.code === "OS" ? "ota" : deck.code === "LA" ? "la" : undefined} dir="auto">{c.f}</span>
+        <span className="front" lang={deck.code === "JA" ? "ja" : deck.code === "ZH" ? "zh-CN" : deck.code === "OS" ? "ota" : deck.code === "LA" ? "la" : undefined} dir="auto">{c.f}</span>
         {flip ? <><span className="back">{c.b}</span>{c.x && <span className="ex">{c.x}</span>}</> : <span className="tap">Çevirmek için dokun</span>}
       </button>
       {flip ? <div className="next two">

@@ -2,6 +2,7 @@ import { JAPANESE } from "./japanese.js";
 import { ACCT1A } from "./acct1a.js";
 import { PHYSICS_QUIZZES } from "./physics.js";
 import { MORE_LESSONS } from "./lessons-more.js";
+import { ZH_QUIZZES } from "./chinese.js";
 /* What do I know?: tüm sorular burada.
    Yeni test eklemek için listeye bir nesne daha ekle:
    {id:"tarih-2", code:"TA", subject:"Dünya tarihi", level:1, lesson:"Ders 2", title:"...", doc:"(isteğe bağlı link)",
@@ -110,4 +111,5 @@ export const QUIZZES = [
 ...JAPANESE,
 ...PHYSICS_QUIZZES,
 ...MORE_LESSONS,
+...ZH_QUIZZES,
 ];

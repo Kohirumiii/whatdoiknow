@@ -20,7 +20,7 @@ export function badges(attempts, uid) {
   const correct = tests.reduce((n, r) => n + r.score, 0);
   const cups = [...days].filter(d => beansOn(attempts, uid, d) >= DAILY_GOAL).length;
   const learned = learnedCount(cardState(attempts, uid));
-  const lang = new Set(mine.map(r => SUBJECTS.find(s => r.quiz.startsWith("kart-") ? false : s.quizzes.some(z => z.id === r.quiz) || s.placement?.id === r.quiz)?.code).filter(c => ["EN", "JA", "LA", "OS", "TR"].includes(c)));
+  const lang = new Set(mine.map(r => SUBJECTS.find(s => r.quiz.startsWith("kart-") ? false : s.quizzes.some(z => z.id === r.quiz) || s.placement?.id === r.quiz)?.code).filter(c => ["EN", "JA", "ZH", "LA", "OS", "TR"].includes(c)));
   const doneSubj = SUBJECTS.filter(s => s.quizzes.length >= 2 && s.quizzes.every(z => passed(attempts, uid, z.id)));
   return [
     ["☕", "İlk adım", "İlk testini çöz", tests.length > 0],

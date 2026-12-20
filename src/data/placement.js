@@ -1,4 +1,5 @@
 import { PHYSICS_PLACEMENT } from "./physics.js";
+import { ZH_PLACEMENT } from "./chinese.js";
 /* What do I know?: SEVİYE TESTLERİ
    Her ders için 3 seviyeli bir seviye belirleme testi. Sorular kolaydan zora gider.
    lv = sorunun seviyesi (1 = Başlangıç, 2 = Orta, 3 = İleri).
@@ -308,4 +309,5 @@ export const PLACEMENT = [
 {lv:3,q:"\"Please wait\" is…",ok:"まってください",no:["まちます","まちました","まって います"],why:"Te-form + kudasai = please do."},
 {lv:3,q:"山 means…",ok:"mountain",no:["river","tree","person"],why:"yama. 川 = river, 木 = tree, 人 = person."}]},
 ...PHYSICS_PLACEMENT,
+ZH_PLACEMENT,
 ];
