@@ -3,11 +3,13 @@ import { useData } from "../state.jsx";
 import { totalBeans, rankOf, DAILY_GOAL, BONUS_PASS, BONUS_PLACE } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
 import { badges } from "../lib/badges.js";
+import { exportProgress, importProgress } from "../lib/backup.js";
+import { Link } from "react-router-dom";
 
 const COLORS = ["#7b4a2a", "#b0432a", "#2f7558", "#2e6b8a", "#a63a5c", "#8a6514"];
 
 export default function Me() {
-  const { me, uid, attempts, updateMe, signOut, remote, session } = useData();
+  const { me, uid, attempts, updateMe, signOut, remote, session, guest } = useData();
   const tot = totalBeans(attempts, uid), r = rankOf(tot);
   const [name, setName] = useState(me?.name || "");
   const [msg, setMsg] = useState("");
@@ -33,7 +35,7 @@ export default function Me() {
         <label>Adın<input value={name} onChange={e => setName(e.target.value)} maxLength={40} required /></label>
         <button className="solid">Kaydet</button>
       </form>
-      {remote && <>
+      {remote && !guest && <>
         <h3>Rengin</h3>
         <div className="swatches">{COLORS.map(c => <button key={c} aria-label={c} className={"sw" + (me?.color === c ? " on" : "")} style={{ background: c }} onClick={() => save({ color: c })} />)}</div>
       </>}
@@ -43,8 +45,22 @@ export default function Me() {
       <p className="hint">Site uygulama gibi ana ekrana eklenir, tam ekran açılır ve internet yokken de açılır.
         <br /><b>iPhone:</b> Safari'de aç → Paylaş düğmesi → "Ana Ekrana Ekle".
         <br /><b>Android:</b> Chrome'da aç → sağ üstteki ⋮ menü → "Uygulamayı yükle" ya da "Ana ekrana ekle".</p>
+      <h3>İlerlemen</h3>
+      {guest ? <>
+        <p className="hint">Girişsiz kullanıyorsun: ilerlemen <b>bu tarayıcıda</b> saklanıyor. Başka cihaza taşımak için dosya olarak indir, öbür cihazda yükle.
+          {remote && <> Ya da <Link to="/giris">giriş yap</Link>: ilerlemen cihazlar arasında kendiliğinden eşitlenir.</>}</p>
+        <div className="chips">
+          <button className="ghost" onClick={exportProgress}>İlerlemeyi indir</button>
+          <label className="ghost filebtn">İlerlemeyi yükle<input type="file" accept="application/json,.json" hidden onChange={async e => {
+            const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
+            if (!window.confirm("Bu tarayıcıdaki ilerleme, dosyadakiyle değiştirilecek. Devam edilsin mi?")) return;
+            try { const n = await importProgress(f); setMsg(n + " kayıt yüklendi. Sayfa yenileniyor…"); setTimeout(() => location.reload(), 800); }
+            catch (err) { setMsg(err.message || "Dosya okunamadı."); }
+          }} /></label>
+        </div>
+      </> : <p className="hint">Giriş yaptın: ilerlemen hesabında saklanıyor ve cihazlar arasında eşitleniyor.</p>}
       {msg && <p className="hint" role="status">{msg}</p>}
-      {remote && <button className="ghost" onClick={signOut}>Çıkış yap</button>}
+      {remote && !guest && <button className="ghost" onClick={signOut}>Çıkış yap</button>}
     </section>
   );
 }

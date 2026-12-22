@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { sb } from "../lib/db.js";
 
 /* E-posta + şifre ile giriş. "Hesap aç" sadece ilk sefer için. */
@@ -23,7 +24,7 @@ export default function Login() {
     <div className="center">
       <form className="login" onSubmit={submit}>
         <h1>What do I know?</h1>
-        <p className="hint">Kendi çalışma alanın. {mode === "in" ? "Giriş yap." : "İlk kez geliyorsan hesap aç."}</p>
+        <p className="hint">Giriş yapınca ilerlemen telefonla bilgisayar arasında eşitlenir ve sevgilinle birbirinizi görürsünüz. {mode === "in" ? "Giriş yap." : "İlk kez geliyorsan hesap aç."}</p>
         {mode === "up" && <label>Adın<input value={f.name} onChange={on("name")} required maxLength={40} autoComplete="nickname" placeholder="Örneğin kohi" /></label>}
         <label>E-posta<input type="email" value={f.email} onChange={on("email")} required autoComplete="email" /></label>
         <label>Şifre<input type="password" value={f.password} onChange={on("password")} required minLength={6} autoComplete={mode === "in" ? "current-password" : "new-password"} /></label>
@@ -32,6 +33,7 @@ export default function Login() {
         <button type="button" className="link" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
           {mode === "in" ? "Hesabın yok mu? Hesap aç" : "Hesabın var mı? Giriş yap"}
         </button>
+              <p className="hint"><Link to="/">Girişsiz devam et</Link> · ilerlemen bu tarayıcıda kalır.</p>
       </form>
     </div>
   );

@@ -71,3 +71,16 @@ If `SUPABASE_URL` and `SUPABASE_KEY` in `src/config.js` are empty, the site runs
 ## License
 
 [MIT](LICENSE)
+
+## Sign-in is optional
+
+The site works without an account: progress is saved in the browser (localStorage; a cookie is too small for test history). On the profile page you can download your progress as a file and load it on another device. Signing in (Supabase) syncs progress across devices and lets two signed-in people see each other's progress.
+
+## Putting it on Cloudflare Pages
+
+The build uses relative paths, so the same build works on GitHub Pages (`/whatdoiknow/`) and on Cloudflare Pages (root address).
+
+1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick `Kohirumiii/whatdoiknow`.
+2. Framework preset: Vite (or none). Build command: `npm run build`. Build output directory: `dist`.
+3. Save and deploy. Every push to `main` updates the site.
+4. If you use sign-in: Supabase → Authentication → URL Configuration → add the `*.pages.dev` address to Redirect URLs.

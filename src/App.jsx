@@ -26,9 +26,8 @@ const NAV = [
 ];
 
 export default function App() {
-  const { session, me } = useData();
+  const { session, me, guest, remote } = useData();
   if (session === undefined) return <div className="center"><p className="hint">Yükleniyor…</p></div>;
-  if (!session) return <Login />;
   return (
     <div className="shell">
       <header className="top">
@@ -51,6 +50,7 @@ export default function App() {
           <Route path="/ders/:code" element={<Subject />} />
           <Route path="/test/:id" element={<Quiz />} />
           <Route path="/ben" element={<Me />} />
+          <Route path="/giris" element={remote && guest ? <Login /> : <Navigate to="/" replace />} />
           <Route path="/notlar" element={<Notes />} />
           <Route path="/not/:id" element={wait(<Note />)} />
           <Route path="/kaynaklar" element={<Resources />} />

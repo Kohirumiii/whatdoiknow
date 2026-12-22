@@ -387,3 +387,5 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .badges small{color:var(--soft);font-size:12px}
 
 .weeksum{width:100%;border-collapse:collapse}.weeksum th,.weeksum td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.weeksum td:first-child{color:var(--soft)}
+
+.filebtn{cursor:pointer;display:inline-flex;align-items:center}

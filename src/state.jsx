@@ -1,15 +1,16 @@
 /* Uygulamanın ortak durumu: oturum, profiller, test denemeleri. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { REMOTE, sb, LOCAL_USER, listAttempts, addAttempt, watchAttempts, listProfiles, saveProfile, listTable, insertRow, deleteRow, watchTable, updateRow } from "./lib/db.js";
+import { REMOTE, sb, setOnline, LOCAL_USER, listAttempts, addAttempt, watchAttempts, listProfiles, saveProfile, listTable, insertRow, deleteRow, watchTable, updateRow } from "./lib/db.js";
 
 export const TABLES = ["goals", "checks", "penalties", "rewards", "ledger", "notes", "resources", "annotations"];
 const EMPTY = Object.fromEntries(TABLES.map(t => [t, []]));
+const GUEST = { user: { id: "local" }, guest: true }; /* girişsiz: ilerleme bu tarayıcıda */
 
 const Ctx = createContext(null);
 export const useData = () => useContext(Ctx);
 
 export function DataProvider({ children }) {
-  const [session, setSession] = useState(REMOTE ? undefined : { user: { id: "local" } }); /* undefined = yükleniyor */
+  const [session, setSession] = useState(REMOTE ? undefined : GUEST); /* undefined = yükleniyor */
   const [profiles, setProfiles] = useState([]);
   const [attempts, setAttempts] = useState([]);
   const [status, setStatus] = useState("wait"); /* wait | ok | err */
@@ -18,8 +19,9 @@ export function DataProvider({ children }) {
 
   useEffect(() => {
     if (!sb) return;
-    sb.auth.getSession().then(({ data }) => setSession(data.session || null));
-    const { data } = sb.auth.onAuthStateChange((_e, s) => setSession(s || null));
+    const apply = s => { setOnline(!!s); setSession(s || GUEST); };
+    sb.auth.getSession().then(({ data }) => apply(data.session));
+    const { data } = sb.auth.onAuthStateChange((_e, s) => apply(s));
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -34,6 +36,7 @@ export function DataProvider({ children }) {
 
   useEffect(() => {
     if (!uid) return;
+    setStatus("wait"); setAttempts([]); setTables(EMPTY); setProfiles([]);
     reload();
     const offs = [watchAttempts(row => setAttempts(a => a.some(x => x.id === row.id) ? a : [row, ...a])),
       ...TABLES.map(t => watchTable(t, () => listTable(t).then(rows => setTables(s => ({ ...s, [t]: rows })), () => {})))];
@@ -83,7 +86,7 @@ export function DataProvider({ children }) {
     const theirTables = partner ? { goals: tables.goals.filter(r => owner(r) === partner.id), checks: tables.checks.filter(r => owner(r) === partner.id) } : { goals: [], checks: [] };
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, session, uid, me, partner, profiles: [me, partner].filter(Boolean), attempts: mine, theirs, everyone: attempts, tables: myTables, theirTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, guest: !!session?.guest, session, uid, me, partner, profiles: [me, partner].filter(Boolean), attempts: mine, theirs, everyone: attempts, tables: myTables, theirTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
   }, [session, uid, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload]);
 

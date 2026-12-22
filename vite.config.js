@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// GitHub Pages adresi: https://kohirumiii.github.io/whatdoiknow/
+// Göreli adresler: aynı yapı hem GitHub Pages (/whatdoiknow/) hem Cloudflare Pages (kök adres) üzerinde çalışır.
 export default defineConfig({
   plugins: [react()],
-  base: "/whatdoiknow/",
+  base: "./",
 });

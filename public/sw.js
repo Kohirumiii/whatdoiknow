@@ -2,8 +2,8 @@
    Sayfa (HTML) önce internetten istenir, olmazsa kayıtlı kopya açılır; böylece site hep güncel kalır.
    /assets/ altındaki dosyaların adı her sürümde değişir, o yüzden bir kez kaydedilip tekrar kullanılır.
    Supabase (veriler, giriş) hiç kaydedilmez. */
-const CACHE = "wdik-v1";
-const BASE = "/whatdoiknow/";
+const CACHE = "wdik-v2";
+const BASE = new URL(self.registration.scope).pathname; /* /whatdoiknow/ (GitHub) ya da / (Cloudflare) */
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([BASE, BASE + "manifest.webmanifest", BASE + "favicon.svg"])).then(() => self.skipWaiting()));
