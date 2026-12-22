@@ -36,11 +36,15 @@ export const PLACEMENT = [
 {lv:3,q:"Under the indirect method, a DECREASE in inventory is…",ok:"Added to net income",no:["Subtracted from net income","Shown in investing activities","Ignored"],why:"Stok azaldı: satılan malın bir kısmı için bu yıl para ödenmedi. Nakit, net kârdan fazla."},
 {lv:3,q:"Issuing common stock for cash is which type of cash flow?",ok:"Financing",no:["Operating","Investing","Non-cash"],why:"Sahiplerden para almak finansman faaliyetidir."},
 ]},
-{id:"seviye-ingilizce",code:"EN",subject:"İngilizce",start:{
-  0:"Başlangıç (A1). Temel cümle yapısıyla başla: to be, şimdiki zaman, a/an.",
-  1:"Orta (B1). Temel dil bilgisi tamam. Zamanlar, edilgen yapı ve if cümleleriyle devam et.",
-  2:"İleri (B2). İleri yapılar, deyimler ve akademik kelimelerle devam et.",
-  3:"İleri+ (C1). Çok iyisin. Okuma, yazma ve kelime inceliklerine odaklan."},qs:[
+{id:"seviye-ingilizce",code:"EN",subject:"İngilizce",
+ /* Avrupa ölçeği (CEFR): soru seviyeleri A1–A2, B1, B2; sonuç A1 / B1 / B2 / C1 */
+ lvNames:{1:"A1–A2",2:"B1",3:"B2"},
+ placeNames:["A1","B1","B2","C1"],
+ start:{
+  0:"A1. Temel cümle yapısıyla başla: to be, şimdiki zaman, a/an.",
+  1:"B1. Temel dil bilgisi tamam. Zamanlar, edilgen yapı ve if cümleleriyle devam et.",
+  2:"B2. İleri yapılar, deyimler ve akademik kelimelerle devam et.",
+  3:"C1. Çok iyisin. Okuma, yazma ve kelime inceliklerine odaklan."},qs:[
 {lv:1,q:"She ___ a teacher.",ok:"is",no:["are","am","be"],why:"he / she / it → is."},
 {lv:1,q:"I ___ coffee every morning.",ok:"drink",no:["drinks","drinking","am drink"],why:"Simple present, I → drink (no -s)."},
 {lv:1,q:"There ___ two books on the table.",ok:"are",no:["is","be","has"],why:"Plural → there are."},

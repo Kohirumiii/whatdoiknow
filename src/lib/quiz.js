@@ -1,4 +1,5 @@
 import { QT } from "../data/qt.js";
+import { BI } from "../data/bi/index.js";
 /* Test kuralları: karıştırma, kilit (%70), seviye testi (%60 / seviye). */
 import { QUIZZES } from "../data/quizzes.js";
 import { PLACEMENT } from "../data/placement.js";
@@ -15,7 +16,11 @@ export const lvName = (n, code) => ownLevels(code)?.lvNames?.[n] || LV[n] || "Se
 export const placeName = (n, code) => { const o = ownLevels(code)?.placeNames; return o ? o[n] || o[0] : PN[n] || "Başlangıç"; };
 
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]); return { q: q.q, qt: QT[z.id + ":" + k], opts, a: opts.indexOf(q.ok), why: q.why || "", we: q.we || "", src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
+/* İki dil: BI[soru] = { w: açıklamanın öbür dildeki hâli, wl: "tr" | "en" (w hangi dilde), o: { şık: çevirisi } }.
+   Ekranda önce Türkçe açıklama, altında küçük harfle İngilizcesi çıkar. Şıkların çevirisi şıkkın altında küçük yazılır. */
+export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]), b = BI[z.id + ":" + k] || {};
+  const why = b.wl === "tr" ? b.w : q.why || "", we = q.we || (b.wl === "tr" ? q.why || "" : b.w || "");
+  return { q: q.q, qt: QT[z.id + ":" + k], opts, ot: opts.map(o => { const t = b.o?.[o] || ""; return t.toLocaleLowerCase("tr") === o.toLocaleLowerCase("tr") ? "" : t; }), a: opts.indexOf(q.ok), why, we, src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
 
 /* Dersler: kodu ve adıyla, testleri sırasıyla. */
 const num = id => +(id.match(/(\d+)$/) || [0, 0])[1];

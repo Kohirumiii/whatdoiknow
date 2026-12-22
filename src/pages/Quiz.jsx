@@ -189,7 +189,7 @@ export default function Quiz() {
             {it.opts.map((o, j) => {
               let c = "opt";
               if (p !== null) c += j === it.a ? " ok" : j === p ? " bad" : " dim"; else if (j === s) c += " sel";
-              return <button key={j} className={c} disabled={p !== null} aria-pressed={p === null ? j === s : undefined} onClick={() => pick(j)}><span className="b">{L[j]}</span><bdi dir={dir}>{o}</bdi></button>;
+              return <button key={j} className={c} disabled={p !== null} aria-pressed={p === null ? j === s : undefined} onClick={() => pick(j)}><span className="b">{L[j]}</span><bdi dir={dir}>{o}{it.ot?.[j] && <small className="ot">{it.ot[j]}</small>}</bdi></button>;
             })}
           </div>
           {p === null ? <>
