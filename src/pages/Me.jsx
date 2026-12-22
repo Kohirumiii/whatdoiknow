@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 const COLORS = ["#7b4a2a", "#b0432a", "#2f7558", "#2e6b8a", "#a63a5c", "#8a6514"];
 
 export default function Me() {
-  const { me, uid, attempts, updateMe, signOut, remote, session, guest } = useData();
+  const { me, uid, attempts, updateMe, signOut, remote, session, guest, others, follow, setFollow } = useData();
   const tot = totalBeans(attempts, uid), r = rankOf(tot);
   const [name, setName] = useState(me?.name || "");
   const [msg, setMsg] = useState("");
@@ -38,6 +38,14 @@ export default function Me() {
       {remote && !guest && <>
         <h3>Rengin</h3>
         <div className="swatches">{COLORS.map(c => <button key={c} aria-label={c} className={"sw" + (me?.color === c ? " on" : "")} style={{ background: c }} onClick={() => save({ color: c })} />)}</div>
+      </>}
+      {others.length > 1 && <>
+        <h3>Takip ettiğin kişi</h3>
+        <p className="hint">Seçtiğin kişinin kartı Bugün'de seninkinin yanında, hedefleri Hedefler'de, seviyeleri Dersler'de görünür. Herkes zaten sıralamada.</p>
+        <select className="search" value={follow} onChange={e => setFollow(e.target.value)} aria-label="Takip ettiğin kişi">
+          <option value="">Kimse</option>
+          {others.map(o => <option key={o.id} value={o.id}>{o.name || "İsimsiz"}</option>)}
+        </select>
       </>}
       <h3>Görünüm</h3>
       <div className="chips">{[["", "Otomatik"], ["light", "Açık"], ["dark", "Koyu"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>

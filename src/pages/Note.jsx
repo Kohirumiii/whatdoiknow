@@ -10,7 +10,7 @@ const Drawing = lazy(() => import("./Drawing.jsx"));
 export default function Note() {
   const { id } = useParams();
   const nav = useNavigate();
-  const { uid, tables, upd, del, partner } = useData();
+  const { uid, tables, upd, del, profileOf } = useData();
   const note = tables.notes.find(n => String(n.id) === id);
   const [title, setTitle] = useState(null);
   const [saved, setSaved] = useState("");
@@ -43,8 +43,8 @@ export default function Note() {
         <select value={note.subject} onChange={e => save({ subject: e.target.value })} aria-label="Ders">
           <option value="">Genel</option>{SUBJECTS.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}
         </select>
-        {mine && <label className="tog"><input type="checkbox" checked={!!note.shared} onChange={e => save({ shared: e.target.checked })} /> {partner?.name || "Sevgilinle"} görsün</label>}
-        {!mine && <span className="lvl">{partner?.name || "Sevgilin"} paylaştı</span>}
+        {mine && <label className="tog" title="Paylaşılan notu giriş yapan herkes görür ve düzenleyebilir"><input type="checkbox" checked={!!note.shared} onChange={e => save({ shared: e.target.checked })} /> Paylaş (giriş yapan herkes görür)</label>}
+        {!mine && <span className="lvl">{profileOf(note.created_by)?.name || "Biri"} paylaştı</span>}
         <span className="saved" role="status">{saved}</span>
         {mine && (ask ? <span className="confirm"><button className="ghost danger" onClick={async () => { await del("notes", note.id); nav("/notlar"); }}>Evet, sil</button><button className="ghost" onClick={() => setAsk(false)}>Vazgeç</button></span>
           : <button className="ghost danger" onClick={() => setAsk(true)}>Sil</button>)}

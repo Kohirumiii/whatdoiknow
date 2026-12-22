@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { cardState, allDue } from "../lib/cards.js";
@@ -27,7 +28,7 @@ function Person({ p, attempts, you }) {
 }
 
 export default function Today() {
-  const { me, partner, uid, attempts, theirs, everyone, status, errText, profileOf, remote } = useData();
+  const { me, partner, others, uid, attempts, theirs, everyone, status, errText, profileOf, remote } = useData();
   const next = [];
   for (const s of SUBJECTS) {
     const z = s.quizzes.find(q => !passed(attempts, uid, q.id) && !lockedBy(attempts, uid, q));
@@ -62,11 +63,12 @@ export default function Today() {
         </div>
       </section>
 
-      <h2 className="sec">{partner ? "Bugün ikimiz" : "Durumun"}</h2>
+      <h2 className="sec">{partner ? `Sen ve ${partner.name || "takip ettiğin kişi"}` : "Durumun"}</h2>
       <div className="duo">
         {me && <Person p={me} you attempts={attempts} />}
         {partner && <Person p={partner} attempts={theirs} />}
       </div>
+      {others.length > 0 && me && <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />}
 
       {next.length > 0 && <>
         <h2 className="sec">Sıradaki testler</h2>
@@ -82,4 +84,26 @@ export default function Today() {
       <Feed items={everyone.slice(0, 12)} profileOf={profileOf} uid={uid} attempts={everyone} />
     </>
   );
+}
+
+/* Bugünün sıralaması: giriş yapan herkes. Önce bugünkü çekirdek, eşitse seri, sonra toplam. */
+function Ranking({ people, attempts, uid }) {
+  const [all, setAll] = useState(false);
+  const rows = people.map(p => ({ p, today: todayBeans(attempts, p.id), tot: totalBeans(attempts, p.id), s: streak(attempts, p.id), subs: todaySubjects(attempts, p.id) }))
+    .sort((a, b) => b.today - a.today || b.s - a.s || b.tot - a.tot);
+  const myPos = rows.findIndex(r => r.p.id === uid);
+  const shown = all || rows.length <= 10 ? rows : rows.filter((r, i) => i < 10 || i === myPos);
+  return <>
+    <h2 className="sec">Bugünün sıralaması</h2>
+    <ol className="ranking">
+      {shown.map(r => { const i = rows.indexOf(r); return (
+        <li key={r.p.id} className={r.p.id === uid ? "mine" : ""} style={{ "--c": r.p.color || "var(--blue)" }}>
+          <span className="pos">{i < 3 && r.today > 0 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>
+          <span className="who"><b>{r.p.id === uid ? (r.p.name || "Sen") + " (sen)" : r.p.name || "?"}</b>
+            <small>{rankOf(r.tot).name}{r.subs.length ? " · " + r.subs.slice(0, 3).join(", ") : ""}</small></span>
+          <span className="num"><span><b>{r.today}</b>/{DAILY_GOAL}</span><small>{r.s} gün seri</small></span>
+        </li>); })}
+    </ol>
+    {rows.length > 10 && <button className="ghost" onClick={() => setAll(!all)}>{all ? "İlk 10'u göster" : `Herkesi göster (${rows.length})`}</button>}
+  </>;
 }

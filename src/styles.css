@@ -391,3 +391,12 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .filebtn{cursor:pointer;display:inline-flex;align-items:center}
 
 .opt small.ot{display:block;font-size:13px;font-weight:400;color:var(--soft);margin-top:2px}
+
+/* Sıralama */
+.ranking{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.ranking li{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px}
+.ranking li.mine{background:var(--tint)}
+.ranking .pos{font-weight:700;font-size:18px;text-align:center}
+.ranking .who,.ranking .num{display:grid;gap:2px}
+.ranking .num{text-align:right}
+.ranking small{color:var(--soft);font-size:12px}

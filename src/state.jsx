@@ -16,6 +16,8 @@ export function DataProvider({ children }) {
   const [status, setStatus] = useState("wait"); /* wait | ok | err */
   const [errText, setErrText] = useState("");
   const [tables, setTables] = useState(EMPTY);
+  const [follow, setFollowState] = useState(() => { try { return localStorage.getItem("wdik-follow") || ""; } catch { return ""; } });
+  const setFollow = useCallback(id => { setFollowState(id); try { localStorage.setItem("wdik-follow", id); } catch { /* yok */ } }, []);
 
   useEffect(() => {
     if (!sb) return;
@@ -77,7 +79,10 @@ export function DataProvider({ children }) {
        attempts / tables = senin. theirs = sevgilinin denemeleri; theirTables = onun hedefleri ve tikleri.
        Notlarda: kendi notların + onun "paylaş" dediği notlar. */
     const me = profiles.find(p => p.id === uid) || (uid ? { ...LOCAL_USER, id: uid, name: "" } : null);
-    const partner = profiles.find(p => p.id !== uid) || null;
+    /* Birden fazla kişi olabilir: herkes sıralamada görünür. "Takip ettiğin" kişi (Profil'den seçilir) Hedefler ve Dersler'de ayrıca görünür.
+       Tek bir kişi daha varsa o otomatik seçilir. */
+    const others = profiles.filter(p => p.id !== uid);
+    const partner = others.find(p => p.id === follow) || (others.length === 1 ? others[0] : null);
     const owner = r => r.user_id ?? r.created_by ?? uid;
     const own = r => owner(r) === uid;
     const mine = attempts.filter(own);
@@ -86,9 +91,9 @@ export function DataProvider({ children }) {
     const theirTables = partner ? { goals: tables.goals.filter(r => owner(r) === partner.id), checks: tables.checks.filter(r => owner(r) === partner.id) } : { goals: [], checks: [] };
     const nameOf = id => profiles.find(p => p.id === id)?.name || "?";
     const profileOf = id => profiles.find(p => p.id === id) || null;
-    return { remote: REMOTE, guest: !!session?.guest, session, uid, me, partner, profiles: [me, partner].filter(Boolean), attempts: mine, theirs, everyone: attempts, tables: myTables, theirTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
+    return { remote: REMOTE, guest: !!session?.guest, session, uid, me, partner, others, follow, setFollow, profiles: [me, ...others].filter(Boolean), attempts: mine, theirs, everyone: attempts, tables: myTables, theirTables, ins, del, upd, put, status, errText, add, updateMe, reload, nameOf,
       profileOf, signOut: () => sb && sb.auth.signOut() };
-  }, [session, uid, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload]);
+  }, [session, uid, profiles, attempts, tables, ins, del, upd, put, status, errText, add, updateMe, reload, follow, setFollow]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
