@@ -381,7 +381,9 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 
 /* Rozetler */
 .badges{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.badges li{display:grid;justify-items:center;text-align:center;gap:3px;padding:12px 8px;border:1px dashed var(--line);border-radius:14px;opacity:.55;filter:grayscale(1)}
+.badges li{display:grid;justify-items:center;text-align:center;gap:3px;padding:12px 8px;border:1px dashed var(--line);border-radius:14px}
+.badges li:not(.on) .bi{opacity:.45;filter:grayscale(1)}
+.badges li:not(.on) b{color:var(--soft)}
 .badges li.on{opacity:1;filter:none;border-style:solid;background:var(--tint)}
 .badges .bi{font-size:28px}
 .badges small{color:var(--soft);font-size:12px}

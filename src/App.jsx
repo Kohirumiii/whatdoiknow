@@ -3,6 +3,7 @@ import { findQuiz } from "./lib/quiz.js";
 import { Bean } from "./pages/icons.jsx";
 import { useData } from "./state.jsx";
 import Login from "./pages/Login.jsx";
+import Oops from "./pages/Oops.jsx";
 import Today from "./pages/Today.jsx";
 import Subjects from "./pages/Subjects.jsx";
 import Subject from "./pages/Subject.jsx";
@@ -44,6 +45,7 @@ export default function App() {
         </NavLink>
       </header>
       <main>
+        <Oops>
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/dersler" element={<Subjects />} />
@@ -61,6 +63,7 @@ export default function App() {
           <Route path="/:old" element={<OldLink />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Oops>
       </main>
     </div>
   );

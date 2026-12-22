@@ -39,7 +39,7 @@ export default function Goals() {
                 <tr key={g.id}>
                   <td>{g.title}{g.auto && <small className="auto"> otomatik · şu an {todayBeans(attempts, uid)}/{DAILY_GOAL}</small>}</td>
                   <td className="c">{g.auto
-                    ? <span className={"tick" + (done ? " on" : "")} aria-label={done ? "yapıldı" : "yapılmadı"}>{done ? "✓" : ""}</span>
+                    ? <span className={"tick" + (done ? " on" : "")} role="img" aria-label={done ? "yapıldı" : "yapılmadı"}>{done ? "✓" : ""}</span>
                     : <button className={"tick" + (c ? " on" : "")} aria-pressed={!!c} aria-label={g.title} disabled={busy}
                         onClick={() => act(() => c ? del("checks", c.id) : ins("checks", { goal_id: g.id, day: t }))}>{c ? "✓" : ""}</button>}</td>
                   <td className="c">{!g.auto && <ConfirmX label={`"${g.title}" hedefini sil`} onYes={() => act(() => del("goals", g.id))} disabled={busy} />}</td>
