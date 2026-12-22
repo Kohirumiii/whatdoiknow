@@ -11,7 +11,7 @@ import { ConfirmX } from "./Goals.jsx";
 export const KINDS = { book: ["Kitap", "📖"], video: ["Video", "▶"], link: ["Link", "🔗"], pdf: ["PDF", "📄"] };
 export const STATUS = { todo: "Sırada", doing: "Devam ediyor", done: "Bitti" };
 const NEXT = { todo: "doing", doing: "done", done: "todo" };
-export const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
+export const ytId = u => ((u || "").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
 const safeUrl = u => /^https?:\/\//i.test(u) ? u : "";
 
 export function ResourceList({ items, uid, profileOf, onStatus, onDelete }) {
@@ -53,6 +53,7 @@ export default function Resources() {
   const [file, setFile] = useState(null);
   const [busy, setBusy] = useState(""), [err, setErr] = useState("");
   const [filter, setFilter] = useState("hepsi");
+  const [q, setQ] = useState(""), [subj, setSubj] = useState("hepsi");
   const on = k => e => setF({ ...f, [k]: e.target.value });
 
   async function add(e) {
@@ -71,7 +72,12 @@ export default function Resources() {
     setBusy("");
   }
 
-  const list = tables.resources.filter(r => filter === "hepsi" || r.kind === filter || r.subject === filter).slice().reverse();
+  /* Arama: başlıkta, notta, linkte ve ders adında; büyük/küçük harf ve Türkçe harfler fark etmez. */
+  const norm = t => (t || "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const list = tables.resources.filter(r => (filter === "hepsi" || r.kind === filter) && (subj === "hepsi" || (r.subject || "") === subj)
+    && words.every(w => norm([r.title, r.note, r.url, subjName(r.subject)].join(" ")).includes(w))).slice().reverse();
+  const usedSubj = [...new Set(tables.resources.map(r => r.subject || ""))];
   return (
     <>
       <section className="hero"><h1>Kaynaklar</h1><p>Kitaplar, videolar, linkler ve PDF'ler. PDF'lerin üstüne kalemle çizip altını çizebilirsin.</p></section>
@@ -91,9 +97,17 @@ export default function Resources() {
         {err && <p className="msg" role="alert">{err}</p>}
       </form>
       <div className="chips" style={{ marginTop: 22 }}>
+        <input className="search" type="search" placeholder="Kaynaklarda ara: kitap adı, not, ders…" value={q} onChange={e => setQ(e.target.value)} aria-label="Kaynaklarda ara" />
+        <select className="search" style={{ maxWidth: 200, flex: "0 1 200px" }} value={subj} onChange={e => setSubj(e.target.value)} aria-label="Derse göre">
+          <option value="hepsi">Bütün dersler</option>
+          {usedSubj.map(c => <option key={c} value={c}>{subjName(c)}</option>)}
+        </select>
+      </div>
+      <div className="chips" style={{ marginTop: 10 }}>
         <button className={"chip" + (filter === "hepsi" ? " on" : "")} onClick={() => setFilter("hepsi")}>Hepsi</button>
         {Object.entries(KINDS).map(([k, [n]]) => <button key={k} className={"chip" + (filter === k ? " on" : "")} onClick={() => setFilter(k)}>{n}</button>)}
       </div>
+      {(q || subj !== "hepsi" || filter !== "hepsi") && <p className="hint">{list.length} / {tables.resources.length} kaynak{list.length === 0 ? " · eşleşen kaynak yok" : ""}</p>}
       <ResourceList items={list} uid={uid} profileOf={profileOf} {...actions} />
     </>
   );
