@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { FINCAN, today, isDone } from "../lib/goals.js";
 import { DAILY_GOAL } from "../lib/beans.js";
 
-export function Receipt({ goals, checks, attempts, uid, link = true }) {
+export function Receipt({ goals, checks, attempts, uid, link = true, max = Infinity }) {
   const t = today(), list = [FINCAN, ...goals.filter(g => g.who === "both" || g.who === uid)];
   const done = list.map(g => isDone(g, uid, t, { attempts, checks })), all = done.every(Boolean);
   return (
     <div className={"receipt" + (all ? " ready" : "")}>
       <p className="rhead">KOHFEE · order #{t.replaceAll("-", "").slice(2)}</p>
-      <ul>{list.map((g, i) => <li key={g.id} className={done[i] ? "on" : ""}><span aria-hidden="true">{done[i] ? "☑" : "☐"}</span>{g.auto && link ? `Fill your cup (${DAILY_GOAL} beans)` : g.title}<span className="sr">{done[i] ? " (ready)" : " (waiting)"}</span></li>)}</ul>
+      <ul>{list.slice(0, max).map((g, i) => <li key={g.id} className={done[i] ? "on" : ""}><span aria-hidden="true">{done[i] ? "☑" : "☐"}</span>{g.auto && link ? `Fill your cup (${DAILY_GOAL} beans)` : g.title}<span className="sr">{done[i] ? " (ready)" : " (waiting)"}</span></li>)}{list.length > max && <li>+{list.length - max} more</li>}</ul>
       <p className="rtot"><span>Ready</span><b>{done.filter(Boolean).length} / {list.length}</b></p>
       {all && <span className="stamp">READY ✓</span>}
       {link && <Link to="/hedefler" className="rlink">Open the slip, add goals →</Link>}

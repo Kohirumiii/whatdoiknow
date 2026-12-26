@@ -5,13 +5,14 @@ import { weeks, weekStart, todayBeans, DAILY_GOAL } from "../lib/beans.js";
 import { FINCAN, today, isDone, checkOf } from "../lib/goals.js";
 import { Bean } from "./icons.jsx";
 import { Receipt } from "./Receipt.jsx";
+import { Ranking } from "./Ranking.jsx";
 import { dayKey } from "../lib/quiz.js";
 
 const fmtWeek = w => { const d = new Date(w + "T00:00:00"), e = new Date(d); e.setDate(e.getDate() + 6);
   const o = { day: "numeric", month: "short" }; return d.toLocaleDateString("tr-TR", o) + " – " + e.toLocaleDateString("tr-TR", o); };
 
 export default function Goals() {
-  const { uid, me, attempts, tables, ins, del, partner, theirs, theirTables } = useData();
+  const { uid, me, attempts, tables, ins, del, partner, theirs, theirTables, others, everyone } = useData();
   const { goals, checks } = tables;
   const ctx = { attempts, checks };
   const [busy, setBusy] = useState(false), [err, setErr] = useState("");
@@ -52,6 +53,8 @@ export default function Goals() {
         </table>
       </div>
       <AddGoal busy={busy} onAdd={title => act(() => ins("goals", { title, who: uid }))} />
+
+      {others.length > 0 && me && <><h2 className="sec">Bugünün sıralaması</h2><Ranking people={[me, ...others]} attempts={everyone} uid={uid} /></>}
 
       {partner && <>
         <h2 className="sec">{partner.name || "Sevgilin"} bugün</h2>

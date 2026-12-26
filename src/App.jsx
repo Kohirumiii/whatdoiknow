@@ -51,7 +51,7 @@ export default function App() {
       </header>}
       <main>
         <Oops>
-        <div className="pgwrap" key={inSubject ? "/ders/" + loc.pathname.split("/")[2] : loc.pathname}>
+        <div className={"pgwrap" + (loc.pathname === "/" || /^\/(not|kaynak)\//.test(loc.pathname) ? "" : " grow")} key={inSubject ? "/ders/" + loc.pathname.split("/")[2] : loc.pathname}>
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/dersler" element={<Subjects />} />

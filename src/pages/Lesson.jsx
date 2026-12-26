@@ -76,7 +76,7 @@ export default function Lesson() {
       wrong: items.filter((_, j) => !ok[j]).map(x => x.id), asked: items.map(x => x.id), part: true }); } catch (e) { console.error(e); }
   };
   return <article className="lesson" style={{ "--sc": subjectColor(s.code) }}>
-    <div className="lchead">
+    <div className="lhead">
       <Link to={"/ders/" + s.code} className="crumb">← {s.name} yolu</Link>
       <div className="lstep">Durak {n + 1} / {ts.length}{done && " · bitti ✓"}{L?.mins ? ` · ~${L.mins} dk okuma` : ""}</div>
       <h1>{t.name}</h1>
