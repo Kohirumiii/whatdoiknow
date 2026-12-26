@@ -40,6 +40,8 @@ const SHAPES = {
   small: { body: "M20 38h24l-2 17a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z", top: 38, bot: 60, handle: "M43 42h3a5 5 0 0 1 0 10h-4", saucer: "M14 64h36" },
   glass: { body: "M17 14h30l-4 50H21z", top: 14, bot: 64, straw: "M38 4l-4 44" },
   boba:  { body: "M18 20h28l-4 44H22z", top: 20, bot: 64, straw: "M34 2v40", lid: "M16 20c0-9 32-9 32 0z" },
+  foam:  { body: "M17 14h30l-4 50H21z", top: 14, bot: 64, straw: "M40 2l-5 40" },
+  frappe:{ body: "M18 26h28l-4 38H22z", top: 26, bot: 64, straw: "M38 0l-4 22" },
 };
 export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice }) {
   const id = useId().replace(/:/g, ""), S = SHAPES[kind] || SHAPES.cup, f = Math.max(0, Math.min(1, fill));
@@ -50,14 +52,20 @@ export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice }) {
       {kind === "cup" || kind === "small" ? f >= 1 && <g className="steam"><path d="M28 20c-3-4 3-6 0-10" /><path d="M36 20c-3-4 3-6 0-10" /></g> : null}
       <path d={S.body} fill="var(--paper)" />
       <g clipPath={`url(#${id})`}>
-        <rect x="0" y={full} width="64" height="72" fill={liq} opacity=".3" />
+        <rect x="0" y={full} width="64" height="72" fill={liq} opacity=".42" />
         {f > 0 && <><rect className="liq" x="0" y={y} width="64" height="72" fill={liq} />
           {(kind === "cup" || kind === "small") && <rect x="0" y={y} width="64" height="5" fill={foam} />}
           {kind === "glass" && <><rect x="0" y={y} width="64" height="4" fill={foam} opacity=".7" /><rect x="22" y={Math.max(y + 4, 30)} width="10" height="9" rx="2" fill="#fff" opacity=".45" transform="rotate(-12 27 35)" /><rect x="31" y={Math.max(y + 10, 40)} width="9" height="9" rx="2" fill="#fff" opacity=".4" transform="rotate(10 35 45)" /></>}
+          {kind === "foam" && <rect x="0" y={y} width="64" height="11" fill={foam} />}
+          {kind === "frappe" && <rect x="0" y={y} width="64" height="4" fill={foam} opacity=".6" />}
           {kind === "boba" && <>{[[25, 59], [31, 60], [37, 59], [28, 55], [34, 55], [40, 56], [23, 54]].map(([cx, cy], i) => cy > y + 2 && <circle key={i} cx={cx} cy={cy} r="2.6" fill="#2b1a12" />)}</>}
           {spice && <g fill="#9a5a2a">{[[26, 2], [32, 1], [38, 3], [30, 4]].map(([x, d], i) => <circle key={i} cx={x} cy={y + d} r=".9" />)}</g>}
         </>}
       </g>
+      {kind === "frappe" && <g>
+        <path d="M15 27c-4-1-4-7 1-8c0-6 7-8 10-4c2-6 10-6 12 0c3-4 10-2 10 4c5 1 5 7 1 8z" fill={foam} stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" opacity={f > 0 ? 1 : .55} />
+        <path d="M19 21c4 3 7-3 11 0s7-3 11 0s5-2 6-1" fill="none" stroke={liq} strokeWidth="2.2" strokeLinecap="round" opacity={f > 0 ? .9 : .4} />
+      </g>}
       {S.lid && <path d={S.lid} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />}
       {S.straw && <path d={S.straw} stroke={kind === "boba" ? "#2b1a12" : "var(--crema)"} strokeWidth={kind === "boba" ? 4 : 3} strokeLinecap="round" />}
       <path d={S.body} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />

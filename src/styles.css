@@ -803,3 +803,6 @@ a.rlk:hover{border-color:var(--sc,var(--blue));transform:translateX(3px)}
 .mochabg,.drinkbg{--band:color-mix(in srgb,var(--liq) 30%,var(--bg))}
 :root[data-theme=dark] .mochabg,:root[data-theme=dark] .drinkbg{--band:color-mix(in srgb,var(--liq) 26%,var(--bg))}
 .ltable td.ar.big{font-size:1.5em;line-height:1.4}
+.mitem{background:color-mix(in srgb,var(--liq) 8%,transparent)}
+.mitem:hover{background:color-mix(in srgb,var(--liq) 16%,transparent)}
+.msec ul{gap:6px}
