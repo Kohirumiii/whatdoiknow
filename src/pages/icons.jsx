@@ -43,7 +43,15 @@ const SHAPES = {
   foam:  { body: "M17 14h30l-4 50H21z", top: 14, bot: 64, straw: "M40 2l-5 40" },
   frappe:{ body: "M18 26h28l-4 38H22z", top: 26, bot: 64, straw: "M38 0l-4 22" },
 };
-export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice }) {
+export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice, img }) {
+  if (img) {
+    const f = Math.max(0, Math.min(1, fill));
+    /* Alttaki kat soluk (boş bardak), üstteki renkli kat aşağıdan yukarı doldukça görünür. */
+    return <span className="dimg" style={{ height: size * 1.25, width: size * 1.25 * 0.72 }} role="img" aria-label={`%${Math.round(f * 100)} dolu`}>
+      <img className="dg" src={img} alt="" draggable="false" />
+      <img className="df" src={img} alt="" draggable="false" style={{ clipPath: `inset(${(1 - f) * 100}% 0 0 0)` }} />
+    </span>;
+  }
   const id = useId().replace(/:/g, ""), S = SHAPES[kind] || SHAPES.cup, f = Math.max(0, Math.min(1, fill));
   const y = S.bot - (S.bot - S.top - 3) * f, full = S.top + 3;
   return (

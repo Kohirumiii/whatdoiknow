@@ -132,7 +132,7 @@ export function Path({ s }) {
       <ol className="stamps">
         {ts.map((t, i) => <li key={i}>
           <Link to={`${base}/konu/${i}`} className={"slot" + (done[i] ? " on" : i === cur ? " cur" : "")} aria-label={`Topic ${i + 1}: ${t.name}${done[i] ? " (done)" : ""}`} title={t.name}>
-            {done[i] ? <span className="ink"><Drink kind={m.kind} liq="currentColor" foam="currentColor" fill={0} size={36} /></span> : <span className="no">{i + 1}</span>}
+            {done[i] ? <span className="ink"><Drink img={m.img} kind={m.kind} liq="currentColor" foam="currentColor" fill={1} size={34} /></span> : <span className="no">{i + 1}</span>}
           </Link>
         </li>)}
       </ol>

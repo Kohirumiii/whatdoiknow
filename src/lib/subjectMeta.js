@@ -18,6 +18,10 @@ export const DRINKS = {
   TA:   { en: "World History", drinkEn: "Pomegranate sherbet", tagEn: "From the first humans to today", drink: "Nar şerbeti",               kind: "glass",  liq: "#c0392b", foam: "#f08a7e", acc: ["#a02a1e", "#ff8f82"], tag: "İlk insanlardan bugüne" },
   "İN": { en: "Religions & Philosophy", drinkEn: "Blackberry frappe", tagEn: "Faiths and thinkers", drink: "Böğürtlen frappe",          kind: "frappe", liq: "#6c3fa0", foam: "#efe4fa", acc: ["#5a2e8c", "#c29ef0"], tag: "Dinler ve düşünürler" },
 };
+/* Gemini ile çizilen içecek resimleri: public/img/drinks/<kod>.webp (Türkçe harfsiz kod) */
+const ASCII = { "İK": "IK", "İF": "IF", "Bİ": "BI", "İN": "IN" };
+for (const [k, v] of Object.entries(DRINKS)) v.img = import.meta.env.BASE_URL + "img/drinks/" + (ASCII[k] || k) + ".webp";
+
 /* Menünün bölümleri */
 export const MENU = [
   ["Numbers & money", ["MU", "FI", "İK", "MA"]],

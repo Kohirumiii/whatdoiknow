@@ -56,6 +56,8 @@ export default function Today() {
       {status === "err" && <p className="msg">Could not load your data. Check your connection and refresh.{errText && <><br /><small>Error: {errText}</small></>}</p>}
       {!remote && <p className="msg info">Guest mode: you are not signed in, so your beans are saved only in this browser.</p>}
 
+      <div className="counterGrid">
+        <div className="cgLeft">
       <section className={"mission" + (full ? " full" : "")} lang="en">
         <div className="cupwrap">
           {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 28 + (i * 13) % 40 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={20} /></span>)}
@@ -75,8 +77,12 @@ export default function Today() {
         </div>
       </section>
 
-      <h2 className="sec">What are we having today?</h2>
-      <MenuBoard />
+        </div>
+        <div className="cgRight">
+          <h2 className="sec">What are we having today?</h2>
+          <MenuBoard />
+        </div>
+      </div>
 
       <h2 className="sec">Today at a glance</h2>
       <p className="hint dhint">Your goals and today's ranking. Tap a title to open it.</p>

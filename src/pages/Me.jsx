@@ -54,7 +54,7 @@ export default function Me() {
       </>}
       <h3>Görünüm</h3>
       <p className="hint">"Saate göre" seçiliyse kafe akşam 19.00'da gece moduna geçer, sabah 07.00'de gündüze döner. Hareketleri azaltmak için telefonunun "hareketi azalt" ayarını açabilirsin.</p>
-      <div className="chips">{[["saat", "Saate göre"], ["light", "☀️ Gündüz"], ["dark", "🌙 Gece"], ["system", "Telefona göre"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>
+      <div className="chips">{[["dark", "🌙 Gece"], ["light", "☀️ Gündüz"], ["saat", "Saate göre"], ["system", "Telefona göre"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>
       <h3>Arka plan</h3>
       <p className="hint">Ana sayfada ve ders sayfalarında görünür. Seçince hemen değişir, burada da arkada görebilirsin.</p>
       <div className="chips">{BG_STYLES.map(([v, l]) => <button key={v} className={"chip" + (bg === v ? " on" : "")} onClick={() => setBg(v)}>{l}</button>)}</div>

@@ -20,7 +20,7 @@ export function MenuBoard() {
       <li key={code}>
         <Link data-vt={code} className="mitem" to={"/ders/" + encodeURIComponent(code)}
           style={{ "--sc": subjectColor(code), "--liq": m.liq, viewTransitionName: lastOpened() === code ? "hero" : undefined }}>
-          <Drink kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={ts.length ? done / ts.length : 0} size={52} />
+          <Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={ts.length ? done / ts.length : 0} size={52} />
           <span className="mname"><b>{m.en || s.name}</b><small><i>{m.drinkEn || m.drink}</i> · {m.tagEn || m.tag}</small>
             {lp && <small className="mlv">Your level: {placeNameEn(lp.level, code)}</small>}</span>
           <span className="leader" aria-hidden="true" />

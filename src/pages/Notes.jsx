@@ -43,7 +43,7 @@ function ReadyNotes() {
     <p className="hint dhint">{total} topic notes, written from free sources (OpenStax, British Council, Tae Kim, TDK…). The notes are in Turkish. Tap a subject to see its topics.</p>
     <div className="drawers">{subs.map(({ s, pid }) => {
       const ts = TOPICS[pid] || [], m = metaOf(s.code);
-      return <Drawer key={s.code} id={"not-" + s.code} icon={<span style={{ color: subjectColor(s.code) }}><Drink kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={30} /></span>} title={metaOf(s.code).en || s.name} badge={`${Object.keys(LEARN[pid]).length} notes`}>
+      return <Drawer key={s.code} id={"not-" + s.code} icon={<span style={{ color: subjectColor(s.code) }}><Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={30} /></span>} title={metaOf(s.code).en || s.name} badge={`${Object.keys(LEARN[pid]).length} notes`}>
         <ul className="rl">{ts.map((t, i) => LEARN[pid][i] && <li key={i}><Link className="rlk" to={`/ders/${encodeURIComponent(s.code)}/konu/${i}`} style={{ "--sc": subjectColor(s.code) }}>
           <span className="rli">{topicDone(attempts, uid, pid, i) ? "✓" : i + 1}</span>
           <span className="rlt"><b>{t.name}</b><small>~{LEARN[pid][i].mins} min read</small></span><span className="rla">→</span></Link></li>)}</ul>

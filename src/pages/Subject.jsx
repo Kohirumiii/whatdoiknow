@@ -39,7 +39,7 @@ export default function Subject() {
         <Link to="/ben" className="avatar" aria-label="My profile" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>
       </header>
       <section className="sbanner" style={{ viewTransitionName: "hero" }}>
-        <div className="sbig"><Drink kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={ts.length ? done / ts.length : 0} size={92} /></div>
+        <div className="sbig"><Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={ts.length ? done / ts.length : 0} size={92} /></div>
         <div>
           <h1>{m.en || s.name}</h1>
           <p>{m.tagEn || tag}</p>

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Drink } from "./icons.jsx";
 
-export const BG_STYLES = [["cizim", "İçecek çizimleri"], ["tezgah", "Kafe tezgâhı"], ["kraft", "Kraft kâğıt"], ["pastel", "Pastel katmanlar"], ["dalga", "Ortada dalga"], ["duz", "Düz"]];
+export const BG_STYLES = [["kafe", "Gece kafesi"], ["cizim", "İçecek çizimleri"], ["tezgah", "Kafe tezgâhı"], ["kraft", "Kraft kâğıt"], ["pastel", "Pastel katmanlar"], ["dalga", "Ortada dalga"], ["duz", "Düz"]];
 const KEY = "wdik-bg";
-export const getBg = () => { try { return localStorage.getItem(KEY) || "cizim"; } catch { return "cizim"; } };
+export const getBg = () => { try { return localStorage.getItem(KEY) || "kafe"; } catch { return "kafe"; } };
 export const setBg = v => { try { localStorage.setItem(KEY, v); } catch {} window.dispatchEvent(new Event("wdik-bg")); };
 export function useBg() {
   const [bg, set] = useState(getBg());
@@ -19,10 +19,11 @@ export default function Backdrop({ m = MOCHA, second }) {
   const bg = useBg();
   const style = { "--liq": m.liq, "--foam": m.foam };
   return (
-    <div className={"backdrop bg-" + bg + (m === MOCHA ? " mochabg" : " drinkbg")} style={style} aria-hidden="true">
+    <div className={"backdrop bg-" + bg + (m === MOCHA ? " mochabg" : " drinkbg")} style={bg === "kafe" ? { ...style, "--kafe": `url(${new URL(import.meta.env.BASE_URL + "img/cafe-bg.webp", location.href).href})` } : style} aria-hidden="true">
+      {bg === "kafe" && <span className="kafeveil" />}
       {bg === "cizim" && <>
-        <span className="bgd l"><Drink kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={0.7} size={230} /></span>
-        <span className="bgd r"><Drink kind={(second || m).kind} liq={(second || m).liq} foam={(second || m).foam} fill={0.45} size={170} /></span>
+        <span className="bgd l"><Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={0.7} size={230} /></span>
+        <span className="bgd r"><Drink img={(second || m).img} kind={(second || m).kind} liq={(second || m).liq} foam={(second || m).foam} fill={0.45} size={170} /></span>
       </>}
       {bg === "tezgah" && <Counter m={m} />}
     </div>
