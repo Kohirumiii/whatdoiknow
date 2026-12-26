@@ -17,7 +17,7 @@ import Lesson, { Path } from "./Lesson.jsx";
 import { Drink } from "./icons.jsx";
 import ThemeButton from "./ThemeButton.jsx";
 
-const TABS = [["", "Yol", "🗺️"], ["konular", "Konular", "📖"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
+const TABS = [["", "Kart", "🎟️"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
 
 export default function Subject() {
   const { code } = useParams();

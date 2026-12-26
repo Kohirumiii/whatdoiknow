@@ -739,3 +739,30 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .drinkbg.k-boba::after{opacity:.32}
 :root[data-theme=dark] .drinkbg.k-boba::after{opacity:.45}
 :root[data-theme=dark] .sbar,:root[data-theme=dark] .stab.active{background:color-mix(in srgb,var(--sc) 35%,#000)}
+
+/* ===== Ders sayfası arka planı: kalın dalgalı şeritler (içeceğin katmanları) ===== */
+.drinkbg::after,.drinkbg::before{content:"";position:absolute;inset:0;opacity:1}
+.drinkbg::after{background:var(--foam)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22300%22 viewBox=%220 0 480 300%22%3E%3Cpath d=%22M-20 90C60 40 140 140 240 90S420 40 500 90%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 0 0/480px 300px;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22300%22 viewBox=%220 0 480 300%22%3E%3Cpath d=%22M-20 90C60 40 140 140 240 90S420 40 500 90%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 0 0/480px 300px;opacity:.55!important}
+.drinkbg::before{background:var(--liq);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22300%22 viewBox=%220 0 480 300%22%3E%3Cpath d=%22M-20 230C60 180 140 280 240 230S420 180 500 230%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2230%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 120px 0/480px 300px;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22300%22 viewBox=%220 0 480 300%22%3E%3Cpath d=%22M-20 230C60 180 140 280 240 230S420 180 500 230%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2230%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 120px 0/480px 300px;opacity:.16}
+:root[data-theme=dark] .drinkbg::after{background:var(--liq)!important;opacity:.22!important}
+:root[data-theme=dark] .drinkbg::before{background:var(--foam);opacity:.08}
+.drinkbg.k-boba::before{background:radial-gradient(circle,#2b1a12 0 9px,transparent 10px) 0 0/52px 46px;-webkit-mask:linear-gradient(to top,#000 0,#000 10%,transparent 26%);mask:linear-gradient(to top,#000 0,#000 10%,transparent 26%);opacity:.3}
+
+/* ===== Sadakat kartı ===== */
+.loyal{display:grid;gap:18px;margin:6px 0 10px}
+.lcard{position:relative;max-width:560px;width:100%;margin:0 auto;background:var(--paper);border-radius:18px;padding:16px 18px 14px;
+  border:2px dashed color-mix(in srgb,var(--sc) 45%,transparent);box-shadow:0 0 0 6px var(--paper),0 0 0 8px color-mix(in srgb,var(--sc) 35%,transparent),0 12px 26px rgb(40 20 10/.15);transform:rotate(-.8deg)}
+.lchead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:var(--soft);font-size:14px;font-weight:600}
+.lbrand{font:700 32px/1 var(--hand);color:var(--sc)}
+.stamps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.slot{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;border:2.5px dashed color-mix(in srgb,var(--sc) 40%,var(--line));color:var(--soft);font:700 22px/1 "Barlow Condensed",sans-serif;transition:transform .2s,background .2s}
+.slot:hover{transform:scale(1.07);background:color-mix(in srgb,var(--sc) 8%,transparent)}
+.slot.cur{border-style:solid;border-color:var(--sc);color:var(--sc);animation:pulse 1.6s ease-in-out infinite}
+.slot.on{border:3px solid var(--sc);color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,var(--paper))}
+.slot .ink{display:grid;place-items:center;transform:rotate(-14deg);animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both}
+.slot .ink .drink{color:var(--sc)}
+.lfoot{margin:12px 0 0;text-align:center;color:var(--soft);font-size:14px}
+.loyal .toplist a{background:color-mix(in srgb,var(--paper) 90%,transparent)}
+.toplist a.nextup{border:2px solid var(--sc)}
+.toplist b small{font-weight:400}
+@media(max-width:420px){.stamps{gap:7px}.slot{font-size:18px}.slot .drink{width:24px;height:27px}}

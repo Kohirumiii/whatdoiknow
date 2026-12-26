@@ -1,5 +1,6 @@
+import { metaOf } from "../lib/subjectMeta.js";
 /* Konu sayfası: anlatım, çözümlü örnekler, terimler, özet, kaynaklar ve sonunda mini kontrol. */
-import { BeanRain } from "./icons.jsx";
+import { BeanRain, Drink } from "./icons.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
@@ -73,7 +74,7 @@ export default function Lesson() {
       wrong: items.filter((_, j) => !ok[j]).map(x => x.id), asked: items.map(x => x.id), part: true }); } catch (e) { console.error(e); }
   };
   return <article className="lesson" style={{ "--sc": subjectColor(s.code) }}>
-    <div className="lhead">
+    <div className="lchead">
       <Link to={"/ders/" + s.code} className="crumb">← {s.name} yolu</Link>
       <div className="lstep">Durak {n + 1} / {ts.length}{done && " · bitti ✓"}{L?.mins ? ` · ~${L.mins} dk okuma` : ""}</div>
       <h1>{t.name}</h1>
@@ -116,21 +117,28 @@ export default function Lesson() {
 }
 
 /* Ders yolu: konular zikzak duraklar olarak. */
+/* Sadakat kartı: her konu bir damga kutusu. Konuyu bitirince kahve damgası basılır. Altında konu listesi. */
 export function Path({ s }) {
   const { uid, attempts } = useData();
   const pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [];
   if (!ts.length) return null;
   const done = ts.map((_, i) => topicDone(attempts, uid, pid, i)), cur = done.indexOf(false), count = done.filter(Boolean).length;
-  return <section className="pathwrap" style={{ "--sc": subjectColor(s.code) }}>
-    <div className="pathhead"><b>{count} / {ts.length} durak</b><span className="track"><span className="g" style={{ width: count / ts.length * 100 + "%" }} /></span></div>
-    <ol className="path">
-      {ts.map((t, i) => <li key={i} className={(done[i] ? "done" : i === cur ? "cur" : "") + (i % 2 ? " r" : " l")}>
-        <Link to={`/ders/${s.code}/konu/${i}`} className="stop" aria-label={`Durak ${i + 1}: ${t.name}${done[i] ? " (bitti)" : ""}`}>
-          <span className="node">{done[i] ? "✓" : i + 1}</span>
-          <span className="lbl">{t.name}{lessonOf(pid, i) ? "" : <small> · anlatım yakında</small>}{t.quiz && <small className="boss" title="Bu durağın ders testi de var"> ⭐</small>}</span>
-          {i === cur && <span className="here">Buradasın</span>}
-        </Link>
-      </li>)}
-    </ol>
+  const base = "/ders/" + encodeURIComponent(s.code), m = metaOf(s.code);
+  return <section className="loyal" style={{ "--sc": subjectColor(s.code) }}>
+    <div className="lcard">
+      <div className="lchead"><span className="lbrand">KOHFEE</span><span>sadakat kartı · {s.name}</span></div>
+      <ol className="stamps">
+        {ts.map((t, i) => <li key={i}>
+          <Link to={`${base}/konu/${i}`} className={"slot" + (done[i] ? " on" : i === cur ? " cur" : "")} aria-label={`${i + 1}. konu: ${t.name}${done[i] ? " (bitti)" : ""}`} title={t.name}>
+            {done[i] ? <span className="ink"><Drink kind={m.kind} liq="currentColor" foam="currentColor" fill={0} size={36} /></span> : <span className="no">{i + 1}</span>}
+          </Link>
+        </li>)}
+      </ol>
+      <p className="lfoot">{count === ts.length ? "Kart doldu! Bu dersin hepsini bitirdin 🎉" : <>{count} / {ts.length} damga · {ts.length - count} konu kaldı. Bir konuyu okuyup mini kontrolü geçince damga basılır.</>}</p>
+    </div>
+    <ol className="toplist">{ts.map((t, i) => {
+      const L = lessonOf(pid, i);
+      return <li key={i}><Link to={`${base}/konu/${i}`} className={i === cur ? "nextup" : ""}><span className={"tnum" + (done[i] ? " on" : "")}>{done[i] ? "✓" : i + 1}</span>
+        <span><b>{t.name}{t.quiz && <small className="boss" title="Bu konunun ders testi de var"> ⭐</small>}</b><small>{done[i] ? "Bitti · " : i === cur ? "Sıradaki konu · " : ""}{L ? `~${L.mins} dk okuma` : "anlatım yakında, mini kontrol hazır"}</small></span></Link></li>; })}</ol>
   </section>;
 }
