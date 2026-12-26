@@ -58,7 +58,8 @@ export default function Today() {
 
       <div className="counterGrid">
         <div className="cgLeft">
-      <section className={"mission" + (full ? " full" : "")} lang="en">
+      <div className="easel">
+      <section className={"mission chalksign" + (full ? " full" : "")} lang="en">
         <div className="cupwrap">
           {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 28 + (i * 13) % 40 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={20} /></span>)}
           <Cup fill={today / DAILY_GOAL} size={132} />
@@ -76,6 +77,8 @@ export default function Today() {
           {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Review queue: {plan.tomorrow} questions tomorrow{plan.later > 0 ? `, ${plan.later} later` : ""}. Questions you miss come back after 1, 3 and 7 days.</p>}
         </div>
       </section>
+      <span className="legs" aria-hidden="true"><i /><i /></span>
+      </div>
 
         </div>
         <div className="cgRight">

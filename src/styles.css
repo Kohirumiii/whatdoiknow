@@ -864,3 +864,36 @@ a.rlk:hover{border-color:var(--sc,var(--blue));transform:translateX(3px)}
 .dimg .dg{opacity:.5}
 :root[data-theme=dark] .dimg .dg{filter:grayscale(.75) brightness(1.05);opacity:.5}
 .dimg img{border-radius:0!important;max-width:none}
+
+/* ===== Ana sayfanın üstünde kafe sahnesi; selam yazısı menü panosunun üstünde ===== */
+.heroscene{position:relative;height:clamp(240px,40vh,420px);border-radius:22px;overflow:hidden;margin:0 0 8px;
+  background:var(--hero) center 38%/cover no-repeat,#1a110b;box-shadow:0 10px 30px rgb(0 0 0/.35);display:grid;place-items:start center}
+.heroscene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/0) 55%,rgb(18 12 9/.55) 100%);pointer-events:none}
+.heroscene .hb{position:relative;z-index:1;margin-top:clamp(36px,9vh,90px);text-align:center;padding:0 16px;max-width:560px;background:none;border:0;box-shadow:none}
+.heroscene h1{font:700 clamp(34px,4.6vw,56px)/1.05 var(--hand);color:#f6efe2;text-shadow:0 2px 0 rgb(0 0 0/.35),0 0 18px rgb(255 255 255/.12)}
+.heroscene p{color:#e9dcc6;margin:6px 0 0}
+.heroscene .open{color:#9fdc87}
+@media(max-width:760px){.heroscene{height:230px;border-radius:16px;background-position:center 30%}.heroscene .hb{margin-top:44px}}
+
+/* ===== Today's Order: kasanın yanındaki ayaklı mini kara tahta ===== */
+.easel{position:relative;padding-bottom:34px}
+.mission.chalksign{--blue:#f3efe4;--tint:rgb(255 255 255/.05);--coffee:#c99a6e;--crema:#f0d9a8;
+  background:radial-gradient(120% 90% at 30% 20%,#33443b,#1f2a24 70%) !important;color:#efeadf;border:12px solid #8a5a34;border-radius:10px;
+  box-shadow:inset 0 0 0 2px #6b4426,inset 0 0 40px rgb(0 0 0/.45),0 10px 24px rgb(0 0 0/.35)!important;transform:rotate(-1.2deg)}
+.mission.chalksign::after{content:none}
+.mission.chalksign::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 9px)}
+.mission.chalksign .eyebrow{color:#ffe08a;font:700 22px/1 var(--hand);letter-spacing:.02em;text-transform:none}
+.mission.chalksign h2{font:700 clamp(30px,3.2vw,40px)/1.05 var(--hand);color:#fffdf6;text-shadow:0 0 1px rgb(255 255 255/.6)}
+.mission.chalksign p,.mission.chalksign .hint{color:#d9d4c7;font-family:var(--hand);font-size:20px;line-height:1.3}
+.mission.chalksign b{color:#fff}
+.mission.chalksign .solid{background:transparent;color:#ffe08a;border:2px dashed #ffe08a;font:700 20px/1 var(--hand)}
+.mission.chalksign .solid:hover{background:rgb(255 224 138/.12)}
+.mission.chalksign .ghost{color:#efeadf;border:2px dashed rgb(239 234 223/.45);font:700 19px/1 var(--hand);background:transparent}
+.mission.chalksign .ghost:hover{border-color:#efeadf;color:#fff}
+.mission.chalksign .cup path[stroke]{stroke-dasharray:none;filter:drop-shadow(0 0 1px rgb(255 255 255/.5))}
+.easel .legs{position:absolute;left:0;right:0;bottom:0;height:40px;pointer-events:none}
+.easel .legs i{position:absolute;bottom:0;width:12px;height:46px;background:linear-gradient(90deg,#6b4426,#8a5a34 50%,#6b4426);border-radius:3px}
+.easel .legs i:first-child{left:22%;transform:rotate(8deg)}
+.easel .legs i:last-child{right:22%;transform:rotate(-8deg)}
+:root[data-theme=light] .mission.chalksign{--tint:rgb(255 255 255/.05)}
