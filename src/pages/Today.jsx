@@ -7,7 +7,7 @@ import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/b
 import { QuizCard, Feed, Drawer } from "./parts.jsx";
 import { FINCAN, today as todayKey, isDone } from "../lib/goals.js";
 import { Receipt } from "./Receipt.jsx";
-import { SubjectTiles } from "./Subjects.jsx";
+import { MenuBoard } from "./Subjects.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
 const hello = () => { const h = new Date().getHours(); return h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; };
@@ -87,15 +87,16 @@ export default function Today() {
         </div>
       </section>
 
-      <div className="sechead"><h2 className="sec">Menüden seç</h2><Link to="/dersler">Bütün menü →</Link></div>
-      <SubjectTiles />
+      <h2 className="sec">Bugün ne içiyoruz?</h2>
+      <MenuBoard />
 
-      <h2 className="sec">Tezgâhın arkası</h2>
+      <h2 className="sec">Bugünün özeti</h2>
+      <p className="hint dhint">Hedeflerin, sıralama ve sıradaki testler burada. Bir başlığa dokun, içi açılsın.</p>
       <div className="drawers">
-        <Drawer id="fis" icon="🧾" title="Sipariş fişi" badge={`${goalsDone}/${goalList.length} hazır`} open>
+        <Drawer id="fis" icon="🧾" title="Hedeflerin (sipariş fişi)" badge={`${goalsDone}/${goalList.length} hazır`} open>
           <Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} />
         </Drawer>
-        {others.length > 0 && me && <Drawer id="tahta" icon="🏆" title="Barista tahtası" badge={rankPos ? `Bugün ${rankPos}. sıradasın` : ""}>
+        {others.length > 0 && me && <Drawer id="tahta" icon="🏆" title="Sıralama (barista tahtası)" badge={rankPos ? `Bugün ${rankPos}. sıradasın` : ""}>
           <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />
         </Drawer>}
         <Drawer id="ikimiz" icon={partner ? "👥" : "🙂"} title={partner ? `Sen ve ${partner.name || "takip ettiğin kişi"}` : "Durumun"} badge={partner ? `${partner.name || "O"}: ${todayBeans(theirs, partner.id)}/${DAILY_GOAL}` : `${streak(attempts, uid)} gün seri`}>

@@ -14,7 +14,7 @@ import { TOPICS } from "../data/topics.js";
 import { topicDone } from "../lib/learn.js";
 import { lessonOf } from "../data/learn/index.js";
 import Lesson, { Path } from "./Lesson.jsx";
-import { Cup } from "./icons.jsx";
+import { Drink } from "./icons.jsx";
 import ThemeButton from "./ThemeButton.jsx";
 
 const TABS = [["", "Yol", "🗺️"], ["konular", "Konular", "📖"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
@@ -24,7 +24,7 @@ export default function Subject() {
   const s = subjectOf(code);
   const { uid, attempts, me } = useData();
   if (!s) return <p className="hint">Böyle bir ders yok. <Link to="/">Ana sayfaya dön</Link></p>;
-  const [icon, tag] = metaOf(s.code), pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [];
+  const m = metaOf(s.code), tag = m.tag, pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [];
   const done = ts.filter((_, i) => topicDone(attempts, uid, pid, i)).length;
   const lp = pid && lastPlacement(attempts, uid, pid);
   const base = "/ders/" + encodeURIComponent(s.code);
@@ -32,18 +32,17 @@ export default function Subject() {
     <div className="ssite" style={{ "--sc": subjectColor(s.code) }}>
       <header className="sbar">
         <Link to="/" className="shome" aria-label="Tezgâha dön">☕</Link>
-        <span className="sbrand"><span aria-hidden="true">{icon}</span> {s.name}</span>
+        <span className="sbrand">{s.name} <small>· {m.drink}</small></span>
         <ThemeButton />
         <Link to="/ben" className="avatar" aria-label="Profilim" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>
       </header>
       <section className="sbanner" style={{ viewTransitionName: "hero" }}>
-        <div className="sbig" aria-hidden="true">{icon}</div>
+        <div className="sbig"><Drink kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={ts.length ? done / ts.length : 0} size={92} /></div>
         <div>
           <h1>{s.name}</h1>
           <p>{tag}</p>
           <p className="sstats"><b>{done}</b>/{ts.length} durak · {lp ? <>Seviyen: <b>{placeName(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Seviyeni öğren →</Link>}</p>
         </div>
-        <div className="scup" title="Bu dersin fincanı: bitirdiğin duraklar"><Cup fill={ts.length ? done / ts.length : 0} size={84} /></div>
       </section>
       <nav className="stabs" aria-label={s.name + " bölümleri"}>
         {TABS.map(([to, label, ic]) => <NavLink key={to} to={to ? base + "/" + to : base} end className="stab"><span aria-hidden="true">{ic}</span>{label}</NavLink>)}
