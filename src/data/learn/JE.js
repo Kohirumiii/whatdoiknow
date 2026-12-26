@@ -1,0 +1,62 @@
+/* Jeoloji konu anlatımları. Kaynak: Physical Geology, Steven Earle (ücretsiz açık kitap, BCcampus). */
+const L = [
+{ mins: 6, intro: "Dünya bir soğan gibi katmanlıdır. Bunu doğrudan göremeyiz; deprem dalgalarının nasıl yayıldığından öğreniriz.",
+  blocks: [
+    { h: "Kimyasal katmanlar" },
+    { tbl: [["Katman", "Kalınlık", "Özellik"], ["Kabuk", "5–70 km", "okyanus kabuğu ince ve ağır (bazalt), kıta kabuğu kalın ve hafif (granit)"], ["Manto", "~2900 km", "katı ama çok yavaş akabilen kayaç"], ["Dış çekirdek", "~2200 km", "sıvı demir-nikel, manyetik alanı üretir"], ["İç çekirdek", "~1200 km yarıçap", "katı demir-nikel, ~5000 °C"]] },
+    { h: "Mekanik katmanlar" },
+    { ul: ["**Litosfer:** kabuk + manto üstü, sert ve kırılgan. Levhalar bundan oluşur.", "**Astenosfer:** altındaki yumuşak, plastik katman. Levhalar onun üstünde kayar."] },
+    { h: "Sismik kanıt" },
+    "**P dalgaları** katı ve sıvıdan geçer; **S dalgaları** sıvıdan geçemez. Dünyanın öbür yanında S dalgası gölgesi görülmesi, dış çekirdeğin **sıvı** olduğunu gösterir.",
+    { tip: "İç çekirdek dış çekirdekten sıcak olduğu hâlde katıdır; sebep çok yüksek basınç." },
+  ],
+  terms: [["Kabuk", "Crust"], ["Manto", "Mantle"], ["Çekirdek", "Core"], ["Litosfer", "Lithosphere"], ["Sismik dalga", "Seismic wave"]],
+  sum: ["Kabuk – manto – dış çekirdek (sıvı) – iç çekirdek (katı).", "Levhalar litosferden yapılır.", "S dalgası sıvıdan geçmez.", "Manyetik alan dış çekirdekten."] },
+
+{ mins: 7, intro: "Mineraller kayaçların yapı taşıdır. Kayaçlar ise üç şekilde oluşur ve birbirine dönüşür.",
+  blocks: [
+    { h: "Mineral nedir?" },
+    "Doğal, inorganik, katı, belirli kimyasal bileşimi ve düzenli kristal yapısı olan madde. Örnek: kuvars (SiO₂), feldispat, kalsit, mika.",
+    { h: "Mineral tanıma" },
+    { ul: ["**Sertlik** (Mohs ölçeği 1–10): talk 1, kalsit 3, kuvars 7, elmas 10.", "**Çizgi rengi:** mineralin toz rengi.", "**Parlaklık, dilinim, kristal şekli.**"] },
+    { h: "Üç kayaç türü" },
+    { tbl: [["Tür", "Nasıl oluşur", "Örnek"], ["Magmatik", "magma/lavın soğumasıyla", "granit (yavaş, iri kristal), bazalt (hızlı, ince)"], ["Tortul", "parçacıkların birikip sıkışmasıyla", "kumtaşı, kireçtaşı, şeyl"], ["Başkalaşım", "ısı ve basınçla değişerek", "mermer (kireçtaşından), şist"]] },
+    { tip: "Fosiller neredeyse sadece **tortul** kayaçlarda bulunur; çünkü magmanın ısısı ve başkalaşım fosili yok eder." },
+    { h: "Kayaç döngüsü" },
+    "Magma soğur → magmatik kayaç. Aşınır → tortu → tortul kayaç. Gömülür, ısınır → başkalaşım kayacı. Erir → tekrar magma. Her kayaç her türe dönüşebilir.",
+    { ex: "Mermer heykel hangi kayaç türü ve neyden oluştu?", a: "**Başkalaşım** kayacı, **kireçtaşından** ısı ve basınçla." },
+  ],
+  terms: [["Mineral", "Mineral"], ["Magmatik kayaç", "Igneous rock"], ["Tortul kayaç", "Sedimentary rock"], ["Başkalaşım kayacı", "Metamorphic rock"], ["Kayaç döngüsü", "Rock cycle"]],
+  sum: ["Mohs: talk 1 … elmas 10.", "Magmatik, tortul, başkalaşım.", "Yavaş soğuma iri kristal.", "Fosil tortulda."] },
+
+{ mins: 7, intro: "Litosfer bir düzine büyük levhaya bölünmüştür. Levhalar yılda birkaç santimetre hareket eder; depremler ve volkanlar çoğunlukla sınırlarda olur.",
+  blocks: [
+    { h: "Levha sınırları" },
+    { tbl: [["Sınır", "Hareket", "Sonuç", "Örnek"], ["Uzaklaşan", "← →", "yeni okyanus kabuğu, okyanus ortası sırtı", "Orta Atlantik Sırtı, İzlanda"], ["Yaklaşan", "→ ←", "dalma-batma, volkan, dağ", "And Dağları, Himalaya, Japonya"], ["Yanal (transform)", "⇅ yan yana kayma", "büyük depremler", "San Andreas, Kuzey Anadolu Fayı"]] },
+    { tip: "Kaliforniya ve Türkiye'nin ikisi de transform fay üstünde: San Andreas ve Kuzey Anadolu Fayı birbirine çok benzer." },
+    { h: "Kanıtlar" },
+    { ul: ["Kıtaların yapboz gibi uyması (Güney Amerika–Afrika).", "Aynı fosillerin okyanusla ayrılmış kıtalarda bulunması.", "Okyanus tabanındaki simetrik manyetik şeritler.", "GPS ile ölçülen güncel hareket."] },
+    { h: "Depremler" },
+    "Fay boyunca biriken gerilim aniden boşalır. Yer altında başladığı nokta **odak**, onun yüzeydeki izdüşümü **merkez üssü** (episantr).",
+    "Büyüklük **moment ölçeğiyle (Mw)** ölçülür; ölçek logaritmiktir: 1 birim artış ≈ **32 kat** daha fazla enerji.",
+    { ex: "7 büyüklüğündeki deprem 5'likten kaç kat fazla enerji açığa çıkarır?", a: "32 × 32 ≈ **1000 kat**." },
+  ],
+  terms: [["Levha tektoniği", "Plate tectonics"], ["Dalma-batma", "Subduction"], ["Fay", "Fault"], ["Merkez üssü", "Epicentre"], ["Büyüklük", "Magnitude"]],
+  sum: ["Uzaklaşan, yaklaşan, yanal sınır.", "Dalma-batma volkan yapar.", "KAF ve San Andreas transform fay.", "1 büyüklük ≈ 32 kat enerji."] },
+
+{ mins: 6, intro: "Dünya yaklaşık 4,54 milyar yaşında. Jeologlar bu uzun zamanı iki yolla ölçer: kayaçların sırası ve radyoaktif saatler.",
+  blocks: [
+    { h: "Göreli yaşlandırma" },
+    { ul: ["**Üst üste gelme:** bozulmamış tortul katmanlarda alttaki daha yaşlıdır.", "**İlk yataylık:** tortullar yatay birikir; eğikse sonradan bükülmüştür.", "**Kesen ilişki:** bir katmanı kesen fay ya da magma, o katmandan gençtir.", "**Fosil dizilimi:** belirli fosiller belirli dönemlere aittir."] },
+    { h: "Mutlak yaşlandırma" },
+    "Radyoaktif izotoplar sabit hızla bozunur. **Yarı ömür**: maddenin yarısının bozunma süresi.",
+    { ex: "Yarı ömrü 1,3 milyar yıl olan K-40'ın %25'i kalmış. Kayaç kaç yaşında?", a: "%100 → %50 → %25: iki yarı ömür = **2,6 milyar yıl**." },
+    { tip: "Karbon-14 (yarı ömür ~5730 yıl) sadece ~50.000 yıldan genç **organik** kalıntılar için kullanılır; kayaçlar için uranyum ve potasyum." },
+    { h: "Jeolojik zaman çizelgesi" },
+    { tbl: [["Zaman", "Önemli olay"], ["Prekambriyen (4,54 milyar – 539 milyon yıl önce)", "ilk tek hücreliler, atmosfere oksijen"], ["Paleozoik", "Kambriyen patlaması, karaya çıkış, Permiyen sonu büyük yok oluş"], ["Mezozoik", "dinozorlar, ilk memeliler ve çiçekli bitkiler"], ["Senozoik (66 milyon yıl – bugün)", "memeliler yayılır, insan (~300 bin yıl)"]] },
+    "Dünya tarihini bir güne sığdırsak insanlar gece yarısından yalnızca birkaç saniye önce ortaya çıkar.",
+  ],
+  terms: [["Yarı ömür", "Half-life"], ["Göreli yaş", "Relative dating"], ["Mutlak yaş", "Absolute dating"], ["Jeolojik zaman çizelgesi", "Geologic time scale"]],
+  sum: ["Alttaki katman daha yaşlı.", "Kesen şey kesilenden genç.", "Her yarı ömürde yarısı kalır.", "C-14 genç organik, U ve K kayaç."] },
+];
+export default { "seviye-jeoloji": L };

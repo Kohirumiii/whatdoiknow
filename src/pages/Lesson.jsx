@@ -24,11 +24,11 @@ function Block({ b }) {
   const [open, setOpen] = useState(false);
   if (typeof b === "string") return <p><Rich t={b} /></p>;
   if (b.h) return <h3>{b.h}</h3>;
-  if (b.ul) return <ul>{b.ul.map((x, i) => <li key={i}><Rich t={x} /></li>)}</ul>;
+  if (b.ul) { const T = b.ol ? "ol" : "ul"; return <T>{b.ul.map((x, i) => <li key={i}><Rich t={x} /></li>)}</T>; }
   if (b.f) return <div className="formula" dir="ltr">{b.f}</div>;
   if (b.tip) return <div className="tipbox">💡 <Rich t={b.tip} /></div>;
   if (b.tbl) return <div style={{ overflowX: "auto" }}><table className="ltable"><thead><tr>{b.tbl[0].map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
-    <tbody>{b.tbl.slice(1).map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}><Rich t={c} /></td>)}</tr>)}</tbody></table></div>;
+    <tbody>{b.tbl.slice(1).map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={/[\u0600-\u06FF]/.test(c) ? "ar big" : undefined}><Rich t={c} /></td>)}</tr>)}</tbody></table></div>;
   if (b.say) return <div className="sayrow"><button className="ghost sm" onClick={() => speak(b.say, b.lang)} aria-label={"Dinle: " + b.say}>🔊</button><span lang={b.lang} className="saytext">{b.say}</span>{b.t && <small> · <Rich t={b.t} /></small>}</div>;
   if (b.ex) return <div className="worked"><b>Örnek:</b> <Rich t={b.ex} />
     {open ? <div className="sol"><Rich t={b.a} /></div> : <div><button className="ghost sm" onClick={() => setOpen(true)}>Önce kendin dene, sonra çözümü göster</button></div>}</div>;
