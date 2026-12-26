@@ -33,7 +33,8 @@ export default function Subject() {
     <div className="ssite" style={{ "--sc": subjectColor(s.code), "--liq": m.liq, "--foam": m.foam }}>
       <Backdrop m={m} />
       <header className="sbar">
-        <Link to="/" className="shome" aria-label="Back to the counter">☕</Link>
+        <Link to="/" className="shome"><span aria-hidden="true">←</span> Counter</Link>
+        <Link to="/dersler" className="shome alt">Menu</Link>
         <span className="sbrand">{m.en || s.name} <small>· {m.drinkEn || m.drink}</small></span>
         <ThemeButton />
         <Link to="/ben" className="avatar" aria-label="My profile" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>

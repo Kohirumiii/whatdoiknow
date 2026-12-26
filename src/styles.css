@@ -969,3 +969,12 @@ a.receipt:hover .radd{color:var(--ink)}
 .tent .tgo,.tent:hover .tgo{color:#ffe08a;font:700 19px/1.1 var(--hand);text-decoration:none}
 .sstats a{display:inline-block;padding:3px 12px;border:1.5px solid color-mix(in srgb,var(--sc) 55%,transparent);border-radius:999px;color:inherit;text-decoration:none;font-weight:600}
 .sstats a:hover{background:color-mix(in srgb,var(--sc) 18%,transparent)}
+
+/* Ders sayfasının üst şeridi: ekranın tamamı kadar, yazılı geri düğmeleri */
+.sbar{--bar:var(--scd);background:var(--bar)!important;box-shadow:0 0 0 100vmax var(--bar);clip-path:inset(0 -100vmax);padding-inline:0;gap:8px}
+:root[data-theme=dark] .sbar{--bar:color-mix(in srgb,var(--sc) 35%,#000)}
+.shome{width:auto;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;transition:background .15s}
+.shome.alt{background:none}
+.shome:hover{background:rgb(255 255 255/.3)}
+.sbrand{margin-left:8px}
+@media(max-width:560px){.sbar{padding-inline:2px}.shome.alt{display:none}.sbrand{font-size:17px}}
