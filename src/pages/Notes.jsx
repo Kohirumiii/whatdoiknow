@@ -10,7 +10,7 @@ export const subjName = code => code ? subjectOf(code)?.name || code : "Genel";
 export function NoteList({ notes, profileOf, uid }) {
   if (!notes.length) return <p className="hint">Henüz not yok.</p>;
   return (
-    <div className="grid notes">
+    <div className="grid notes notebook">
       {notes.map(n => {
         const p = profileOf(n.created_by);
         return (
@@ -45,7 +45,7 @@ export default function Notes() {
   const make = kind => newNote(ins, nav, kind, f === "hepsi" ? "" : f).catch(e => { console.error(e); setErr("Not oluşturulamadı."); });
   return (
     <>
-      <section className="hero"><h1>Not defteri</h1><p>Ders notlarını yaz, önemli yerleri renkle vurgula, çizimle anlat.</p></section>
+      <section className="hero"><h1>Defter</h1><p>Ders notlarını yaz, önemli yerleri renkle vurgula, çizimle anlat. Her not defterin bir sayfası.</p></section>
       {err && <p className="msg">{err}</p>}
       <div className="next" style={{ marginTop: 18 }}>
         <button className="solid" onClick={() => make("text")}>Yeni yazı notu</button>

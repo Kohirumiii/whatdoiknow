@@ -17,7 +17,7 @@ const safeUrl = u => /^https?:\/\//i.test(u) ? u : "";
 export function ResourceList({ items, uid, profileOf, onStatus, onDelete }) {
   if (!items.length) return <p className="hint">Henüz kaynak yok.</p>;
   return (
-    <ul className="res-list">
+    <ul className="res-list shelf">
       {items.map(r => {
         const url = safeUrl(r.url), yt = r.kind === "video" && ytId(r.url), p = profileOf(r.created_by);
         const inner = r.kind === "pdf" || yt;
@@ -80,7 +80,7 @@ export default function Resources() {
   const usedSubj = [...new Set(tables.resources.map(r => r.subject || ""))];
   return (
     <>
-      <section className="hero"><h1>Kaynaklar</h1><p>Kitaplar, videolar, linkler ve PDF'ler. PDF'lerin üstüne kalemle çizip altını çizebilirsin.</p></section>
+      <section className="hero"><h1>Kitaplık</h1><p>Kitaplar, videolar, linkler ve PDF'ler raflarda. PDF'lerin üstüne kalemle çizip altını çizebilirsin.</p></section>
       <form className="resform" onSubmit={add}>
         <div className="chips">{Object.entries(KINDS).map(([k, [n, i]]) => <button type="button" key={k} className={"chip" + (f.kind === k ? " on" : "")} onClick={() => setF({ ...f, kind: k })}>{i} {n}</button>)}</div>
         <div className="addf">

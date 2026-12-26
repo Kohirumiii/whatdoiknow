@@ -5,6 +5,7 @@ import { Bean } from "./icons.jsx";
 import { badges } from "../lib/badges.js";
 import { exportProgress, importProgress } from "../lib/backup.js";
 import { Link } from "react-router-dom";
+import { getThemePref, setThemePref } from "../lib/theme.js";
 
 const COLORS = ["#7b4a2a", "#b0432a", "#2f7558", "#2e6b8a", "#a63a5c", "#8a6514"];
 
@@ -13,9 +14,9 @@ export default function Me() {
   const tot = totalBeans(attempts, uid), r = rankOf(tot);
   const [name, setName] = useState(me?.name || "");
   const [msg, setMsg] = useState("");
-  const [theme, setTheme] = useState(localStorage.getItem("wdik-theme") || "");
+  const [theme, setTheme] = useState(getThemePref());
   const save = async patch => { try { await updateMe(patch); setMsg("Kaydedildi."); } catch { setMsg("Kaydedilemedi."); } };
-  const pickTheme = t => { setTheme(t); if (t) { localStorage.setItem("wdik-theme", t); document.documentElement.dataset.theme = t; } else { localStorage.removeItem("wdik-theme"); delete document.documentElement.dataset.theme; } };
+  const pickTheme = t => { setTheme(t); setThemePref(t); };
   return (
     <section className="me">
       <h1>Profilim</h1>
@@ -26,8 +27,9 @@ export default function Me() {
           <p className="hint">{r.next} olmak için {r.need} çekirdek daha.</p></>}
         <p className="hint">Nasıl kazanılır: her doğru cevap 1 çekirdek, bir ders testinden %70 ve üstü +{BONUS_PASS}, seviye testini bitirmek +{BONUS_PLACE}. Aynı soru günde sadece bir kez çekirdek verir. Günlük hedef {DAILY_GOAL} çekirdek. Haftalık toplamlarını Hedefler sayfasında görürsün.</p>
       </div>
-      <h2 className="sec">Rozetlerin</h2>
-      <ul className="badges">
+      <h2 className="sec">Fincan koleksiyonun</h2>
+      <p className="hint">Her rozet raftaki bir fincan. Kazandıkça renklenir.</p>
+      <ul className="badges cups">
         {badges(attempts, uid).map(b => <li key={b.name} className={b.on ? "on" : ""} title={b.how}>
           <span className="bi" aria-hidden="true">{b.icon}</span><b>{b.name}</b><small>{b.on ? "Kazandın ✓" : b.how}{!b.on && b.note ? ` · ${b.note}` : ""}</small></li>)}
       </ul>
@@ -48,7 +50,8 @@ export default function Me() {
         </select>
       </>}
       <h3>Görünüm</h3>
-      <div className="chips">{[["", "Otomatik"], ["light", "Açık"], ["dark", "Koyu"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>
+      <p className="hint">"Saate göre" seçiliyse kafe akşam 19.00'da gece moduna geçer, sabah 07.00'de gündüze döner. Hareketleri azaltmak için telefonunun "hareketi azalt" ayarını açabilirsin.</p>
+      <div className="chips">{[["saat", "Saate göre"], ["light", "☀️ Gündüz"], ["dark", "🌙 Gece"], ["system", "Telefona göre"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>
       <h3>Telefona kur</h3>
       <p className="hint">Site uygulama gibi ana ekrana eklenir, tam ekran açılır ve internet yokken de açılır.
         <br /><b>iPhone:</b> Safari'de aç → Paylaş düğmesi → "Ana Ekrana Ekle".

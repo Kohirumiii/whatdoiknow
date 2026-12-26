@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { beansOf, subjectColor } from "../lib/beans.js";
-import { Bean } from "./icons.jsx";
+import { Bean, BeanRain } from "./icons.jsx";
 import { TopicMap } from "./parts.jsx";
 import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf } from "../lib/quiz.js";
 
@@ -150,6 +150,7 @@ export default function Quiz() {
       <>
         {head(": sonuç")}
         <p className="saved" role="status">{saveMsg}</p>
+        {!isPlace && pass && <BeanRain />}
         <div className="res">
           <div>
             <div className="score">

@@ -3,6 +3,7 @@ import { useData } from "../state.jsx";
 import { SUBJECTS, lastPlacement, placeName } from "../lib/quiz.js";
 import { subjectColor } from "../lib/beans.js";
 import { metaOf } from "../lib/subjectMeta.js";
+import { lastOpened } from "../lib/vt.js";
 import { TOPICS } from "../data/topics.js";
 import { topicDone } from "../lib/learn.js";
 
@@ -17,7 +18,7 @@ export function SubjectTiles() {
         const lp = pid && lastPlacement(attempts, uid, pid), pp = partner && pid && lastPlacement(theirs, partner.id, pid);
         const pct = ts.length ? done / ts.length : 0;
         return (
-          <Link key={s.code} className="tile" style={{ "--sc": subjectColor(s.code), "--p": pct }} to={"/ders/" + encodeURIComponent(s.code)}>
+          <Link key={s.code} data-vt={s.code} className="tile" style={{ "--sc": subjectColor(s.code), "--p": pct, viewTransitionName: lastOpened() === s.code ? "hero" : undefined }} to={"/ders/" + encodeURIComponent(s.code)}>
             <span className="ticon" aria-hidden="true">{icon}</span>
             <b className="tname">{s.name}</b>
             <small className="ttag">{tag}</small>
@@ -35,7 +36,10 @@ export function SubjectTiles() {
 export default function Subjects() {
   return (
     <>
-      <section className="hero"><h1>Dersler</h1><p>{SUBJECTS.length} ders. Birine dokun, o dersin kendi sayfası açılsın: yolu, konu anlatımları, testleri, kartları.</p></section>
+      <section className="chalk">
+        <h1>Menü</h1>
+        <p>Bugün ne çalışıyoruz? {SUBJECTS.length} ders var. Birine dokun, o dersin masası açılsın: yolu, konu anlatımları, testleri, kartları.</p>
+      </section>
       <SubjectTiles />
     </>
   );

@@ -14,6 +14,8 @@ import { TOPICS } from "../data/topics.js";
 import { topicDone } from "../lib/learn.js";
 import { lessonOf } from "../data/learn/index.js";
 import Lesson, { Path } from "./Lesson.jsx";
+import { Cup } from "./icons.jsx";
+import ThemeButton from "./ThemeButton.jsx";
 
 const TABS = [["", "Yol", "🗺️"], ["konular", "Konular", "📖"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
 
@@ -29,18 +31,19 @@ export default function Subject() {
   return (
     <div className="ssite" style={{ "--sc": subjectColor(s.code) }}>
       <header className="sbar">
-        <Link to="/" className="shome" aria-label="Ana sayfa">⌂</Link>
+        <Link to="/" className="shome" aria-label="Tezgâha dön">☕</Link>
         <span className="sbrand"><span aria-hidden="true">{icon}</span> {s.name}</span>
+        <ThemeButton />
         <Link to="/ben" className="avatar" aria-label="Profilim" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>
       </header>
-      <section className="sbanner">
+      <section className="sbanner" style={{ viewTransitionName: "hero" }}>
         <div className="sbig" aria-hidden="true">{icon}</div>
         <div>
           <h1>{s.name}</h1>
           <p>{tag}</p>
           <p className="sstats"><b>{done}</b>/{ts.length} durak · {lp ? <>Seviyen: <b>{placeName(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Seviyeni öğren →</Link>}</p>
-          <span className="track"><span className="g" style={{ width: (ts.length ? done / ts.length * 100 : 0) + "%" }} /></span>
         </div>
+        <div className="scup" title="Bu dersin fincanı: bitirdiğin duraklar"><Cup fill={ts.length ? done / ts.length : 0} size={84} /></div>
       </section>
       <nav className="stabs" aria-label={s.name + " bölümleri"}>
         {TABS.map(([to, label, ic]) => <NavLink key={to} to={to ? base + "/" + to : base} end className="stab"><span aria-hidden="true">{ic}</span>{label}</NavLink>)}

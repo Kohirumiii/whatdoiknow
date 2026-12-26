@@ -1,4 +1,5 @@
 /* Konu sayfası: anlatım, çözümlü örnekler, terimler, özet, kaynaklar ve sonunda mini kontrol. */
+import { BeanRain } from "./icons.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
@@ -56,11 +57,6 @@ function Check({ s, pid, n, t, onDone }) {
   </div>;
 }
 
-function Confetti() {
-  return <div className="confetti" aria-hidden="true">{Array.from({ length: 24 }, (_, i) =>
-    <span key={i} style={{ left: (i * 37) % 100 + "%", animationDelay: (i % 8) * 0.08 + "s" }}>{["☕", "🫘", "✨", "🎉"][i % 4]}</span>)}</div>;
-}
-
 export default function Lesson() {
   const { code, n: ns } = useParams();
   const n = +ns, s = subjectOf(code), nav = useNavigate();
@@ -101,7 +97,7 @@ export default function Lesson() {
     {phase === "check" && <Check s={s} pid={pid} n={n} t={t} onDone={finish} />}
 
     {phase === "result" && result && <div className="cardend">
-      {result.pass && <Confetti />}
+      {result.pass && <BeanRain />}
       <p className="big">{result.pass ? "Durak tamam! 🎉" : "Biraz daha 💪"}</p>
       <p><b>{result.score}</b> / {result.total} doğru</p>
       <p className="hint">{result.pass ? "Yolda bir sonraki durağa geçebilirsin." : "Anlatıma bir kez daha bak, sonra tekrar dene. Yanlışların 1-3-7 tekrarına eklendi."}</p>

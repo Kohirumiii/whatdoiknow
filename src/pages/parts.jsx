@@ -96,3 +96,15 @@ export function TopicResources({ pid, attempts, uid }) {
   const ts = TOPICS[pid]; if (!ts) return null;
   return <div className="tres">{ts.map(t => <details key={t.name}><summary>{t.name}</summary><Links t={t} attempts={attempts} uid={uid} /></details>)}</div>;
 }
+
+/* Açılır çekmece: başlığına basınca içi açılır. Açık/kapalı durumu bu tarayıcıda hatırlanır. */
+export function Drawer({ id, icon, title, badge, children, open = false, className = "" }) {
+  let start = open;
+  try { const v = localStorage.getItem("wdik-drawer-" + id); if (v) start = v === "1"; } catch {}
+  return (
+    <details className={"drawer " + className} open={start} onToggle={e => { try { localStorage.setItem("wdik-drawer-" + id, e.currentTarget.open ? "1" : "0"); } catch {} }}>
+      <summary><span className="di" aria-hidden="true">{icon}</span><span className="dt"><b>{title}</b>{badge && <small>{badge}</small>}</span><span className="chev" aria-hidden="true">▾</span></summary>
+      <div className="dbody">{children}</div>
+    </details>
+  );
+}

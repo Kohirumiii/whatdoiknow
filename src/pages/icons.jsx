@@ -26,3 +26,9 @@ export function Cup({ fill = 0, size = 120 }) {
     </svg>
   );
 }
+
+/* Çekirdek yağmuru (konu bitince, test geçince). */
+export function BeanRain({ n = 26 }) {
+  return <div className="beanrain" aria-hidden="true">{Array.from({ length: n }, (_, i) =>
+    <span key={i} style={{ left: (i * 37) % 100 + "%", animationDelay: (i % 9) * 0.09 + "s", "--r": ((i * 53) % 360) + "deg", "--s": 0.7 + (i % 4) * 0.2 }}><Bean size={26} /></span>)}</div>;
+}

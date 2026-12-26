@@ -9,8 +9,8 @@ import "./styles.css";
 const h = location.hash;
 if (h && !h.startsWith("#/") && !/access_token|error=|type=/.test(h)) location.replace("#/test/" + h.slice(1));
 
-const t = localStorage.getItem("wdik-theme");
-if (t) document.documentElement.dataset.theme = t;
+import { startThemeClock } from "./lib/theme.js";
+startThemeClock();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

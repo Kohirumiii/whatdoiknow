@@ -4,6 +4,7 @@ import { useData } from "../state.jsx";
 import { weeks, weekStart, todayBeans, DAILY_GOAL } from "../lib/beans.js";
 import { FINCAN, today, isDone, checkOf } from "../lib/goals.js";
 import { Bean } from "./icons.jsx";
+import { Receipt } from "./Receipt.jsx";
 import { dayKey } from "../lib/quiz.js";
 
 const fmtWeek = w => { const d = new Date(w + "T00:00:00"), e = new Date(d); e.setDate(e.getDate() + 6);
@@ -23,12 +24,13 @@ export default function Goals() {
   return (
     <>
       <section className="hero">
-        <h1>Hedefler</h1>
-        <p>Her gün hedeflerini tamamla. Bu hafta şimdiye kadar <b>{thisWeek}</b> <Bean size={16} /> topladın.</p>
+        <h1>Sipariş fişi</h1>
+        <p>Her gün fişindeki hedefleri hazırla. Hepsi bitince fişe "HAZIR" damgası basılır. Bu hafta şimdiye kadar <b>{thisWeek}</b> <Bean size={16} /> topladın.</p>
       </section>
       {err && <p className="msg" role="alert">{err}</p>}
 
       <h2 className="sec">Bugünkü hedefler</h2>
+      <Receipt goals={goals} checks={checks} attempts={attempts} uid={uid} link={false} />
       <div className="scroll">
         <table className="goals">
           <thead><tr><th>Hedef</th><th className="c">Bugün</th><th /></tr></thead>
