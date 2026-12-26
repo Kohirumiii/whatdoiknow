@@ -22,10 +22,10 @@ const wait = el => <Suspense fallback={<p className="hint">Yükleniyor…</p>}>{
 
 /* Kafenin bölümleri: Tezgâh (ana sayfa), Menü (dersler), Defter (notlar), Kitaplık (kaynaklar), Ben. */
 const NAV = [
-  ["/", "Tezgâh", "☕"],
-  ["/dersler", "Menü", "📋"],
-  ["/notlar", "Defter", "📓"],
-  ["/kaynaklar", "Kitaplık", "📚"],
+  ["/", "Counter", "☕"],
+  ["/dersler", "Menu", "📋"],
+  ["/notlar", "Notebook", "📓"],
+  ["/kaynaklar", "Library", "📚"],
 ];
 
 export default function App() {
@@ -37,14 +37,14 @@ export default function App() {
     <div className={"shell" + (inSubject ? " insubj" : "")}>
       {!inSubject && <header className="top">
         <NavLink to="/" className="brand"><Bean size={24} /> What do I know?</NavLink>
-        <nav className="nav" aria-label="Bölümler">
+        <nav className="nav" aria-label="Sections" lang="en">
           {NAV.map(([to, label, ic]) => (
             <NavLink key={to} to={to} end={to === "/"} className="navi">
               <span className="ni" aria-hidden="true">{ic}</span><span>{label}</span>
             </NavLink>
           ))}
           <NavLink to="/ben" className="navi">
-            <span className="ni avatar" aria-hidden="true" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</span><span>Ben</span>
+            <span className="ni avatar" aria-hidden="true" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</span><span>Me</span>
           </NavLink>
         </nav>
         <ThemeButton />

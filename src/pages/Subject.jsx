@@ -4,7 +4,7 @@ import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-rout
 import { useData } from "../state.jsx";
 import { DeckList } from "./Cards.jsx";
 import { decksFor } from "../data/cards.js";
-import { subjectOf, lastPlacement, placeName } from "../lib/quiz.js";
+import { subjectOf, lastPlacement, placeName, placeNameEn } from "../lib/quiz.js";
 import { QuizCard, Feed, TopicMap } from "./parts.jsx";
 import { NoteList, newNote } from "./Notes.jsx";
 import { ResourceList, useResourceActions } from "./Resources.jsx";
@@ -18,7 +18,7 @@ import { Drink } from "./icons.jsx";
 import ThemeButton from "./ThemeButton.jsx";
 import Backdrop from "./Backdrop.jsx";
 
-const TABS = [["", "Kart", "🎟️"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
+const TABS = [["", "Card", "🎟️"], ["testler", "Tests", "📝"], ["kartlar", "Flashcards", "🃏"], ["notlar", "Notes", "🗒️"], ["kaynaklar", "Resources", "📚"]];
 
 export default function Subject() {
   const { code } = useParams();
@@ -33,20 +33,20 @@ export default function Subject() {
     <div className="ssite" style={{ "--sc": subjectColor(s.code), "--liq": m.liq, "--foam": m.foam }}>
       <Backdrop m={m} />
       <header className="sbar">
-        <Link to="/" className="shome" aria-label="Tezgâha dön">☕</Link>
-        <span className="sbrand">{s.name} <small>· {m.drink}</small></span>
+        <Link to="/" className="shome" aria-label="Back to the counter">☕</Link>
+        <span className="sbrand">{m.en || s.name} <small>· {m.drinkEn || m.drink}</small></span>
         <ThemeButton />
-        <Link to="/ben" className="avatar" aria-label="Profilim" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>
+        <Link to="/ben" className="avatar" aria-label="My profile" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>
       </header>
       <section className="sbanner" style={{ viewTransitionName: "hero" }}>
         <div className="sbig"><Drink kind={m.kind} liq={m.liq} foam={m.foam} spice={m.spice} fill={ts.length ? done / ts.length : 0} size={92} /></div>
         <div>
-          <h1>{s.name}</h1>
-          <p>{tag}</p>
-          <p className="sstats"><b>{done}</b>/{ts.length} durak · {lp ? <>Seviyen: <b>{placeName(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Seviyeni öğren →</Link>}</p>
+          <h1>{m.en || s.name}</h1>
+          <p>{m.tagEn || tag}</p>
+          <p className="sstats"><b>{done}</b>/{ts.length} stops · {lp ? <>Your level: <b>{placeNameEn(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Find your level →</Link>}</p>
         </div>
       </section>
-      <nav className="stabs" aria-label={s.name + " bölümleri"}>
+      <nav className="stabs" aria-label={(m.en || s.name) + " sections"}>
         {TABS.map(([to, label, ic]) => <NavLink key={to} to={to ? base + "/" + to : base} end className="stab"><span aria-hidden="true">{ic}</span>{label}</NavLink>)}
       </nav>
       <div className="sbody">
@@ -65,7 +65,7 @@ function Yol({ s }) {
   const lp = s.placement && lastPlacement(attempts, uid, s.placement.id);
   return <>
     <Path s={s} />
-    {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level, s.code)})</small></h2>
+    {lp && <><h2 className="sec">Your level map <small className="hint">({placeName(lp.level, s.code)})</small></h2>
       <TopicMap pid={s.placement.id} wrong={lp.wrong} asked={lp.asked} attempts={attempts} uid={uid} /></>}
   </>;
 }

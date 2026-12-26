@@ -128,19 +128,19 @@ export function Path({ s }) {
   const base = "/ders/" + encodeURIComponent(s.code), m = metaOf(s.code);
   return <section className="loyal" style={{ "--sc": subjectColor(s.code) }}>
     <div className="lcard">
-      <div className="lchead"><span className="lbrand">KOHFEE</span><span>sadakat kartı · {s.name}</span></div>
+      <div className="lchead"><span className="lbrand">KOHFEE</span><span>loyalty card · {metaOf(s.code).en || s.name}</span></div>
       <ol className="stamps">
         {ts.map((t, i) => <li key={i}>
-          <Link to={`${base}/konu/${i}`} className={"slot" + (done[i] ? " on" : i === cur ? " cur" : "")} aria-label={`${i + 1}. konu: ${t.name}${done[i] ? " (bitti)" : ""}`} title={t.name}>
+          <Link to={`${base}/konu/${i}`} className={"slot" + (done[i] ? " on" : i === cur ? " cur" : "")} aria-label={`Topic ${i + 1}: ${t.name}${done[i] ? " (done)" : ""}`} title={t.name}>
             {done[i] ? <span className="ink"><Drink kind={m.kind} liq="currentColor" foam="currentColor" fill={0} size={36} /></span> : <span className="no">{i + 1}</span>}
           </Link>
         </li>)}
       </ol>
-      <p className="lfoot">{count === ts.length ? "Kart doldu! Bu dersin hepsini bitirdin 🎉" : <>{count} / {ts.length} damga · {ts.length - count} konu kaldı. Bir konuyu okuyup mini kontrolü geçince damga basılır.</>}</p>
+      <p className="lfoot">{count === ts.length ? "Card complete! You finished every topic 🎉" : <>{count} / {ts.length} stamps · {ts.length - count} topics left. Read a topic and pass its quick check to get a stamp.</>}</p>
     </div>
     <ol className="toplist">{ts.map((t, i) => {
       const L = lessonOf(pid, i);
       return <li key={i}><Link to={`${base}/konu/${i}`} className={i === cur ? "nextup" : ""}><span className={"tnum" + (done[i] ? " on" : "")}>{done[i] ? "✓" : i + 1}</span>
-        <span><b>{t.name}{t.quiz && <small className="boss" title="Bu konunun ders testi de var"> ⭐</small>}</b><small>{done[i] ? "Bitti · " : i === cur ? "Sıradaki konu · " : ""}{L ? `~${L.mins} dk okuma` : "anlatım yakında, mini kontrol hazır"}</small></span></Link></li>; })}</ol>
+        <span><b>{t.name}{t.quiz && <small className="boss" title="This topic also has a full test"> ⭐</small>}</b><small>{done[i] ? "Done · " : i === cur ? "Up next · " : ""}{L ? `~${L.mins} min read` : "quick check ready"}</small></span></Link></li>; })}</ol>
   </section>;
 }

@@ -22,7 +22,7 @@ export default function Me() {
   return (
     <section className="me">
       <Backdrop />
-      <h1>Profilim</h1>
+      <h1>My profile</h1>
       {remote && <p className="hint">{session?.user?.email}</p>}
       <div className="beanbox">
         <p className="big"><b>{tot}</b> <Bean size={28} /> çekirdek · <span className="rank">{r.name}</span></p>

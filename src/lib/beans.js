@@ -49,7 +49,7 @@ export function weeks(attempts) {
   return [...m].sort((a, b) => b[0].localeCompare(a[0])).map(([week, beans]) => ({ week, beans }));
 }
 
-const RANKS = [[0, "Çiğ çekirdek"], [50, "Espresso"], [150, "Latte"], [300, "Cappuccino"], [600, "Mocha"], [1000, "Barista"], [2000, "Kahve ustası"]];
+const RANKS = [[0, "Green bean"], [50, "Espresso"], [150, "Latte"], [300, "Cappuccino"], [600, "Mocha"], [1000, "Barista"], [2000, "Coffee master"]];
 export function rankOf(n) {
   let i = 0; while (i + 1 < RANKS.length && n >= RANKS[i + 1][0]) i++;
   const next = RANKS[i + 1];

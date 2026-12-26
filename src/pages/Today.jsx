@@ -7,12 +7,13 @@ import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/b
 import { Drawer } from "./parts.jsx";
 import { FINCAN, today as todayKey, isDone } from "../lib/goals.js";
 import { Receipt } from "./Receipt.jsx";
+import { metaOf } from "../lib/subjectMeta.js";
 import Backdrop from "./Backdrop.jsx";
 import { DRINKS } from "../lib/subjectMeta.js";
 import { MenuBoard } from "./Subjects.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
-const hello = () => { const h = new Date().getHours(); return h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; };
+const hello = () => { const h = new Date().getHours(); return h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; };
 
 const todaySubjects = (attempts, id) => [...new Set(attempts.filter(r => r.user_id === id && dayKey(r.created_at) === dayKey(Date.now())).map(r => r.subject))];
 
@@ -50,40 +51,40 @@ export default function Today() {
       <Backdrop second={DRINKS.ZH} />
       <section className="hero cafe">
         <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
-        <p>{new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Kafe açık</span></p>
+        <p>{new Date().toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Café is open</span></p>
       </section>
-      {status === "err" && <p className="msg">Veriler yüklenemedi. İnternet bağlantını kontrol et ve sayfayı yenile.{errText && <><br /><small>Hata: {errText}</small></>}</p>}
-      {!remote && <p className="msg info">Deneme modu: henüz giriş yok, çekirdeklerin sadece bu tarayıcıda saklanıyor.</p>}
+      {status === "err" && <p className="msg">Could not load your data. Check your connection and refresh.{errText && <><br /><small>Error: {errText}</small></>}</p>}
+      {!remote && <p className="msg info">Guest mode: you are not signed in, so your beans are saved only in this browser.</p>}
 
-      <section className={"mission" + (full ? " full" : "")}>
+      <section className={"mission" + (full ? " full" : "")} lang="en">
         <div className="cupwrap">
           {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 28 + (i * 13) % 40 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={20} /></span>)}
           <Cup fill={today / DAILY_GOAL} size={132} />
         </div>
         <div className="mtext">
-          <span className="eyebrow">Bugünkü siparişin</span>
-          <h2>{full ? "Fincanın doldu, afiyet olsun!" : `Fincanı doldur: ${DAILY_GOAL - today} çekirdek kaldı`}</h2>
-          <p><b>{today}</b> / {DAILY_GOAL} <Bean size={16} /> Her doğru cevap 1 çekirdek. Bir testten %{Math.round(PASS * 100)} alırsan +{BONUS_PASS}.</p>
+          <span className="eyebrow">Today's order</span>
+          <h2>{full ? "Your cup is full. Enjoy!" : `Fill your cup: ${DAILY_GOAL - today} beans to go`}</h2>
+          <p><b>{today}</b> / {DAILY_GOAL} <Bean size={16} /> Every right answer is 1 bean. Score {Math.round(PASS * 100)}% on a test for +{BONUS_PASS}.</p>
           <div className="next">
-            {main && <Link className="solid" to={"/test/" + main.id}>{subjectOf(main.code)?.name}: {main.start ? "seviye testi" : main.lesson}</Link>}
-            {wrong > 0 && <Link className="ghost" to="/test/tekrar">Bugünkü tekrar ({wrong} soru)</Link>}
-            <Link className="ghost" to="/kartlar">{cardsDue > 0 ? `Kartlar (${cardsDue} tekrar)` : "Kelime kartları"}</Link>
-            <Link className="ghost" to="/test/karisik">Karışık 10 soru</Link>
+            {main && <Link className="solid" to={"/test/" + main.id}>{metaOf(main.code).en || subjectOf(main.code)?.name}: {main.start ? "placement test" : main.lesson}</Link>}
+            {wrong > 0 && <Link className="ghost" to="/test/tekrar">Today's review ({wrong} questions)</Link>}
+            <Link className="ghost" to="/kartlar">{cardsDue > 0 ? `Flashcards (${cardsDue} due)` : "Flashcards"}</Link>
+            <Link className="ghost" to="/test/karisik">Mixed 10 questions</Link>
           </div>
-          {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Tekrar sırası: yarın {plan.tomorrow} soru{plan.later > 0 ? `, daha sonra ${plan.later} soru` : ""}. Yanlış yaptığın sorular 1, 3 ve 7 gün sonra tekrar gelir.</p>}
+          {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Review queue: {plan.tomorrow} questions tomorrow{plan.later > 0 ? `, ${plan.later} later` : ""}. Questions you miss come back after 1, 3 and 7 days.</p>}
         </div>
       </section>
 
-      <h2 className="sec">Bugün ne içiyoruz?</h2>
+      <h2 className="sec">What are we having today?</h2>
       <MenuBoard />
 
-      <h2 className="sec">Bugünün özeti</h2>
-      <p className="hint dhint">Hedeflerin ve bugünün sıralaması. Bir başlığa dokun, içi açılsın.</p>
+      <h2 className="sec">Today at a glance</h2>
+      <p className="hint dhint">Your goals and today's ranking. Tap a title to open it.</p>
       <div className="drawers">
-        <Drawer id="fis" icon="🧾" title="Hedeflerin (sipariş fişi)" badge={`${goalsDone}/${goalList.length} hazır`} open>
+        <Drawer id="fis" icon="🧾" title="Your goals (order slip)" badge={`${goalsDone}/${goalList.length} ready`} open>
           <Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} />
         </Drawer>
-        {others.length > 0 && me && <Drawer id="tahta" icon="🏆" title="Sıralama (barista tahtası)" badge={rankPos ? `Bugün ${rankPos}. sıradasın` : ""}>
+        {others.length > 0 && me && <Drawer id="tahta" icon="🏆" title="Ranking (barista board)" badge={rankPos ? `You are #${rankPos} today` : ""}>
           <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />
         </Drawer>}
       </div>
@@ -99,16 +100,16 @@ function Ranking({ people, attempts, uid }) {
   const myPos = rows.findIndex(r => r.p.id === uid);
   const shown = all || rows.length <= 10 ? rows : rows.filter((r, i) => i < 10 || i === myPos);
   return <div className="board">
-    <p className="bhead">Bugünün baristaları</p>
+    <p className="bhead">Today's baristas</p>
     <ol className="ranking">
       {shown.map(r => { const i = rows.indexOf(r); return (
         <li key={r.p.id} className={r.p.id === uid ? "mine" : ""} style={{ "--c": r.p.color || "var(--blue)" }}>
           <span className="pos">{i < 3 && r.today > 0 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>
-          <span className="who"><b>{r.p.id === uid ? (r.p.name || "Sen") + " (sen)" : r.p.name || "?"}</b>
+          <span className="who"><b>{r.p.id === uid ? (r.p.name || "You") + " (you)" : r.p.name || "?"}</b>
             <small>{rankOf(r.tot).name}{r.subs.length ? " · " + r.subs.slice(0, 3).join(", ") : ""}</small></span>
-          <span className="num"><span><b>{r.today}</b>/{DAILY_GOAL}</span><small>{r.s} gün seri</small></span>
+          <span className="num"><span><b>{r.today}</b>/{DAILY_GOAL}</span><small>{r.s}-day streak</small></span>
         </li>); })}
     </ol>
-    {rows.length > 10 && <button className="ghost" onClick={() => setAll(!all)}>{all ? "İlk 10'u göster" : `Herkesi göster (${rows.length})`}</button>}
+    {rows.length > 10 && <button className="ghost" onClick={() => setAll(!all)}>{all ? "Show top 10" : `Show everyone (${rows.length})`}</button>}
   </div>;
 }

@@ -80,7 +80,7 @@ export default function Resources() {
   const usedSubj = [...new Set(tables.resources.map(r => r.subject || ""))];
   return (
     <>
-      <section className="hero"><h1>Kitaplık</h1><p>Kitaplar, videolar, linkler ve PDF'ler raflarda. PDF'lerin üstüne kalemle çizip altını çizebilirsin.</p></section>
+      <section className="hero"><h1>Library</h1><p>Books, videos, links and PDFs on the shelves. You can draw and underline on PDFs.</p></section>
       <form className="resform" onSubmit={add}>
         <div className="chips">{Object.entries(KINDS).map(([k, [n, i]]) => <button type="button" key={k} className={"chip" + (f.kind === k ? " on" : "")} onClick={() => setF({ ...f, kind: k })}>{i} {n}</button>)}</div>
         <div className="addf">

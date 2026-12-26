@@ -39,16 +39,16 @@ function ReadyNotes() {
   if (!subs.length) return null;
   const total = subs.reduce((n, x) => n + Object.keys(LEARN[x.pid]).length, 0);
   return <>
-    <h2 className="sec">Hazır ders notları</h2>
-    <p className="hint dhint">{total} konu notu, ücretsiz kaynaklara (OpenStax, British Council, Tae Kim, TDK…) dayanarak yazıldı. Bir derse dokun, konular açılsın.</p>
+    <h2 className="sec">Ready-made notes</h2>
+    <p className="hint dhint">{total} topic notes, written from free sources (OpenStax, British Council, Tae Kim, TDK…). The notes are in Turkish. Tap a subject to see its topics.</p>
     <div className="drawers">{subs.map(({ s, pid }) => {
       const ts = TOPICS[pid] || [], m = metaOf(s.code);
-      return <Drawer key={s.code} id={"not-" + s.code} icon={<span style={{ color: subjectColor(s.code) }}><Drink kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={30} /></span>} title={s.name} badge={`${Object.keys(LEARN[pid]).length} not`}>
+      return <Drawer key={s.code} id={"not-" + s.code} icon={<span style={{ color: subjectColor(s.code) }}><Drink kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={30} /></span>} title={metaOf(s.code).en || s.name} badge={`${Object.keys(LEARN[pid]).length} notes`}>
         <ul className="rl">{ts.map((t, i) => LEARN[pid][i] && <li key={i}><Link className="rlk" to={`/ders/${encodeURIComponent(s.code)}/konu/${i}`} style={{ "--sc": subjectColor(s.code) }}>
           <span className="rli">{topicDone(attempts, uid, pid, i) ? "✓" : i + 1}</span>
-          <span className="rlt"><b>{t.name}</b><small>~{LEARN[pid][i].mins} dk okuma</small></span><span className="rla">→</span></Link></li>)}</ul>
+          <span className="rlt"><b>{t.name}</b><small>~{LEARN[pid][i].mins} min read</small></span><span className="rla">→</span></Link></li>)}</ul>
       </Drawer>; })}</div>
-    <h2 className="sec">Senin notların</h2>
+    <h2 className="sec">Your notes</h2>
   </>;
 }
 
@@ -71,7 +71,7 @@ export default function Notes() {
   const make = kind => newNote(ins, nav, kind, f === "hepsi" ? "" : f).catch(e => { console.error(e); setErr("Not oluşturulamadı."); });
   return (
     <>
-      <section className="hero"><h1>Defter</h1><p>Ders notlarını yaz, önemli yerleri renkle vurgula, çizimle anlat. Her not defterin bir sayfası.</p></section>
+      <section className="hero"><h1>Notebook</h1><p>Write your notes, highlight what matters, explain it with a drawing. Every note is a page.</p></section>
       {err && <p className="msg">{err}</p>}
       <div className="next" style={{ marginTop: 18 }}>
         <button className="solid" onClick={() => make("text")}>Yeni yazı notu</button>

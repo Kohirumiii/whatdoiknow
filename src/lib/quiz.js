@@ -13,6 +13,9 @@ const PN = ["Başlangıç", "Orta", "İleri", "İleri+"];
 /* Bazı derslerin kendi seviye adları var (fizik: F1–F5). Seviye testinde lvNames / placeNames ile tanımlanır. */
 const ownLevels = code => code && PLACEMENT.find(p => p.code === code);
 export const lvName = (n, code) => ownLevels(code)?.lvNames?.[n] || LV[n] || "Seviye " + n;
+/* Seviye adının İngilizcesi (menü ve ders sayfası başlığı için). */
+const PN_EN = { "Başlangıç": "Beginner", "Orta": "Intermediate", "İleri": "Advanced", "İleri+": "Advanced+" };
+export const placeNameEn = (n, code) => { const t = placeName(n, code); return PN_EN[t] || t.replace(/ tamam$/, " complete"); };
 export const placeName = (n, code) => { const o = ownLevels(code)?.placeNames; return o ? o[n] || o[0] : PN[n] || "Başlangıç"; };
 
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
