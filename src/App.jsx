@@ -13,6 +13,7 @@ import Goals from "./pages/Goals.jsx";
 import Notes from "./pages/Notes.jsx";
 import Resources from "./pages/Resources.jsx";
 import Cards from "./pages/Cards.jsx";
+import Lesson from "./pages/Lesson.jsx";
 import { lazy, Suspense } from "react";
 const Note = lazy(() => import("./pages/Note.jsx"));
 const Resource = lazy(() => import("./pages/Resource.jsx"));
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/kaynaklar" element={<Resources />} />
           <Route path="/kaynak/:id" element={wait(<Resource />)} />
           <Route path="/hedefler" element={<Goals />} />
+          <Route path="/ders/:code/konu/:n" element={<Lesson />} />
           <Route path="/kartlar" element={<Cards />} />
           <Route path="/kartlar/:deck" element={<Cards />} />
           <Route path="/:old" element={<OldLink />} />

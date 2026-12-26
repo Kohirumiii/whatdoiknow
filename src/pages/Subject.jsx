@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { NoteList, newNote } from "./Notes.jsx";
 import { ResourceList, useResourceActions } from "./Resources.jsx";
 import { subjectColor } from "../lib/beans.js";
+import { Path } from "./Lesson.jsx";
 
 export default function Subject() {
   const { code } = useParams();
@@ -21,13 +22,14 @@ export default function Subject() {
   return (
     <>
       <div className="bar" style={{ "--sc": subjectColor(s.code) }}><div><h2 className="subj">{s.name}</h2><div className="sub">{s.quizzes.length} ders testi</div></div><Link className="ghost" to="/dersler">Tüm dersler</Link></div>
+      <Path s={s} />
+      <h2 className="sec">Testler</h2>
       <div className="grid">
         {s.placement && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
         {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
       </div>
       {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level, s.code)})</small></h2>
         <TopicMap pid={s.placement.id} wrong={lp.wrong} asked={lp.asked} attempts={attempts} uid={uid} /></>}
-      {s.placement && <><h2 className="sec">Konular ve kaynaklar</h2><TopicResources pid={s.placement.id} attempts={attempts} uid={uid} /></>}
       {decksFor(s.code).length > 0 && <><h2 className="sec">Kartlar</h2><DeckList code={s.code} /></>}
       <h2 className="sec">Notlar</h2>
       <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} attempts={attempts} />

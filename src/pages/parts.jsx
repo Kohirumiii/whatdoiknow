@@ -47,7 +47,7 @@ export function Feed({ items, profileOf, uid, attempts }) {
 
 /* Seviye testinin konu haritası: ne biliyorsun, neyi çalışmalısın, nereden başlamalısın. */
 const ST = { good: ["✓", "Biliyorsun"], some: ["◐", "Kısmen biliyorsun"], weak: ["✗", "Çalışman gerekiyor"] };
-function Links({ t, attempts, uid }) {
+export function Links({ t, attempts, uid }) {
   const z = t.quiz && findQuiz(t.quiz), lock = z && lockedBy(attempts, uid, z);
   const vids = t.videos?.length ? t.videos : t.video ? [{ t: t.video.t + " (YouTube araması)", url: ytSearch(t.video.q) }] : [];
   return <span className="tlinks">
