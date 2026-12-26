@@ -48,7 +48,7 @@ export default function Today() {
   const rankPos = others.length && me ? [me, ...others].map(p => ({ id: p.id, v: todayBeans(everyone, p.id) })).sort((a, b) => b.v - a.v).findIndex(r => r.id === uid) + 1 : 0;
   return (
     <>
-      <Backdrop second={DRINKS.ZH} />
+      <div className="backdrop wallbg" aria-hidden="true" />
       <section className="hero cafe">
         <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
         <p>{new Date().toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Café is open</span></p>
@@ -56,47 +56,50 @@ export default function Today() {
       {status === "err" && <p className="msg">Could not load your data. Check your connection and refresh.{errText && <><br /><small>Error: {errText}</small></>}</p>}
       {!remote && <p className="msg info">Guest mode: you are not signed in, so your beans are saved only in this browser.</p>}
 
-      <div className="counterGrid">
-        <div className="cgLeft">
-      <div className="easel">
-      <section className={"mission chalksign" + (full ? " full" : "")} lang="en">
-        <div className="cupwrap">
-          {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 28 + (i * 13) % 40 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={20} /></span>)}
-          <Cup fill={today / DAILY_GOAL} size={132} />
-        </div>
-        <div className="mtext">
-          <span className="eyebrow">Today's order</span>
-          <h2>{full ? "Your cup is full. Enjoy!" : `Fill your cup: ${DAILY_GOAL - today} beans to go`}</h2>
-          <p><b>{today}</b> / {DAILY_GOAL} <Bean size={16} /> Every right answer is 1 bean. Score {Math.round(PASS * 100)}% on a test for +{BONUS_PASS}.</p>
-          <div className="next">
-            {main && <Link className="solid" to={"/test/" + main.id}>{metaOf(main.code).en || subjectOf(main.code)?.name}: {main.start ? "placement test" : main.lesson}</Link>}
-            {wrong > 0 && <Link className="ghost" to="/test/tekrar">Today's review ({wrong} questions)</Link>}
-            <Link className="ghost" to="/kartlar">{cardsDue > 0 ? `Flashcards (${cardsDue} due)` : "Flashcards"}</Link>
-            <Link className="ghost" to="/test/karisik">Mixed 10 questions</Link>
+      <div className="barscene">
+        <div className="bigboard"><MenuBoard chalk /></div>
+
+        <aside className="wallL">
+          <div className="pinned"><span className="pin" aria-hidden="true" /><Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} /></div>
+          {others.length > 0 && me && <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />}
+        </aside>
+
+        <div className="countertop">
+          <Link to="/ben" className="register" aria-label={`Register: ${totalBeans(attempts, uid)} beans, ${streak(attempts, uid)}-day streak`}>
+            <span className="rscreen"><b>{totalBeans(attempts, uid)}</b> <Bean size={14} /><small>{streak(attempts, uid)}-day streak</small></span>
+            <span className="rkeys" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
+            <span className="rdrawer" aria-hidden="true" />
+          </Link>
+
+          <div className="easel">
+            <section className={"mission chalksign" + (full ? " full" : "")} lang="en">
+              <div className="cupwrap">
+                {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 28 + (i * 13) % 40 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={18} /></span>)}
+                <Cup fill={today / DAILY_GOAL} size={84} />
+              </div>
+              <div className="mtext">
+                <span className="eyebrow">Today's order</span>
+                <h2>{full ? "Your cup is full!" : <>Fill your cup<br /><small>{DAILY_GOAL - today} beans to go</small></>}</h2>
+                <p><b>{today}</b> / {DAILY_GOAL} <Bean size={14} /> 1 bean for each right answer</p>
+                {main && <Link className="solid" to={"/test/" + main.id}>{metaOf(main.code).en || subjectOf(main.code)?.name}: {main.start ? "placement" : main.lesson}</Link>}
+              </div>
+            </section>
+            <span className="legs" aria-hidden="true"><i /><i /></span>
           </div>
-          {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Review queue: {plan.tomorrow} questions tomorrow{plan.later > 0 ? `, ${plan.later} later` : ""}. Questions you miss come back after 1, 3 and 7 days.</p>}
-        </div>
-      </section>
-      <span className="legs" aria-hidden="true"><i /><i /></span>
-      </div>
 
+          <div className="pastrycase" lang="en">
+            <span className="pclabel">Quick bites</span>
+            <div className="pcshelf">
+              <Link to="/kartlar" className="pastry"><span aria-hidden="true">🍪</span><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></Link>
+              {wrong > 0 && <Link to="/test/tekrar" className="pastry"><span aria-hidden="true">🥐</span><b>Review</b><small>{wrong} questions</small></Link>}
+              <Link to="/test/karisik" className="pastry"><span aria-hidden="true">🍰</span><b>Mixed 10</b><small>questions</small></Link>
+              {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><span aria-hidden="true">🧁</span><b>Placement</b><small>{metaOf(place[0].code).en || subjectOf(place[0].code)?.name}</small></Link>}
+            </div>
+          </div>
         </div>
-        <div className="cgRight">
-          <h2 className="sec">What are we having today?</h2>
-          <MenuBoard />
-        </div>
+        <div className="barfront" aria-hidden="true"><span className="bartop" /></div>
       </div>
-
-      <h2 className="sec">Today at a glance</h2>
-      <p className="hint dhint">Your goals and today's ranking. Tap a title to open it.</p>
-      <div className="drawers">
-        <Drawer id="fis" icon="🧾" title="Your goals (order slip)" badge={`${goalsDone}/${goalList.length} ready`} open>
-          <Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} />
-        </Drawer>
-        {others.length > 0 && me && <Drawer id="tahta" icon="🏆" title="Ranking (barista board)" badge={rankPos ? `You are #${rankPos} today` : ""}>
-          <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />
-        </Drawer>}
-      </div>
+      {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Review queue: {plan.tomorrow} questions tomorrow{plan.later > 0 ? `, ${plan.later} later` : ""}. Questions you miss come back after 1, 3 and 7 days.</p>}
     </>
   );
 }

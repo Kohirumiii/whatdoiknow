@@ -897,3 +897,93 @@ a.rlk:hover{border-color:var(--sc,var(--blue));transform:translateX(3px)}
 .easel .legs i:first-child{left:22%;transform:rotate(8deg)}
 .easel .legs i:last-child{right:22%;transform:rotate(-8deg)}
 :root[data-theme=light] .mission.chalksign{--tint:rgb(255 255 255/.05)}
+
+/* ===================== BAR SAHNESİ (ana sayfa) ===================== */
+.backdrop.wallbg{background:
+  repeating-linear-gradient(0deg,rgb(0 0 0/.18) 0 2px,transparent 2px 44px),
+  repeating-linear-gradient(90deg,rgb(0 0 0/.12) 0 2px,transparent 2px 92px),
+  radial-gradient(120% 80% at 50% 0%,#2a1d15,#160f0b 70%)}
+:root[data-theme=light] .backdrop.wallbg{background:repeating-linear-gradient(0deg,rgb(0 0 0/.05) 0 2px,transparent 2px 44px),#efe4d6}
+.barscene{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-areas:"wall board" "counter counter" "bar bar";gap:22px 26px;margin-top:20px}
+.bigboard{grid-area:board}
+.wallL{grid-area:wall;display:grid;gap:22px;align-content:start}
+.countertop{grid-area:counter;display:flex;align-items:flex-end;gap:22px;position:relative;z-index:2;margin-bottom:-6px;padding:0 10px}
+.barfront{grid-area:bar;position:relative;height:110px;margin:0 calc(50% - 50vw);background:
+  repeating-linear-gradient(90deg,rgb(0 0 0/.22) 0 3px,transparent 3px 160px),
+  linear-gradient(180deg,#6e4528,#4b2e1a 60%,#3a2414)}
+.barfront .bartop{position:absolute;left:0;right:0;top:-14px;height:18px;background:linear-gradient(180deg,#c48a58,#9a6538);box-shadow:0 4px 10px rgb(0 0 0/.4);border-radius:3px}
+main:has(.barscene){padding-bottom:0}
+@media(max-width:760px){main:has(.barscene){padding-bottom:70px}}
+
+/* büyük tebeşir menü tahtası */
+.menuboard.chalkmenu{background:radial-gradient(130% 100% at 30% 10%,#2f3f37,#1c2621 70%);border:16px solid #7a4f2e;outline:none;border-radius:8px;
+  box-shadow:inset 0 0 0 2px #5a3920,inset 0 0 60px rgb(0 0 0/.5),0 14px 30px rgb(0 0 0/.45);color:#efeadf;position:relative}
+.menuboard.chalkmenu::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 10px)}
+.chalkmenu .mtitle{color:#fffdf6;font-size:clamp(46px,6vw,70px);text-shadow:0 0 2px rgb(255 255 255/.4)}
+.chalkmenu .mtitle span{color:#ffe08a}
+.chalkmenu .msub{color:#cfd6cf;font-family:var(--hand);font-size:20px}
+.chalkmenu .msec h3{color:#ffe08a;font-family:var(--hand);font-size:24px;letter-spacing:.04em;text-transform:none}
+.chalkmenu .msec h3::before,.chalkmenu .msec h3::after{background:rgb(239 234 223/.25)}
+.chalkmenu .mitem{background:transparent!important}
+.chalkmenu .mitem:hover{background:rgb(255 255 255/.06)!important}
+.chalkmenu .mname b{font:700 26px/1.05 var(--hand);color:#fffdf6}
+.chalkmenu .mname small{color:#c9d0c8}
+.chalkmenu .mname i{color:color-mix(in srgb,var(--liq) 60%,#fff)}
+.chalkmenu .mname .mlv{color:#ffe08a}
+.chalkmenu .leader{border-bottom-color:rgb(239 234 223/.3)}
+.chalkmenu .price b{color:#fffdf6;font-family:var(--hand);font-size:28px}
+.chalkmenu .price small{color:#c9d0c8}
+.chalkmenu .dimg .dg{opacity:.45}
+
+/* duvara iğnelenmiş fiş ve barista tahtası */
+.pinned{position:relative}
+.pinned .receipt{max-width:none;margin:0;transform:rotate(1.5deg);font-size:13px}
+.pinned .pin{position:absolute;top:-6px;left:50%;width:14px;height:14px;border-radius:50%;background:#c0392b;box-shadow:0 2px 3px rgb(0 0 0/.5);z-index:2}
+.wallL .board{transform:rotate(-1deg);padding:12px}
+.wallL .ranking li{grid-template-columns:28px 1fr auto;padding:8px 10px}
+
+/* kasa */
+.register{flex:none;display:grid;justify-items:center;width:150px;text-decoration:none;color:inherit;filter:drop-shadow(0 8px 10px rgb(0 0 0/.4))}
+.rscreen{display:grid;justify-items:center;gap:2px;background:#0f1a14;color:#8ff0a4;border:6px solid #c9b48a;border-radius:8px 8px 0 0;padding:8px 12px;font:700 20px/1 ui-monospace,Menlo,monospace;min-width:120px}
+.rscreen small{font-size:10px;color:#9fdcae}
+.rscreen .bean{color:#8ff0a4}
+.rkeys{display:grid;grid-template-columns:repeat(3,22px);gap:5px;background:#e2d3b3;padding:10px 16px;border-radius:6px 6px 0 0;width:130px;justify-content:center}
+.rkeys i{height:14px;border-radius:3px;background:#a9916b;box-shadow:inset 0 -2px 0 rgb(0 0 0/.25)}
+.rdrawer{width:150px;height:36px;background:linear-gradient(180deg,#cdbb93,#b19c71);border-radius:4px;box-shadow:inset 0 -3px 0 rgb(0 0 0/.2)}
+.register:hover .rscreen{color:#bff7c9}
+
+/* ayaklı tahta: tezgâhta küçük hâli */
+.countertop .easel{flex:0 0 300px;padding-bottom:28px}
+.countertop .mission.chalksign{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;margin:0}
+.countertop .mission.chalksign .cupwrap{align-self:center}
+.countertop .mission.chalksign h2{font-size:30px}
+.countertop .mission.chalksign h2 small{font-size:20px;color:#d9d4c7}
+.countertop .mission.chalksign p{font-size:17px;margin:2px 0 8px}
+.countertop .easel .legs i{height:34px}
+
+/* tatlı vitrini */
+.pastrycase{flex:1;min-width:0;position:relative;background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.04));border:2px solid rgb(255 255 255/.25);border-bottom:10px solid #8a5a34;border-radius:14px 14px 4px 4px;padding:28px 14px 12px;backdrop-filter:blur(2px)}
+.pastrycase::before{content:"";position:absolute;left:12px;right:40%;top:6px;height:2px;background:rgb(255 255 255/.35);border-radius:2px}
+.pclabel{position:absolute;top:-14px;left:16px;background:#1c2621;color:#ffe08a;font:700 18px/1 var(--hand);padding:4px 10px;border-radius:6px;border:2px solid #7a4f2e}
+.pcshelf{display:flex;flex-wrap:wrap;gap:10px;border-bottom:3px solid rgb(255 255 255/.2);padding-bottom:8px}
+.pastry{flex:1 1 120px;display:grid;justify-items:center;gap:2px;padding:10px 8px;border-radius:12px;text-decoration:none;color:#f3e7d8;background:rgb(255 248 235/.06);transition:transform .2s,background .2s}
+.pastry span{font-size:38px;line-height:1;filter:drop-shadow(0 4px 4px rgb(0 0 0/.35))}
+.pastry b{font:700 20px/1.1 var(--hand)}
+.pastry small{color:#c9b8a0;font-size:12px}
+.pastry:hover{transform:translateY(-4px);background:rgb(255 248 235/.12)}
+:root[data-theme=light] .pastry{color:#3b2618}
+:root[data-theme=light] .pastry small{color:#7a6555}
+
+@media(max-width:1000px){
+  .barscene{grid-template-columns:1fr;grid-template-areas:"board" "counter" "bar" "wall"}
+  .countertop{flex-wrap:wrap;justify-content:center}
+  .countertop .easel{flex:1 1 280px;max-width:360px}
+  .pastrycase{flex:1 1 100%;order:3}
+  .barfront{height:70px}
+  .wallL{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:10px}
+}
+@media(max-width:560px){.register{display:none}.countertop .easel{max-width:none}}
+.chalkmenu .msecs{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 34px}
+.chalkmenu .mitem{padding:6px 8px}
+.chalkmenu .mname b{font-size:24px}
+@media(max-width:560px){.menuboard.chalkmenu{border-width:10px;padding:16px 10px}}

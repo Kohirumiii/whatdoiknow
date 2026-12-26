@@ -9,7 +9,7 @@ import { topicDone } from "../lib/learn.js";
 import { Drink } from "./icons.jsx";
 
 /* Kafe menüsü: her ders bir içecek. İçecek, bitirdiğin duraklar kadar dolar. Basınca dersin masası açılır. */
-export function MenuBoard() {
+export function MenuBoard({ chalk }) {
   const { uid, attempts } = useData();
   const item = code => {
     const s = subjectOf(code); if (!s) return null;
@@ -31,7 +31,7 @@ export function MenuBoard() {
   };
   const listed = new Set(MENU.flatMap(([, c]) => c)), rest = SUBJECTS.map(s => s.code).filter(c => !listed.has(c));
   return (
-    <div className="menuboard" lang="en">
+    <div className={"menuboard" + (chalk ? " chalkmenu" : "")} lang="en">
       <p className="mtitle">KOHFEE <span>· menu ·</span></p>
       <p className="msub">Every subject is a drink. Your glass fills up as you finish its stops.</p>
       <div className="msecs">
