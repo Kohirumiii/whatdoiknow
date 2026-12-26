@@ -4,7 +4,7 @@ import { useData } from "../state.jsx";
 import { cardState, allDue } from "../lib/cards.js";
 import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, reviewPlan, subjectOf, dayKey } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/beans.js";
-import { QuizCard, Feed, Drawer } from "./parts.jsx";
+import { Drawer } from "./parts.jsx";
 import { FINCAN, today as todayKey, isDone } from "../lib/goals.js";
 import { Receipt } from "./Receipt.jsx";
 import { MenuBoard } from "./Subjects.jsx";
@@ -13,22 +13,6 @@ import { Bean, Cup } from "./icons.jsx";
 const hello = () => { const h = new Date().getHours(); return h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; };
 
 const todaySubjects = (attempts, id) => [...new Set(attempts.filter(r => r.user_id === id && dayKey(r.created_at) === dayKey(Date.now())).map(r => r.subject))];
-
-function Person({ p, attempts, you }) {
-  const tot = totalBeans(attempts, p.id), today = todayBeans(attempts, p.id), r = rankOf(tot), s = streak(attempts, p.id);
-  const subs = todaySubjects(attempts, p.id);
-  return (
-    <div className="person" style={{ "--c": p.color || "var(--blue)" }}>
-      <Cup fill={today / DAILY_GOAL} size={72} />
-      <div>
-        <h3>{p.name || "Sen"} <span className="rank">{r.name}</span></h3>
-        <p className="pline"><b>{today}</b>/{DAILY_GOAL} bugün · <b>{tot}</b> toplam <Bean size={14} /> · <b>{s}</b> gün seri</p>
-        <p className={"done " + (today >= DAILY_GOAL ? "y" : "n")}>{today >= DAILY_GOAL ? "Bugünün fincanı doldu ✓" : today ? "Fincan doluyor…" : "Bugün henüz başlamadı"}</p>
-        {!you && subs.length > 0 && <p className="hint">Bugün çalıştığı: {subs.join(", ")}</p>}
-      </div>
-    </div>
-  );
-}
 
 /* Bugün yeni kazanılan çekirdekler fincana düşsün (son bakıştan beri). */
 function useNewBeans(n) {
@@ -91,7 +75,7 @@ export default function Today() {
       <MenuBoard />
 
       <h2 className="sec">Bugünün özeti</h2>
-      <p className="hint dhint">Hedeflerin, sıralama ve sıradaki testler burada. Bir başlığa dokun, içi açılsın.</p>
+      <p className="hint dhint">Hedeflerin ve bugünün sıralaması. Bir başlığa dokun, içi açılsın.</p>
       <div className="drawers">
         <Drawer id="fis" icon="🧾" title="Hedeflerin (sipariş fişi)" badge={`${goalsDone}/${goalList.length} hazır`} open>
           <Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} />
@@ -99,22 +83,6 @@ export default function Today() {
         {others.length > 0 && me && <Drawer id="tahta" icon="🏆" title="Sıralama (barista tahtası)" badge={rankPos ? `Bugün ${rankPos}. sıradasın` : ""}>
           <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />
         </Drawer>}
-        <Drawer id="ikimiz" icon={partner ? "👥" : "🙂"} title={partner ? `Sen ve ${partner.name || "takip ettiğin kişi"}` : "Durumun"} badge={partner ? `${partner.name || "O"}: ${todayBeans(theirs, partner.id)}/${DAILY_GOAL}` : `${streak(attempts, uid)} gün seri`}>
-          <div className="duo">
-            {me && <Person p={me} you attempts={attempts} />}
-            {partner && <Person p={partner} attempts={theirs} />}
-          </div>
-        </Drawer>
-        {next.length > 0 && <Drawer id="sirada" icon="🎯" title="Sıradaki testler" badge={`${next.length} ders`}>
-          <div className="grid">{next.slice(0, 6).map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} />)}</div>
-        </Drawer>}
-        {place.length > 0 && <Drawer id="seviye" icon="🧪" title="Çözmediğin seviye testleri" badge={`${place.length} test`}>
-          <div className="grid">{place.slice(0, 6).map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} />)}</div>
-          {place.length > 6 && <p className="hint"><Link to="/dersler">Bütün menü →</Link></p>}
-        </Drawer>}
-        <Drawer id="son" icon="🕒" title="Son hareketler" badge={everyone.length ? "" : "henüz yok"}>
-          <Feed items={everyone.slice(0, 12)} profileOf={profileOf} uid={uid} attempts={everyone} />
-        </Drawer>
       </div>
     </>
   );
