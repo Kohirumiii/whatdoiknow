@@ -1023,3 +1023,48 @@ main:has(.barscene){padding-bottom:0}
   .chalkmenu .price b{font-size:19px}
 }
 @media(min-width:1001px){.chalkmenu .mname b{overflow-wrap:normal;hyphens:auto}}
+
+/* ===== Bar sahnesi: kısa tahta, sağ duvar, geniş ekran ===== */
+main:has(.barscene){max-width:1640px}
+.chalkmenu .mname .mlv{display:none}
+.barscene{grid-template-areas:"wall board" "wallR board" "counter counter" "bar bar";grid-template-rows:auto 1fr auto auto}
+.wallR{grid-area:wallR;align-self:start}
+.wallL .hero h1{font-size:clamp(26px,2.2vw,34px)}
+.wallL .hero p{font-size:14px}
+.pinned .receipt{font-size:12px;padding:14px 14px 22px}
+.pinned .receipt .rhead{margin-bottom:6px}
+.wallR .board,.wallL .board{padding:10px 12px;border-width:6px}
+.wallR .bhead{font-size:24px;margin-bottom:6px}
+.wallR .ranking li{grid-template-columns:24px 1fr auto;padding:6px 8px;gap:6px}
+.wallR .ranking .who small,.wallR .ranking .num small{display:none}
+.wallR .ranking .who b{font-size:14px}
+.wallR .ranking .num{font-size:14px}
+@media(min-width:1350px){
+  .barscene{grid-template-columns:220px minmax(0,1fr) 220px;grid-template-areas:"wall board wallR" "counter counter counter" "bar bar bar";grid-template-rows:auto auto auto}
+}
+@media(min-width:1001px){.chalkmenu .mitem{padding:5px 6px}.chalkmenu .msec ul{gap:2px}}
+@media(max-width:1000px){.barscene{grid-template-areas:"board" "counter" "bar" "wall" "wallR";grid-template-rows:auto}}
+@media(min-width:1001px){
+  .countertop .easel{flex:0 0 380px}
+  .countertop .mission.chalksign{flex-direction:row;align-items:center;gap:14px;padding:12px 16px}
+  .countertop .mission.chalksign .cupwrap .cup{width:72px;height:72px}
+  .countertop .mission.chalksign h2{font-size:26px}
+  .countertop .mission.chalksign h2 small{font-size:18px}
+  .countertop .mission.chalksign p{font-size:15px;margin:2px 0 6px}
+  .countertop .mission.chalksign .solid{min-height:36px;padding:6px 14px;font-size:17px}
+  .countertop .easel .legs i{height:30px}
+  .countertop .easel{padding-bottom:24px}
+  .barfront{height:64px}
+  .pastry{padding:8px 6px}
+  .pastry span{font-size:32px}
+  .pastrycase{padding:22px 12px 10px}
+}
+main:has(.barscene){padding-top:14px}
+@media(min-width:1001px){
+  .chalkmenu .mtitle{font-size:44px!important;line-height:1}
+  .chalkmenu .msec h3{margin:4px 0 2px}
+  .chalkmenu .mitem .dimg{height:38px!important;width:28px!important}
+  .chalkmenu .mitem{padding:3px 6px}
+  .menuboard.chalkmenu{padding:10px 16px 8px!important}
+}
+@media(min-width:1350px){.barscene:not(:has(.wallR)){grid-template-columns:220px minmax(0,1fr);grid-template-areas:"wall board" "counter counter" "bar bar"}}

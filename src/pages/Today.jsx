@@ -61,8 +61,8 @@ export default function Today() {
           </section>
           {!remote && <p className="msg info">Guest mode: you are not signed in, so your beans are saved only in this browser.</p>}
           <div className="pinned"><span className="pin" aria-hidden="true" /><Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} /></div>
-          {others.length > 0 && me && <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />}
         </aside>
+        {others.length > 0 && me && <aside className="wallR"><Ranking people={[me, ...others]} attempts={everyone} uid={uid} /></aside>}
 
         <div className="countertop">
           <Link to="/ben" className="register" aria-label={`Register: ${totalBeans(attempts, uid)} beans, ${streak(attempts, uid)}-day streak`}>
