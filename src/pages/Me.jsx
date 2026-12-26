@@ -6,6 +6,7 @@ import { badges } from "../lib/badges.js";
 import { exportProgress, importProgress } from "../lib/backup.js";
 import { Link } from "react-router-dom";
 import { getThemePref, setThemePref } from "../lib/theme.js";
+import Backdrop, { BG_STYLES, setBg, useBg } from "./Backdrop.jsx";
 
 const COLORS = ["#7b4a2a", "#b0432a", "#2f7558", "#2e6b8a", "#a63a5c", "#8a6514"];
 
@@ -15,10 +16,12 @@ export default function Me() {
   const [name, setName] = useState(me?.name || "");
   const [msg, setMsg] = useState("");
   const [theme, setTheme] = useState(getThemePref());
+  const bg = useBg();
   const save = async patch => { try { await updateMe(patch); setMsg("Kaydedildi."); } catch { setMsg("Kaydedilemedi."); } };
   const pickTheme = t => { setTheme(t); setThemePref(t); };
   return (
     <section className="me">
+      <Backdrop />
       <h1>Profilim</h1>
       {remote && <p className="hint">{session?.user?.email}</p>}
       <div className="beanbox">
@@ -52,6 +55,9 @@ export default function Me() {
       <h3>Görünüm</h3>
       <p className="hint">"Saate göre" seçiliyse kafe akşam 19.00'da gece moduna geçer, sabah 07.00'de gündüze döner. Hareketleri azaltmak için telefonunun "hareketi azalt" ayarını açabilirsin.</p>
       <div className="chips">{[["saat", "Saate göre"], ["light", "☀️ Gündüz"], ["dark", "🌙 Gece"], ["system", "Telefona göre"]].map(([v, l]) => <button key={v} className={"chip" + (theme === v ? " on" : "")} onClick={() => pickTheme(v)}>{l}</button>)}</div>
+      <h3>Arka plan</h3>
+      <p className="hint">Ana sayfada ve ders sayfalarında görünür. Seçince hemen değişir, burada da arkada görebilirsin.</p>
+      <div className="chips">{BG_STYLES.map(([v, l]) => <button key={v} className={"chip" + (bg === v ? " on" : "")} onClick={() => setBg(v)}>{l}</button>)}</div>
       <h3>Telefona kur</h3>
       <p className="hint">Site uygulama gibi ana ekrana eklenir, tam ekran açılır ve internet yokken de açılır.
         <br /><b>iPhone:</b> Safari'de aç → Paylaş düğmesi → "Ana Ekrana Ekle".

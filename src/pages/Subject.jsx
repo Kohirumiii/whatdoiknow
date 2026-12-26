@@ -16,6 +16,7 @@ import { lessonOf } from "../data/learn/index.js";
 import Lesson, { Path } from "./Lesson.jsx";
 import { Drink } from "./icons.jsx";
 import ThemeButton from "./ThemeButton.jsx";
+import Backdrop from "./Backdrop.jsx";
 
 const TABS = [["", "Kart", "🎟️"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
 
@@ -30,7 +31,7 @@ export default function Subject() {
   const base = "/ders/" + encodeURIComponent(s.code);
   return (
     <div className="ssite" style={{ "--sc": subjectColor(s.code), "--liq": m.liq, "--foam": m.foam }}>
-      <div className={"backdrop drinkbg k-" + m.kind + (m.spice ? " spice" : "")} aria-hidden="true" />
+      <Backdrop m={m} />
       <header className="sbar">
         <Link to="/" className="shome" aria-label="Tezgâha dön">☕</Link>
         <span className="sbrand">{s.name} <small>· {m.drink}</small></span>

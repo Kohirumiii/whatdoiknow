@@ -7,6 +7,8 @@ import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/b
 import { Drawer } from "./parts.jsx";
 import { FINCAN, today as todayKey, isDone } from "../lib/goals.js";
 import { Receipt } from "./Receipt.jsx";
+import Backdrop from "./Backdrop.jsx";
+import { DRINKS } from "../lib/subjectMeta.js";
 import { MenuBoard } from "./Subjects.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
@@ -45,7 +47,7 @@ export default function Today() {
   const rankPos = others.length && me ? [me, ...others].map(p => ({ id: p.id, v: todayBeans(everyone, p.id) })).sort((a, b) => b.v - a.v).findIndex(r => r.id === uid) + 1 : 0;
   return (
     <>
-      <div className="backdrop mochabg" aria-hidden="true" />
+      <Backdrop second={DRINKS.ZH} />
       <section className="hero cafe">
         <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
         <p>{new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Kafe açık</span></p>
