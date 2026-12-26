@@ -790,3 +790,15 @@ a.rlk:hover{border-color:var(--sc,var(--blue));transform:translateX(3px)}
 .tstart .rlk{background:var(--paper)}
 .lsrc{margin-top:10px}
 .tlist .rl{margin-top:6px}
+
+/* ===== Arka plan: sayfanın ortasında, ekranın üçte biri kalınlığında tek bir dalgalı şerit ===== */
+.mochabg,.drinkbg{--band:color-mix(in srgb,var(--liq) 22%,var(--bg));--top:color-mix(in srgb,var(--foam) 22%,var(--bg));--bot:color-mix(in srgb,var(--liq) 9%,var(--bg))}
+.mochabg{--liq:#8a5a3c;--foam:#f3dcc0}
+.mochabg,.drinkbg{background:linear-gradient(180deg,var(--top) 0,var(--top) 40%,var(--bot) 60%,var(--bot) 100%)!important}
+.mochabg::before,.drinkbg::before{content:"";display:block!important;position:absolute;left:-5%;right:-5%;top:30vh;height:38vh;background:var(--band)!important;opacity:1!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 400%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 70C150 10 300 10 450 60S750 130 900 70S1110 10 1200 50V340C1050 400 900 400 750 350S450 270 300 330S90 400 0 360Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 400%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 70C150 10 300 10 450 60S750 130 900 70S1110 10 1200 50V340C1050 400 900 400 750 350S450 270 300 330S90 400 0 360Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;animation:sway 14s ease-in-out infinite alternate}
+.mochabg::after,.drinkbg::after{display:none!important}
+:root[data-theme=dark] .mochabg,:root[data-theme=dark] .drinkbg{--band:color-mix(in srgb,var(--liq) 20%,var(--bg));--top:color-mix(in srgb,var(--foam) 6%,var(--bg));--bot:color-mix(in srgb,var(--liq) 6%,var(--bg))}
+@keyframes sway{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+@media(prefers-reduced-motion:reduce){.mochabg::before,.drinkbg::before{animation:none}}
+.mochabg,.drinkbg{--band:color-mix(in srgb,var(--liq) 30%,var(--bg))}
+:root[data-theme=dark] .mochabg,:root[data-theme=dark] .drinkbg{--band:color-mix(in srgb,var(--liq) 26%,var(--bg))}

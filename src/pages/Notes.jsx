@@ -1,4 +1,10 @@
 /* Not defteri: ders ders yazı notları ve çizimler. */
+import { LEARN } from "../data/learn/index.js";
+import { TOPICS } from "../data/topics.js";
+import { topicDone } from "../lib/learn.js";
+import { metaOf } from "../lib/subjectMeta.js";
+import { Drink } from "./icons.jsx";
+import { Drawer } from "./parts.jsx";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useData } from "../state.jsx";
@@ -24,6 +30,26 @@ export function NoteList({ notes, profileOf, uid }) {
       })}
     </div>
   );
+}
+
+/* Hazır ders notları: sitedeki konu anlatımları, derse göre. */
+function ReadyNotes() {
+  const { uid, attempts } = useData();
+  const subs = SUBJECTS.map(s => ({ s, pid: s.placement?.id })).filter(x => x.pid && LEARN[x.pid]);
+  if (!subs.length) return null;
+  const total = subs.reduce((n, x) => n + Object.keys(LEARN[x.pid]).length, 0);
+  return <>
+    <h2 className="sec">Hazır ders notları</h2>
+    <p className="hint dhint">{total} konu notu, ücretsiz kaynaklara (OpenStax, British Council, Tae Kim, TDK…) dayanarak yazıldı. Bir derse dokun, konular açılsın.</p>
+    <div className="drawers">{subs.map(({ s, pid }) => {
+      const ts = TOPICS[pid] || [], m = metaOf(s.code);
+      return <Drawer key={s.code} id={"not-" + s.code} icon={<span style={{ color: subjectColor(s.code) }}><Drink kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={30} /></span>} title={s.name} badge={`${Object.keys(LEARN[pid]).length} not`}>
+        <ul className="rl">{ts.map((t, i) => LEARN[pid][i] && <li key={i}><Link className="rlk" to={`/ders/${encodeURIComponent(s.code)}/konu/${i}`} style={{ "--sc": subjectColor(s.code) }}>
+          <span className="rli">{topicDone(attempts, uid, pid, i) ? "✓" : i + 1}</span>
+          <span className="rlt"><b>{t.name}</b><small>~{LEARN[pid][i].mins} dk okuma</small></span><span className="rla">→</span></Link></li>)}</ul>
+      </Drawer>; })}</div>
+    <h2 className="sec">Senin notların</h2>
+  </>;
 }
 
 export function newNote(ins, nav, kind, subject = "") {
@@ -60,6 +86,7 @@ export default function Notes() {
           <option value="">Ders seç…</option>{SUBJECTS.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}
         </select>
       </div>
+      <ReadyNotes />
       <NoteList notes={list} profileOf={profileOf} uid={uid} />
     </>
   );

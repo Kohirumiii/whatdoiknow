@@ -5,5 +5,8 @@
 import MU from "./MU.js";
 import FZ from "./FZ.js";
 import ZH from "./ZH.js";
-export const LEARN = { ...MU, ...FZ, ...ZH };
+import EN from "./EN.js";
+import IF from "./IF.js";
+import JA from "./JA.js";
+export const LEARN = { ...MU, ...FZ, ...ZH, ...EN, ...IF, ...JA };
 export const lessonOf = (pid, n) => LEARN[pid]?.[n] || null;

@@ -13,8 +13,10 @@ import { Links } from "./parts.jsx";
 
 /* **kalın** ve `kod` destekli satır içi yazı */
 export function Rich({ t }) {
-  return String(t).split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((p, i) =>
-    p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p);
+  /* **kalın**, *eğik*, ~~üstü çizili~~, `kod` */
+  return String(t).split(/(\*\*[^*]+\*\*|\*(?!\*)(?:[^*]|\*\*[^*]+\*\*)+?\*(?!\*)|~~[^~]+~~|`[^`]+`)/g).map((p, i) =>
+    /^\*\*[^*]+\*\*$/.test(p) ? <b key={i}>{p.slice(2, -2)}</b> : p.startsWith("~~") ? <s key={i}>{p.slice(2, -2)}</s>
+      : p.startsWith("*") && p.length > 2 ? <i key={i}><Rich t={p.slice(1, -1)} /></i> : p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p);
 }
 const speak = (text, lang) => { try { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 0.8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* desteklenmiyor */ } };
 
