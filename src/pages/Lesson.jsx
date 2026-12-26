@@ -88,7 +88,7 @@ export default function Lesson() {
         <div className="terms">{L.terms.map(([tr, en], i) => <div key={i}><b>{tr}</b><span>{en}</span></div>)}</div></>}
       {L?.sum?.length > 0 && <><h2 className="sec">Özet</h2><ul className="sumlist">{L.sum.map((x, i) => <li key={i}><Rich t={x} /></li>)}</ul></>}
       <h2 className="sec">Daha fazlası</h2>
-      <p className="hint"><Links t={t} attempts={attempts} uid={uid} /></p>
+      <div className="lsrc"><Links t={t} attempts={attempts} uid={uid} /></div>
       <div className="lcta">
         <div><b>Mini kontrol</b><small>{Math.min(5, t.qs.length + (t.quiz ? findQuiz(t.quiz)?.qs.length || 0 : 0))} soru · %{Math.round(PASS * 100)} ile durak biter</small></div>
         <button className="solid" onClick={() => { setPhase("check"); window.scrollTo?.(0, 0); }} disabled={!t.qs.length && !t.quiz}>Başla</button>

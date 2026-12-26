@@ -47,31 +47,38 @@ export function Feed({ items, profileOf, uid, attempts }) {
 
 /* Seviye testinin konu haritası: ne biliyorsun, neyi çalışmalısın, nereden başlamalısın. */
 const ST = { good: ["✓", "Biliyorsun"], some: ["◐", "Kısmen biliyorsun"], weak: ["✗", "Çalışman gerekiyor"] };
+/* Bir konunun kaynakları: her biri ikonlu, başlıklı, türü yazan sade bir satır. */
 export function Links({ t, attempts, uid }) {
   const z = t.quiz && findQuiz(t.quiz), lock = z && lockedBy(attempts, uid, z);
-  const vids = t.videos?.length ? t.videos : t.video ? [{ t: t.video.t + " (YouTube araması)", url: ytSearch(t.video.q) }] : [];
-  return <span className="tlinks">
-    {z && !lock && <Link to={"/test/" + z.id}>📝 Test: {z.lesson}</Link>}
-    {vids.map(v => <a key={v.url} href={v.url} target="_blank" rel="noreferrer">▶ {v.t}</a>)}
-    {(t.links || []).map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">📄 {l.t}</a>)}
-    {t.read && !(t.links || []).some(l => l.url === t.read.url) && <Read r={t.read} />}
-  </span>;
+  const vids = t.videos?.length ? t.videos : t.video ? [{ t: t.video.t, url: ytSearch(t.video.q), search: true }] : [];
+  const links = (t.links || []).filter(l => !t.read || l.url !== t.read.url);
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  return <ul className="rl">
+    {z && !lock && <Row to={"/test/" + z.id} icon="📝" title={z.lesson} kind="Sitedeki test" />}
+    {vids.map(v => <Row key={v.url} href={v.url} icon="▶" title={v.t} kind={v.search ? "YouTube araması" : "Video · YouTube"} />)}
+    {links.map(l => <Row key={l.url} href={l.url} icon="🔗" title={l.t.replace(/^[^:]{2,30}:\s*/, "")} kind={"Makale · " + (l.t.match(/^([^:]{2,30}):/)?.[1] || host(l.url))} />)}
+    {t.read && <Read r={t.read} />}
+  </ul>;
+}
+function Row({ to, href, icon, title, kind, tag, children }) {
+  const inner = <><span className="rli" aria-hidden="true">{icon}</span><span className="rlt"><b>{title}</b><small>{kind}{tag}</small></span>{children || <span className="rla" aria-hidden="true">{href ? "↗" : "→"}</span>}</>;
+  return <li>{to ? <Link className="rlk" to={to}>{inner}</Link> : href ? <a className="rlk" href={href} target="_blank" rel="noreferrer">{inner}</a> : <div className="rlk plain">{inner}</div>}</li>;
 }
 
 /* Okuma önerisi. Linki varsa ücretsiz açık kaynak (OpenStax gibi kitapların sayfasında PDF indirme de var).
-   buy = satın alınacak kitap: "Kitaplarıma ekle" der, Kaynaklar'da okuma listesine düşer. own = kitap sende var. */
+   buy = satın alınacak kitap: "Kitaplarıma ekle" der, Kitaplık'ta okuma listesine düşer. own = kitap sende var. */
 const FREE_PDF = /openstax\.org|opentextbc\.ca/;
 function Read({ r }) {
   const { tables, ins } = useData();
   const [busy, setBusy] = useState(false);
   const title = r.book || r.t.split(/[,:]/)[0].trim();
   const listed = tables.resources.some(x => x.kind === "book" && x.title.toLocaleLowerCase("tr") === title.toLocaleLowerCase("tr"));
-  if (r.url) return <a href={r.url} target="_blank" rel="noreferrer">📖 Oku: {r.t} <em className="tag free">{FREE_PDF.test(r.url) ? "ücretsiz · PDF var" : "ücretsiz"}</em></a>;
-  if (r.own) return <span>📖 {r.t} <em className="tag">kitabın sende</em></span>;
-  if (r.buy) return <span>📖 {r.t} <em className="tag buy">satın alınacak</em>{" "}
+  if (r.url) return <Row href={r.url} icon="📖" title={r.t} kind="Okuma" tag={<em className="tag free">{FREE_PDF.test(r.url) ? "ücretsiz · PDF var" : "ücretsiz"}</em>} />;
+  if (r.own) return <Row icon="📖" title={r.t} kind="Okuma" tag={<em className="tag">kitabın sende</em>}><span /></Row>;
+  if (r.buy) return <Row icon="📖" title={r.t} kind="Okuma" tag={<em className="tag buy">satın alınacak</em>}>
     {listed ? <em className="tag">Kitaplarımda ✓</em>
-      : <button className="ghost sm" disabled={busy} onClick={async () => { setBusy(true); try { await ins("resources", { kind: "book", title, note: r.t, status: "todo" }); } catch (e) { console.error(e); } setBusy(false); }}>Kitaplarıma ekle</button>}</span>;
-  return <span>💡 {r.t}</span>;
+      : <button className="ghost sm" disabled={busy} onClick={async () => { setBusy(true); try { await ins("resources", { kind: "book", title, note: r.t, status: "todo" }); } catch (e) { console.error(e); } setBusy(false); }}>Kitaplarıma ekle</button>}</Row>;
+  return <Row icon="💡" title={r.t} kind="Öneri"><span /></Row>;
 }
 export function TopicMap({ pid, wrong, asked, attempts, uid }) {
   const rep = topicReport(pid, wrong, asked);

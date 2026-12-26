@@ -766,3 +766,27 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .toplist a.nextup{border:2px solid var(--sc)}
 .toplist b small{font-weight:400}
 @media(max-width:420px){.stamps{gap:7px}.slot{font-size:18px}.slot .drink{width:24px;height:27px}}
+
+/* ===== Sade arka planlar (desen yok) ===== */
+.mochabg{background:linear-gradient(180deg,#f6ece0 0,var(--bg) 460px)!important}
+:root[data-theme=dark] .mochabg{background:linear-gradient(180deg,#22170f 0,var(--bg) 460px)!important}
+.drinkbg{background:linear-gradient(180deg,color-mix(in srgb,var(--liq) 16%,var(--bg)) 0,var(--bg) 520px)!important}
+:root[data-theme=dark] .drinkbg{background:linear-gradient(180deg,color-mix(in srgb,var(--liq) 12%,var(--bg)) 0,var(--bg) 520px)!important}
+.drinkbg::before,.drinkbg::after{display:none!important}
+:root[data-theme=dark] body{background:var(--bg)}
+.ssite .path .lbl{text-shadow:none}
+
+/* ===== Kaynak satırları ===== */
+.rl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.rlk{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.rlk:hover{border-color:var(--sc,var(--blue));transform:translateX(3px)}
+.rli{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--sc,var(--blue)) 12%,var(--bg))}
+.rlt{flex:1;display:grid;gap:1px;line-height:1.3}
+.rlt b{font-weight:600;font-size:16px}
+.rlt small{color:var(--soft);font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rla{flex:none;color:var(--soft);font-size:18px}
+.rlk .ghost.sm{flex:none}
+.tstart{background:var(--tint);border:1.5px solid var(--line)}
+.tstart .rlk{background:var(--paper)}
+.lsrc{margin-top:10px}
+.tlist .rl{margin-top:6px}
