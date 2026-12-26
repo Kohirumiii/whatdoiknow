@@ -6,13 +6,14 @@ import { DAILY_GOAL } from "../lib/beans.js";
 export function Receipt({ goals, checks, attempts, uid, link = true, max = Infinity }) {
   const t = today(), list = [FINCAN, ...goals.filter(g => g.who === "both" || g.who === uid)];
   const done = list.map(g => isDone(g, uid, t, { attempts, checks })), all = done.every(Boolean);
+  /* Ana sayfada fişin tamamı düğme: basınca hedefler açılır. */
+  const Box = link ? Link : "div", to = link ? { to: "/hedefler", title: "Open your goals" } : {};
   return (
-    <div className={"receipt" + (all ? " ready" : "")}>
+    <Box {...to} className={"receipt" + (all ? " ready" : "") + (link ? " tap" : "")}>
       <p className="rhead">KOHFEE · order #{t.replaceAll("-", "").slice(2)}</p>
-      <ul>{list.slice(0, max).map((g, i) => <li key={g.id} className={done[i] ? "on" : ""}><span aria-hidden="true">{done[i] ? "☑" : "☐"}</span>{g.auto && link ? `Fill your cup (${DAILY_GOAL} beans)` : g.title}<span className="sr">{done[i] ? " (ready)" : " (waiting)"}</span></li>)}{list.length > max && <li>+{list.length - max} more</li>}</ul>
+      <ul>{list.slice(0, max).map((g, i) => <li key={g.id} className={done[i] ? "on" : ""}><span aria-hidden="true">{done[i] ? "☑" : "☐"}</span>{g.auto && link ? `Fill your cup (${DAILY_GOAL} beans)` : g.title}<span className="sr">{done[i] ? " (ready)" : " (waiting)"}</span></li>)}{list.length > max && <li>+{list.length - max} more</li>}{link && <li className="radd"><span aria-hidden="true">+</span>add a goal</li>}</ul>
       <p className="rtot"><span>Ready</span><b>{done.filter(Boolean).length} / {list.length}</b></p>
       {all && <span className="stamp">READY ✓</span>}
-      {link && <Link to="/hedefler" className="rlink">Open the slip, add goals →</Link>}
-    </div>
+    </Box>
   );
 }

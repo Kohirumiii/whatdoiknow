@@ -62,14 +62,14 @@ export default function Today() {
             <span className="rdrawer" aria-hidden="true" />
           </Link>
 
-          <section className="tent">
+          <Link className="tent" to={main ? "/test/" + main.id : "/test/karisik"}>
             <span className="tcup">
               {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 20 + (i * 13) % 50 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={14} /></span>)}
               <Cup fill={today / DAILY_GOAL} size={52} />
             </span>
             <span className="tline"><b>{full ? "Cup is full!" : "Fill your cup"}</b><small>{today} / {DAILY_GOAL} beans</small></span>
-            {main && <Link className="tgo" to={"/test/" + main.id}>{title(main)}: {main.start ? "placement" : main.lesson} →</Link>}
-          </section>
+            <span className="tgo">Next up: {main ? `${title(main)}, ${main.start ? "placement" : main.lesson}` : "mixed 10"}</span>
+          </Link>
 
           <div className="pastrycase">
             <span className="pclabel">Quick bites</span>

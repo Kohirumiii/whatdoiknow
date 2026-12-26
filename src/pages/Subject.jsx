@@ -43,7 +43,7 @@ export default function Subject() {
         <div>
           <h1>{m.en || s.name}</h1>
           <p>{m.tagEn || tag}</p>
-          <p className="sstats"><b>{done}</b>/{ts.length} stops · {lp ? <>Your level: <b>{placeNameEn(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Find your level →</Link>}</p>
+          <p className="sstats"><b>{done}</b>/{ts.length} stops · {lp ? <>Your level: <b>{placeNameEn(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Find your level</Link>}</p>
         </div>
       </section>
       <nav className="stabs" aria-label={(m.en || s.name) + " sections"}>

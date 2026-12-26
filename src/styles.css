@@ -958,3 +958,14 @@ main:has(.barscene){max-width:none;padding:0}
   .pastry{flex:1 1 40%}
 }
 @media(max-width:760px){main:has(.barscene){padding-bottom:64px}}
+
+/* Link gibi görünen yazılar yerine: nesnenin kendisi tıklanır */
+a.receipt{display:block;color:var(--ink);text-decoration:none;transition:transform .2s}
+.pinned a.receipt:hover{transform:rotate(0) translateY(-2px)}
+.receipt .radd{color:var(--soft)}
+a.receipt:hover .radd{color:var(--ink)}
+.tent{text-decoration:none;transition:transform .2s;transform-origin:50% 100%}
+.tent:hover{transform:scale(1.03)}
+.tent .tgo,.tent:hover .tgo{color:#ffe08a;font:700 19px/1.1 var(--hand);text-decoration:none}
+.sstats a{display:inline-block;padding:3px 12px;border:1.5px solid color-mix(in srgb,var(--sc) 55%,transparent);border-radius:999px;color:inherit;text-decoration:none;font-weight:600}
+.sstats a:hover{background:color-mix(in srgb,var(--sc) 18%,transparent)}
