@@ -29,7 +29,8 @@ export default function Subject() {
   const lp = pid && lastPlacement(attempts, uid, pid);
   const base = "/ders/" + encodeURIComponent(s.code);
   return (
-    <div className="ssite" style={{ "--sc": subjectColor(s.code) }}>
+    <div className="ssite" style={{ "--sc": subjectColor(s.code), "--liq": m.liq, "--foam": m.foam }}>
+      <div className={"backdrop drinkbg k-" + m.kind + (m.spice ? " spice" : "")} aria-hidden="true" />
       <header className="sbar">
         <Link to="/" className="shome" aria-label="Tezgâha dön">☕</Link>
         <span className="sbrand">{s.name} <small>· {m.drink}</small></span>

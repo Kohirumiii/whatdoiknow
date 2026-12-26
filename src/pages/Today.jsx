@@ -45,6 +45,7 @@ export default function Today() {
   const rankPos = others.length && me ? [me, ...others].map(p => ({ id: p.id, v: todayBeans(everyone, p.id) })).sort((a, b) => b.v - a.v).findIndex(r => r.id === uid) + 1 : 0;
   return (
     <>
+      <div className="backdrop mochabg" aria-hidden="true" />
       <section className="hero cafe">
         <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
         <p>{new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Kafe açık</span></p>
