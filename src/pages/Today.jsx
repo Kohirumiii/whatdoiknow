@@ -5,6 +5,7 @@ import { cardState, allDue } from "../lib/cards.js";
 import { SUBJECTS, PASS, streak, passed, lockedBy, lastPlacement, reviewPlan, subjectOf, dayKey } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf, BONUS_PASS } from "../lib/beans.js";
 import { QuizCard, Feed } from "./parts.jsx";
+import { SubjectTiles } from "./Subjects.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
 const hello = () => { const h = new Date().getHours(); return h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; };
@@ -62,6 +63,9 @@ export default function Today() {
           {(plan.tomorrow > 0 || plan.later > 0) && <p className="hint">Tekrar sırası: yarın {plan.tomorrow} soru{plan.later > 0 ? `, daha sonra ${plan.later} soru` : ""}. Yanlış yaptığın sorular 1, 3 ve 7 gün sonra tekrar gelir.</p>}
         </div>
       </section>
+
+      <h2 className="sec">Derslerin</h2>
+      <SubjectTiles />
 
       <h2 className="sec">{partner ? `Sen ve ${partner.name || "takip ettiğin kişi"}` : "Durumun"}</h2>
       <div className="duo">

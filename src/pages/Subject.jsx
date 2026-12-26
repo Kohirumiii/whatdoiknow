@@ -1,43 +1,97 @@
-import { Link, useParams } from "react-router-dom";
+/* Bir dersin kendi "mini sitesi": renkli başlık, kendi menüsü ve sekmeleri.
+   /ders/:code → Yol · /ders/:code/:sekme · /ders/:code/konu/:n → konu anlatımı */
+import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { DeckList } from "./Cards.jsx";
 import { decksFor } from "../data/cards.js";
 import { subjectOf, lastPlacement, placeName } from "../lib/quiz.js";
-import { QuizCard, Feed, TopicMap, TopicResources } from "./parts.jsx";
-import { useNavigate } from "react-router-dom";
+import { QuizCard, Feed, TopicMap } from "./parts.jsx";
 import { NoteList, newNote } from "./Notes.jsx";
 import { ResourceList, useResourceActions } from "./Resources.jsx";
 import { subjectColor } from "../lib/beans.js";
-import { Path } from "./Lesson.jsx";
+import { metaOf } from "../lib/subjectMeta.js";
+import { TOPICS } from "../data/topics.js";
+import { topicDone } from "../lib/learn.js";
+import { lessonOf } from "../data/learn/index.js";
+import Lesson, { Path } from "./Lesson.jsx";
+
+const TABS = [["", "Yol", "🗺️"], ["konular", "Konular", "📖"], ["testler", "Testler", "📝"], ["kartlar", "Kartlar", "🃏"], ["notlar", "Notlar", "🗒️"], ["kaynaklar", "Kaynaklar", "📚"]];
 
 export default function Subject() {
   const { code } = useParams();
   const s = subjectOf(code);
-  const { uid, attempts, profileOf, tables, ins } = useData();
-  const nav = useNavigate();
-  const actions = useResourceActions();
-  if (!s) return <p className="hint">Böyle bir ders yok. <Link to="/dersler">Derslere dön</Link></p>;
-  const lp = s.placement && lastPlacement(attempts, uid, s.placement.id);
-  const ids = new Set([s.placement?.id, ...s.quizzes.map(z => z.id)]);
+  const { uid, attempts, me } = useData();
+  if (!s) return <p className="hint">Böyle bir ders yok. <Link to="/">Ana sayfaya dön</Link></p>;
+  const [icon, tag] = metaOf(s.code), pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [];
+  const done = ts.filter((_, i) => topicDone(attempts, uid, pid, i)).length;
+  const lp = pid && lastPlacement(attempts, uid, pid);
+  const base = "/ders/" + encodeURIComponent(s.code);
   return (
-    <>
-      <div className="bar" style={{ "--sc": subjectColor(s.code) }}><div><h2 className="subj">{s.name}</h2><div className="sub">{s.quizzes.length} ders testi</div></div><Link className="ghost" to="/dersler">Tüm dersler</Link></div>
-      <Path s={s} />
-      <h2 className="sec">Testler</h2>
-      <div className="grid">
-        {s.placement && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
-        {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
+    <div className="ssite" style={{ "--sc": subjectColor(s.code) }}>
+      <header className="sbar">
+        <Link to="/" className="shome" aria-label="Ana sayfa">⌂</Link>
+        <span className="sbrand"><span aria-hidden="true">{icon}</span> {s.name}</span>
+        <Link to="/ben" className="avatar" aria-label="Profilim" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</Link>
+      </header>
+      <section className="sbanner">
+        <div className="sbig" aria-hidden="true">{icon}</div>
+        <div>
+          <h1>{s.name}</h1>
+          <p>{tag}</p>
+          <p className="sstats"><b>{done}</b>/{ts.length} durak · {lp ? <>Seviyen: <b>{placeName(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Seviyeni öğren →</Link>}</p>
+          <span className="track"><span className="g" style={{ width: (ts.length ? done / ts.length * 100 : 0) + "%" }} /></span>
+        </div>
+      </section>
+      <nav className="stabs" aria-label={s.name + " bölümleri"}>
+        {TABS.map(([to, label, ic]) => <NavLink key={to} to={to ? base + "/" + to : base} end className="stab"><span aria-hidden="true">{ic}</span>{label}</NavLink>)}
+      </nav>
+      <div className="sbody">
+        <Routes>
+          <Route index element={<Yol s={s} />} />
+          <Route path="konu/:n" element={<Lesson />} />
+          <Route path=":tab" element={<Tab s={s} />} />
+        </Routes>
       </div>
-      {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level, s.code)})</small></h2>
-        <TopicMap pid={s.placement.id} wrong={lp.wrong} asked={lp.asked} attempts={attempts} uid={uid} /></>}
-      {decksFor(s.code).length > 0 && <><h2 className="sec">Kartlar</h2><DeckList code={s.code} /></>}
-      <h2 className="sec">Notlar</h2>
-      <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} attempts={attempts} />
-      <div className="next"><button className="ghost" onClick={() => newNote(ins, nav, "text", s.code)}>Bu derse not yaz</button><button className="ghost" onClick={() => newNote(ins, nav, "drawing", s.code)}>Bu derse çizim yap</button></div>
-      <h2 className="sec">Kaynaklar</h2>
-      <ResourceList items={tables.resources.filter(r => r.subject === s.code)} uid={uid} profileOf={profileOf} {...actions} />
-      <h2 className="sec">Bu dersteki denemeler</h2>
-      <Feed items={attempts.filter(r => ids.has(r.quiz)).slice(0, 20)} profileOf={profileOf} uid={uid} attempts={attempts} />
-    </>
+    </div>
   );
+}
+
+function Yol({ s }) {
+  const { uid, attempts } = useData();
+  const lp = s.placement && lastPlacement(attempts, uid, s.placement.id);
+  return <>
+    <Path s={s} />
+    {lp && <><h2 className="sec">Seviye haritan <small className="hint">({placeName(lp.level, s.code)})</small></h2>
+      <TopicMap pid={s.placement.id} wrong={lp.wrong} asked={lp.asked} attempts={attempts} uid={uid} /></>}
+  </>;
+}
+
+function Tab({ s }) {
+  const { tab } = useParams();
+  const { uid, attempts, profileOf, tables, ins } = useData();
+  const nav = useNavigate(), actions = useResourceActions();
+  const pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [], base = "/ders/" + encodeURIComponent(s.code);
+  if (tab === "konular") return <ol className="toplist">{ts.map((t, i) => {
+    const L = lessonOf(pid, i), d = topicDone(attempts, uid, pid, i);
+    return <li key={i}><Link to={`${base}/konu/${i}`}><span className={"tnum" + (d ? " on" : "")}>{d ? "✓" : i + 1}</span>
+      <span><b>{t.name}</b><small>{L ? `~${L.mins} dk okuma · ${L.terms?.length || 0} terim` : "Anlatım yazılıyor · kaynaklar ve mini kontrol hazır"}</small></span></Link></li>; })}</ol>;
+  if (tab === "testler") return <div className="grid">
+    {s.placement && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
+    {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
+  </div>;
+  if (tab === "kartlar") return decksFor(s.code).length ? <DeckList code={s.code} /> : <p className="hint">Bu dersin kart destesi henüz yok.</p>;
+  if (tab === "notlar") return <>
+    <div className="next"><button className="solid" onClick={() => newNote(ins, nav, "text", s.code)}>Not yaz</button><button className="ghost" onClick={() => newNote(ins, nav, "drawing", s.code)}>Çizim yap</button></div>
+    <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} attempts={attempts} />
+  </>;
+  if (tab === "kaynaklar") {
+    const ids = new Set([s.placement?.id, ...s.quizzes.map(z => z.id)]);
+    return <>
+      <ResourceList items={tables.resources.filter(r => r.subject === s.code)} uid={uid} profileOf={profileOf} {...actions} />
+      <p className="hint"><Link to="/kaynaklar">Kaynak ekle →</Link></p>
+      <h2 className="sec">Bu dersteki denemeler</h2>
+      <Feed items={attempts.filter(r => ids.has(r.quiz) || String(r.quiz).startsWith("konu:" + pid + ":")).slice(0, 20)} profileOf={profileOf} uid={uid} attempts={attempts} />
+    </>;
+  }
+  return <p className="hint">Böyle bir bölüm yok. <Link to={base}>Yola dön</Link></p>;
 }
