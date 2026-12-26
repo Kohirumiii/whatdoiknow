@@ -49,17 +49,17 @@ export default function Today() {
   return (
     <>
       <div className="backdrop wallbg" aria-hidden="true" />
-      <section className="hero cafe">
-        <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
-        <p>{new Date().toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Café is open</span></p>
-      </section>
       {status === "err" && <p className="msg">Could not load your data. Check your connection and refresh.{errText && <><br /><small>Error: {errText}</small></>}</p>}
-      {!remote && <p className="msg info">Guest mode: you are not signed in, so your beans are saved only in this browser.</p>}
 
       <div className="barscene">
         <div className="bigboard"><MenuBoard chalk /></div>
 
         <aside className="wallL">
+          <section className="hero cafe">
+        <h1>{hello()}{me?.name ? ", " + me.name : ""}.</h1>
+        <p>{new Date().toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })} · <span className="open">Café is open</span></p>
+          </section>
+          {!remote && <p className="msg info">Guest mode: you are not signed in, so your beans are saved only in this browser.</p>}
           <div className="pinned"><span className="pin" aria-hidden="true" /><Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} /></div>
           {others.length > 0 && me && <Ranking people={[me, ...others]} attempts={everyone} uid={uid} />}
         </aside>

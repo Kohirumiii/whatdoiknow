@@ -987,3 +987,39 @@ main:has(.barscene){padding-bottom:0}
 .chalkmenu .mitem{padding:6px 8px}
 .chalkmenu .mname b{font-size:24px}
 @media(max-width:560px){.menuboard.chalkmenu{border-width:10px;padding:16px 10px}}
+
+/* ===== Kısa menü: bilgisayarda 4 sütun, telefonda 2'li kutular ===== */
+.wallL .hero{margin:0}
+.wallL .hero h1{font-size:clamp(30px,2.6vw,40px)}
+.wallL .msg{margin:0;font-size:13px;padding:8px 10px}
+.barscene{margin-top:4px}
+.chalkmenu{padding:14px 18px 12px!important}
+.chalkmenu .mtitle{font-size:clamp(38px,4vw,52px)!important}
+.chalkmenu .msub{display:none}
+.chalkmenu .msec h3{margin:8px 0 4px;font-size:22px}
+.chalkmenu .mname small:not(.mlv){display:none}
+.chalkmenu .mname .mlv{font-size:11px}
+.chalkmenu .leader{display:none}
+.chalkmenu .mitem{gap:8px;padding:4px 6px}
+.chalkmenu .mname b{font-size:21px}
+.chalkmenu .price b{font-size:22px}
+.chalkmenu .price small{font-size:10px}
+.chalkmenu .mitem .dimg{height:44px!important;width:32px!important}
+.chalkmenu .mname{flex:1}
+@media(min-width:1001px){.chalkmenu .msecs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px}}
+@media(max-width:1000px) and (min-width:561px){.chalkmenu .msecs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}}
+@media(max-width:560px){
+  .chalkmenu .msec ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .chalkmenu .mitem{flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 4px;background:rgb(255 255 255/.04)!important;border-radius:10px}
+  .chalkmenu .mname{justify-items:center}
+  .chalkmenu .mname b{font-size:19px}
+  .chalkmenu .price{justify-items:center;flex-direction:row}
+}
+@media(min-width:1001px){
+  .barscene{grid-template-columns:210px minmax(0,1fr)}
+  .chalkmenu .mname{min-width:0}
+  .chalkmenu .mname b{font-size:19px;line-height:1;overflow-wrap:anywhere}
+  .chalkmenu .msec h3{font-size:20px;white-space:nowrap}
+  .chalkmenu .price b{font-size:19px}
+}
+@media(min-width:1001px){.chalkmenu .mname b{overflow-wrap:normal;hyphens:auto}}
