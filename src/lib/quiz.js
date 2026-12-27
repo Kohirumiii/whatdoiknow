@@ -1,3 +1,4 @@
+import "../data/more/register.js"; /* yeni dersler: SUBJECTS kurulmadan önce eklenir */
 import { QT } from "../data/qt.js";
 import { BI } from "../data/bi/index.js";
 /* Test kuralları: karıştırma, kilit (%70), seviye testi (%60 / seviye). */

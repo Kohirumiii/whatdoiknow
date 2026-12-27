@@ -14,7 +14,7 @@ export function useSceneFit(ref) {
       /* Doğal yükseklik: parçaların toplamı, o anki büyütmeden arındırılmış */
       const parts = [...el.querySelectorAll("[data-part]")];
       const now = parts[0].getBoundingClientRect().width / DESIGN_W || 1;
-      const natural = parts.reduce((n, p) => n + p.getBoundingClientRect().height / now, 0) + 52 + 16 + 56; /* üst boşluk (köpük) + ara + barın önü */
+      const natural = parts.reduce((n, p) => n + p.getBoundingClientRect().height / now, 0) + 86 + 16 - 40 + 4; /* üst boşluk (krema) + ara − eşyaların tezgâhın üstüne binen kısmı */
       const z = Math.min(MAX, Math.max(MIN, Math.min(W / (DESIGN_W + SIDE * 2), H / natural)));
       el.style.zoom = z.toFixed(4);
       el.style.minHeight = Math.floor(H / z) + "px";

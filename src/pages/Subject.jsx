@@ -1,13 +1,11 @@
 /* Bir dersin kendi "mini sitesi": renkli başlık, kendi menüsü ve sekmeleri.
    /ders/:code → Yol · /ders/:code/:sekme · /ders/:code/konu/:n → konu anlatımı */
-import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { DeckList } from "./Cards.jsx";
 import { decksFor } from "../data/cards.js";
 import { subjectOf, lastPlacement, placeName, placeNameEn } from "../lib/quiz.js";
 import { QuizCard, Feed, TopicMap } from "./parts.jsx";
-import { NoteList, newNote } from "./Notes.jsx";
-import { ResourceList, useResourceActions } from "./Resources.jsx";
 import { subjectColor } from "../lib/beans.js";
 import { metaOf } from "../lib/subjectMeta.js";
 import { TOPICS } from "../data/topics.js";
@@ -18,7 +16,7 @@ import { Drink } from "./icons.jsx";
 import ThemeButton from "./ThemeButton.jsx";
 import Backdrop from "./Backdrop.jsx";
 
-const TABS = [["", "Card", "🎟️"], ["testler", "Tests", "📝"], ["kartlar", "Flashcards", "🃏"], ["notlar", "Notes", "🗒️"], ["kaynaklar", "Resources", "📚"]];
+const TABS = [["", "Card", "🎟️"], ["testler", "Tests", "📝"], ["kartlar", "Flashcards", "🃏"]];
 
 export default function Subject() {
   const { code } = useParams();
@@ -73,30 +71,21 @@ function Yol({ s }) {
 
 function Tab({ s }) {
   const { tab } = useParams();
-  const { uid, attempts, profileOf, tables, ins } = useData();
-  const nav = useNavigate(), actions = useResourceActions();
+  const { uid, attempts, profileOf } = useData();
   const pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [], base = "/ders/" + encodeURIComponent(s.code);
   if (tab === "konular") return <ol className="toplist">{ts.map((t, i) => {
     const L = lessonOf(pid, i), d = topicDone(attempts, uid, pid, i);
     return <li key={i}><Link to={`${base}/konu/${i}`}><span className={"tnum" + (d ? " on" : "")}>{d ? "✓" : i + 1}</span>
       <span><b>{t.name}</b><small>{L ? `~${L.mins} dk okuma · ${L.terms?.length || 0} terim` : "Anlatım yazılıyor · kaynaklar ve mini kontrol hazır"}</small></span></Link></li>; })}</ol>;
-  if (tab === "testler") return <div className="grid">
+  const ids = new Set([pid, ...s.quizzes.map(z => z.id)]);
+  if (tab === "testler") return <><div className="grid">
     {s.placement && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
     {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
-  </div>;
-  if (tab === "kartlar") return decksFor(s.code).length ? <DeckList code={s.code} /> : <p className="hint">Bu dersin kart destesi henüz yok.</p>;
-  if (tab === "notlar") return <>
-    <div className="next"><button className="solid" onClick={() => newNote(ins, nav, "text", s.code)}>Not yaz</button><button className="ghost" onClick={() => newNote(ins, nav, "drawing", s.code)}>Çizim yap</button></div>
-    <NoteList notes={tables.notes.filter(n => n.subject === s.code)} profileOf={profileOf} uid={uid} attempts={attempts} />
+  </div>
+    <h2 className="sec">Bu dersteki denemeler</h2>
+    <Feed items={attempts.filter(r => ids.has(r.quiz) || String(r.quiz).startsWith("konu:" + pid + ":")).slice(0, 20)} profileOf={profileOf} uid={uid} attempts={attempts} />
   </>;
-  if (tab === "kaynaklar") {
-    const ids = new Set([s.placement?.id, ...s.quizzes.map(z => z.id)]);
-    return <>
-      <ResourceList items={tables.resources.filter(r => r.subject === s.code)} uid={uid} profileOf={profileOf} {...actions} />
-      <p className="hint"><Link to="/kaynaklar">Kaynak ekle →</Link></p>
-      <h2 className="sec">Bu dersteki denemeler</h2>
-      <Feed items={attempts.filter(r => ids.has(r.quiz) || String(r.quiz).startsWith("konu:" + pid + ":")).slice(0, 20)} profileOf={profileOf} uid={uid} attempts={attempts} />
-    </>;
-  }
+  if (tab === "kartlar") return decksFor(s.code).length ? <DeckList code={s.code} /> : <p className="hint">Bu dersin kart destesi henüz yok.</p>;
+  if (tab === "notlar" || tab === "kaynaklar") return <Navigate to={base} replace />; /* eski linkler */
   return <p className="hint">Böyle bir bölüm yok. <Link to={base}>Yola dön</Link></p>;
 }

@@ -56,7 +56,7 @@ export const QUIZZES = [
 {q:"True or false: a plant does not respond to its world.",ok:"False",no:["True"],why:"A plant turns to the light. That is a response (tepki)."},
 {q:"About how many cells are in your body?",ok:"About 37 trillion",no:["About 37 million","About 37 thousand","About 370"],why:"37 trillion = 37 trilyon."},
 {q:"Why are viruses \"at the edge of life\"?",ok:"They have genes but need a cell to copy themselves",no:["They are made of many cells","They make food from sunlight","They are a kind of bacteria"],why:"Without a cell, a virus cannot live or copy itself."}]},
-{id:"inanclar-1",code:"İN",subject:"Dinler ve felsefe",level:1,lesson:"Ders 1",title:"The big map of beliefs",qs:[
+{id:"inanclar-1",code:"İN",subject:"Felsefe",level:1,lesson:"Ders 1",title:"The big map of beliefs",qs:[
 {q:"Monotheism means…",ok:"one God",no:["many gods","no God","God is nature"],why:"Polytheism = many gods, like ancient Greece."},
 {q:"Deism says…",ok:"God made the world but does not act in it now",no:["God and nature are the same thing","We cannot know if God exists","There are many gods"],why:"Many thinkers of the 1700s believed this."},
 {q:"Spinoza's pantheism says…",ok:"God and nature are the same thing",no:["There is no God","God made the world and left","There are two gods"],why:"Pan = all, theos = God."},

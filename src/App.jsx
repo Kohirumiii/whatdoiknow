@@ -12,7 +12,7 @@ import Quiz from "./pages/Quiz.jsx";
 import Me from "./pages/Me.jsx";
 import Goals from "./pages/Goals.jsx";
 import Notes from "./pages/Notes.jsx";
-import Resources from "./pages/Resources.jsx";
+import { StickyTab } from "./pages/Stickies.jsx";
 import Cards from "./pages/Cards.jsx";
 import { lazy, Suspense } from "react";
 import { useViewTransitions } from "./lib/vt.js";
@@ -20,12 +20,12 @@ const Note = lazy(() => import("./pages/Note.jsx"));
 const Resource = lazy(() => import("./pages/Resource.jsx"));
 const wait = el => <Suspense fallback={<p className="hint">Yükleniyor…</p>}>{el}</Suspense>;
 
-/* Kafenin bölümleri: Tezgâh (ana sayfa), Menü (dersler), Defter (notlar), Kitaplık (kaynaklar), Ben. */
+/* Kafenin bölümleri: Tezgâh (ana sayfa), Menü (dersler), Hedefler (sipariş fişi), Post-itler, Ben. */
 const NAV = [
   ["/", "Counter", "☕"],
   ["/dersler", "Menu", "📋"],
-  ["/notlar", "Notebook", "📓"],
-  ["/kaynaklar", "Library", "📚"],
+  ["/hedefler", "Goals", "🧾"],
+  ["/notlar", "Post-its", "📌"],
 ];
 
 export default function App() {
@@ -61,7 +61,7 @@ export default function App() {
           <Route path="/giris" element={remote && guest ? <Login /> : <Navigate to="/" replace />} />
           <Route path="/notlar" element={<Notes />} />
           <Route path="/not/:id" element={wait(<Note />)} />
-          <Route path="/kaynaklar" element={<Resources />} />
+          <Route path="/kaynaklar" element={<Navigate to="/notlar" replace />} />
           <Route path="/kaynak/:id" element={wait(<Resource />)} />
           <Route path="/hedefler" element={<Goals />} />
           <Route path="/kartlar" element={<Cards />} />
@@ -72,6 +72,7 @@ export default function App() {
         </div>
         </Oops>
       </main>
+      <StickyTab />
     </div>
   );
 }

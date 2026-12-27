@@ -26,6 +26,7 @@ function Block({ b }) {
   if (b.h) return <h3>{b.h}</h3>;
   if (b.ul) { const T = b.ol ? "ol" : "ul"; return <T>{b.ul.map((x, i) => <li key={i}><Rich t={x} /></li>)}</T>; }
   if (b.f) return <div className="formula" dir="ltr">{b.f}</div>;
+  if (b.code) return <pre className="codebox" dir="ltr">{b.code}</pre>;
   if (b.tip) return <div className="tipbox">💡 <Rich t={b.tip} /></div>;
   if (b.tbl) return <div style={{ overflowX: "auto" }}><table className="ltable"><thead><tr>{b.tbl[0].map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
     <tbody>{b.tbl.slice(1).map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={/[\u0600-\u06FF]/.test(c) ? "ar big" : undefined}><Rich t={c} /></td>)}</tr>)}</tbody></table></div>;

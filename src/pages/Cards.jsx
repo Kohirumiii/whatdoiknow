@@ -8,11 +8,14 @@ import { DECKS, deckOf } from "../data/cards.js";
 import { cardState, deckStats, pickSession, CARD_KIND } from "../lib/cards.js";
 import { subjectOf } from "../lib/quiz.js";
 import { subjectColor } from "../lib/beans.js";
+import { useMenuPicks } from "../lib/menuPick.js";
 
 export function DeckList({ code }) {
   const { uid, attempts } = useData();
   const st = useMemo(() => cardState(attempts, uid), [attempts, uid]);
-  const decks = code ? DECKS.filter(d => d.code === code) : DECKS;
+  /* Tahtandaki derslerin desteleri üstte */
+  const { picks } = useMenuPicks(), rank = d => picks.includes(d.code) ? 0 : 1;
+  const decks = code ? DECKS.filter(d => d.code === code) : DECKS.slice().sort((a, b) => rank(a) - rank(b));
   if (!decks.length) return null;
   return (
     <ul className="decks">

@@ -181,7 +181,7 @@ export const PLACEMENT = [
 {lv:3,q:"How do vaccines protect us?",ok:"They train the immune system to remember a germ",no:["They kill all bacteria in the body","They act as antibiotics","They make the body warmer"],why:"Memory cells react fast the next time."},
 {lv:3,q:"In a food chain, about how much energy passes to the next level?",ok:"About 10%",no:["About 90%","100%","About 50%"],why:"Most energy is lost as heat."}]},
 
-{id:"seviye-inanclar",code:"İN",subject:"Dinler ve felsefe",start:{
+{id:"seviye-inanclar",code:"İN",subject:"Felsefe",start:{
   0:"1. adım (inançların büyük haritası). Ders 1'den başla.",
   1:"2.–5. adım (dünya dinleri ve eski inançlar). Temel kavramları biliyorsun.",
   2:"6.–7. adım (yaşam felsefeleri, Tanrı hakkındaki büyük sorular).",

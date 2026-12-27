@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { useData } from "../state.jsx";
 import { Link } from "react-router-dom";
 import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
 import { topicReport, ytSearch, TOPICS } from "../data/topics.js";
@@ -66,18 +64,13 @@ function Row({ to, href, icon, title, kind, tag, children }) {
 }
 
 /* Okuma önerisi. Linki varsa ücretsiz açık kaynak (OpenStax gibi kitapların sayfasında PDF indirme de var).
-   buy = satın alınacak kitap: "Kitaplarıma ekle" der, Kitaplık'ta okuma listesine düşer. own = kitap sende var. */
+   buy = satın alınacak kitap. own = kitap sende var. */
 const FREE_PDF = /openstax\.org|opentextbc\.ca/;
 function Read({ r }) {
-  const { tables, ins } = useData();
-  const [busy, setBusy] = useState(false);
-  const title = r.book || r.t.split(/[,:]/)[0].trim();
-  const listed = tables.resources.some(x => x.kind === "book" && x.title.toLocaleLowerCase("tr") === title.toLocaleLowerCase("tr"));
   if (r.url) return <Row href={r.url} icon="📖" title={r.t} kind="Okuma" tag={<em className="tag free">{FREE_PDF.test(r.url) ? "ücretsiz · PDF var" : "ücretsiz"}</em>} />;
   if (r.own) return <Row icon="📖" title={r.t} kind="Okuma" tag={<em className="tag">kitabın sende</em>}><span /></Row>;
   if (r.buy) return <Row icon="📖" title={r.t} kind="Okuma" tag={<em className="tag buy">satın alınacak</em>}>
-    {listed ? <em className="tag">Kitaplarımda ✓</em>
-      : <button className="ghost sm" disabled={busy} onClick={async () => { setBusy(true); try { await ins("resources", { kind: "book", title, note: r.t, status: "todo" }); } catch (e) { console.error(e); } setBusy(false); }}>Kitaplarıma ekle</button>}</Row>;
+    <span /></Row>;
   return <Row icon="💡" title={r.t} kind="Öneri"><span /></Row>;
 }
 export function TopicMap({ pid, wrong, asked, attempts, uid }) {

@@ -2,16 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { cardState, allDue } from "../lib/cards.js";
-import { SUBJECTS, streak, passed, lockedBy, lastPlacement, reviewPlan, subjectOf, dayKey } from "../lib/quiz.js";
+import { streak, lastPlacement, reviewPlan, subjectOf, findQuiz, dayKey } from "../lib/quiz.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf } from "../lib/beans.js";
 import { metaOf } from "../lib/subjectMeta.js";
 import { useSceneFit } from "../lib/fit.js";
 import { Receipt } from "./Receipt.jsx";
-import { MenuBoard } from "./Subjects.jsx";
+import { ChalkMenu } from "./Subjects.jsx";
 import { Drips } from "./Drips.jsx";
 import { Signpost } from "./Signpost.jsx";
 import { Pastry } from "./Pastry.jsx";
-import { Bean, Cup } from "./icons.jsx";
+import { Machine, Register } from "./BarArt.jsx";
+import { Bean, Drink } from "./icons.jsx";
+import { useMenuPicks } from "../lib/menuPick.js";
+import { TOPICS } from "../data/topics.js";
+import { topicDone } from "../lib/learn.js";
 
 /* Bugün yeni kazanılan çekirdekler fincana düşsün (son bakıştan beri). */
 function useNewBeans(n) {
@@ -28,17 +32,28 @@ function useNewBeans(n) {
   return drop;
 }
 
-/* Ana sayfa: bir barın karşısı. Duvarda menü tahtası, tezgâhta kasa, küçük sipariş tahtası ve vitrin. */
+/* Sıradaki durak: en son çalıştığın dersin bitmemiş ilk konusu; yoksa tahtandaki ilk bitmemiş ders. */
+function nextStop(attempts, uid, picks) {
+  const of = code => {
+    const pid = subjectOf(code)?.placement?.id, ts = (pid && TOPICS[pid]) || [], i = ts.findIndex((_, k) => !topicDone(attempts, uid, pid, k));
+    return i < 0 ? null : { code, i, topic: ts[i].name, of: ts.length };
+  };
+  const codeOf = q => findQuiz(String(q).startsWith("konu:") ? q.split(":")[1] : q)?.code;
+  const recent = attempts.filter(r => r.user_id === uid).slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).map(r => codeOf(r.quiz)).filter(Boolean);
+  for (const c of new Set([...recent.slice(0, 40), ...picks])) { const n = of(c); if (n) return n; }
+  return null;
+}
+
+/* Ana sayfa: bir barın karşısı. Duvarda menü tahtası ve yön tabelası; tezgâhta kasa, sıradaki içeceğin, tatlı vitrini ve kahve makinesi. */
 export default function Today() {
   const { me, uid, attempts, status, errText, remote, tables } = useData();
-  const scene = useRef(null);
+  const scene = useRef(null), { picks } = useMenuPicks();
   useSceneFit(scene);
-  const next = SUBJECTS.map(s => s.quizzes.find(q => !passed(attempts, uid, q.id) && !lockedBy(attempts, uid, q))).filter(Boolean);
-  const place = SUBJECTS.map(s => s.placement).filter(p => p && !lastPlacement(attempts, uid, p.id));
+  const place = picks.map(c => subjectOf(c)?.placement).filter(p => p && !lastPlacement(attempts, uid, p.id));
   const plan = reviewPlan(attempts, uid), wrong = plan.due.length, cardsDue = allDue(cardState(attempts, uid));
-  const today = todayBeans(attempts, uid), full = today >= DAILY_GOAL, drop = useNewBeans(today);
-  const total = totalBeans(attempts, uid), days = streak(attempts, uid), main = next[0] || place[0];
-  const title = z => metaOf(z.code).en || subjectOf(z.code)?.name;
+  const today = todayBeans(attempts, uid), drop = useNewBeans(today);
+  const total = totalBeans(attempts, uid), days = streak(attempts, uid), next = nextStop(attempts, uid, picks);
+  const m = next ? metaOf(next.code) : metaOf("KF");
   return (
     <>
       <div className="backdrop wallbg" aria-hidden="true" />
@@ -49,42 +64,50 @@ export default function Today() {
         <div className="wall" data-part>
           <aside className="wallL">
             <Link to="/ben" className="nametag" aria-label={`${me?.name || "Guest"}, barista. Open profile`}>
-              <span className="ntop">KOHFEE</span>
+              <span className="ntop">BARISTA</span>
               <h1>{me?.name || "Guest"}</h1>
-              <span className="nrole">Barista · {rankOf(total).name}</span>
+              <span className="nrole">{rankOf(total).name}</span>
             </Link>
-            {!remote && <p className="msg info">Guest mode: your beans are saved only in this browser.</p>}
             <div className="pinned"><span className="pin" aria-hidden="true" /><Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} max={4} /></div>
+            {!remote && <p className="msg info">Guest mode: your beans are saved only in this browser.</p>}
           </aside>
-          <MenuBoard chalk />
+          <ChalkMenu />
           <Signpost />
         </div>
 
         <div className="countertop" data-part>
           <Link to="/ben" className="register" aria-label={`Register: ${total} beans, ${days}-day streak`}>
+            <Register />
             <span className="rscreen"><b>{total} <Bean size={14} /></b><small>{days}-day streak</small></span>
-            <span className="rkeys" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
-            <span className="rdrawer" aria-hidden="true" />
           </Link>
 
-          <Link className="tent" to={main ? "/test/" + main.id : "/test/karisik"}>
-            <span className="tcup">
-              {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 20 + (i * 13) % 50 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={14} /></span>)}
-              <Cup fill={today / DAILY_GOAL} size={52} />
+          <Link className="nextup" to={next ? `/ders/${encodeURIComponent(next.code)}/konu/${next.i}` : "/test/karisik"}>
+            <span className="nucup">
+              {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 20 + (i * 13) % 50 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={16} /></span>)}
+              <Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={152} />
             </span>
-            <span className="tline"><b>{full ? "Cup is full!" : "Fill your cup"}</b><small>{today} / {DAILY_GOAL} beans</small></span>
-            <span className="tgo">Next up: {main ? `${title(main)}, ${main.start ? "placement" : main.lesson}` : "mixed 10"}</span>
+            <span className="nucard">
+              <small className="nulabel">Next up</small>
+              <b>{next ? m.en : "Mixed 10"}</b>
+              <span className="nutopic">{next ? next.topic : "Everything on your board is done"}</span>
+              {next && <small className="nustop">stop {next.i + 1} of {next.of}</small>}
+            </span>
           </Link>
 
           <div className="pastrycase">
             <span className="pclabel">Quick bites</span>
-            <Link to="/kartlar" className="pastry"><Pastry kind="cookie" /><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></Link>
-            {wrong > 0 && <Link to="/test/tekrar" className="pastry" title="Questions you miss come back after 1, 3 and 7 days"><Pastry kind="croissant" /><b>Review</b><small>{wrong} questions</small></Link>}
-            <Link to="/test/karisik" className="pastry"><Pastry kind="cake" /><b>Mixed 10</b><small>questions</small></Link>
-            {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><Pastry kind="cupcake" /><b>Placement</b><small>{title(place[0])}</small></Link>}
+            <div className="pshelf">
+              <Link to="/kartlar" className="pastry"><Pastry kind="cookie" /><span className="ptag"><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></span></Link>
+              {wrong > 0 && <Link to="/test/tekrar" className="pastry" title="Questions you miss come back after 1, 3 and 7 days"><Pastry kind="croissant" /><span className="ptag"><b>Review</b><small>{wrong} questions</small></span></Link>}
+              <Link to="/test/karisik" className="pastry"><Pastry kind="cake" /><span className="ptag"><b>Mixed 10</b><small>questions</small></span></Link>
+              {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><Pastry kind="cupcake" /><span className="ptag"><b>Placement</b><small>{metaOf(place[0].code).en}</small></span></Link>}
+            </div>
+            <span className="glass" aria-hidden="true" />
           </div>
+
+          <Machine />
         </div>
-        <div className="barfront" aria-hidden="true" />
+        <div className="barfront" data-part aria-hidden="true"><i className="slab" /><i className="edge" /><i className="panel" /></div>
       </div>
     </>
   );
