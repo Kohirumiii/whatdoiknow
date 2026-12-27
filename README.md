@@ -2,7 +2,7 @@
 
 A small study website I built for me and a friend. We take quizzes, collect coffee beans for every right answer, leave post-it notes on any page, and set daily goals.
 
-**Live site:** https://kohirumiii.github.io/whatdoiknow/
+**Live site:** https://studyandcoffee.pages.dev
 (No account needed. Signing in only syncs your progress between devices.)
 
 The café (home, menu) is in English. Lessons are in Turkish, and questions are in English with a Turkish translation.
@@ -30,7 +30,7 @@ The café (home, menu) is in English. Lessons are in Turkish, and questions are 
 - [Tiptap](https://tiptap.dev/) for the note editor
 - [Excalidraw](https://excalidraw.com/) for drawings
 - [PDF.js](https://mozilla.github.io/pdf.js/) for reading PDFs
-- GitHub Actions + GitHub Pages for deploying
+- Cloudflare Pages for hosting (the old GitHub Pages address forwards there)
 
 ## Project structure
 

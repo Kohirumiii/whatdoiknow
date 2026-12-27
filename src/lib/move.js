@@ -1,8 +1,8 @@
 /* Site adresi değişince: eski adresteki misafir ilerlemesini yeni adrese taşır.
    Tarayıcı kayıtları adrese bağlıdır; bu yüzden eski sayfa yenisini açar ve veriyi pencereden pencereye (postMessage) verir.
-   NEW_SITE boşken hiçbir şey değişmez. Yeni adres açılıp denendikten sonra doldurulur, örn. "https://ornek.pages.dev". */
+   NEW_SITE boş bırakılırsa yönlendirme kapanır. */
 export const OLD_ORIGIN = import.meta.env.VITE_OLD_ORIGIN || "https://kohirumiii.github.io";
-export const NEW_SITE = import.meta.env.VITE_NEW_SITE || "";
+export const NEW_SITE = import.meta.env.VITE_NEW_SITE || "https://studyandcoffee.pages.dev";
 const PREFIX = "wdik-", HASH = "#/tasin";
 const mine = () => Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).map(k => [k, localStorage.getItem(k)]));
 const list = v => { try { const j = JSON.parse(v); return Array.isArray(j) ? j : null; } catch { return null; } };
