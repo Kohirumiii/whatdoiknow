@@ -1129,7 +1129,8 @@ a.receipt:hover .radd{color:var(--ink)}
 .art{display:block;overflow:visible}
 .register{position:relative;width:158px;transition:transform .2s;transform-origin:50% 100%}
 .regart{width:158px}
-.register:hover,.nextup:hover{transform:scale(1.03)}
+.register:hover{transform:scale(1.03)}
+.nucup{transition:transform .2s}.nextup:hover .nucup{transform:translateY(-6px)}
 .register .rscreen{position:absolute;left:32px;top:11px;width:94px;height:36px;min-width:0;padding:0;border:0;background:none;place-content:center;gap:3px;color:#f7cf80}
 .register .rscreen b{font-size:18px;line-height:1;white-space:nowrap}.register .rscreen small{font-size:10px;line-height:1;white-space:nowrap;color:#dcb877}
 
@@ -1172,7 +1173,7 @@ a.receipt:hover .radd{color:var(--ink)}
   .machine{margin-left:auto}
   .barscene .barfront{margin:-40px -14px 0}
 }
-@media(max-width:700px){.machine,.register{display:none}.nextup{flex:1;justify-content:center}.nucard{flex:0 1 230px;width:auto}}
+@media(max-width:700px){.machine,.register{display:none}.nuwrap{flex:1}.nextup{justify-content:center}.nucard{flex:0 1 230px;width:auto}}
 @media(max-width:560px){
   .chalkmenu .msecs{grid-template-columns:minmax(0,1fr);gap:4px}
   .chalkmenu .mitem{min-height:46px}
@@ -1247,3 +1248,20 @@ a.receipt:hover .radd{color:var(--ink)}
 .lcta{background:linear-gradient(180deg,#7c293d,#5a1a2b)!important;color:#fff!important;border:2px solid var(--brass)!important}
 .lcta small{color:#f0d9c0!important}
 .lcta .solid{background:linear-gradient(180deg,#f0d59a,#c9a05c)!important;color:#2e1a14!important}
+
+/* Next up kartındaki yıldız: ana dersi seç */
+.nuwrap{position:relative;flex:none}
+.nustar{position:absolute;right:4px;bottom:102px;width:44px;height:44px;border:0;background:none;color:#a87a33;font-size:27px;line-height:1;cursor:pointer;transition:transform .15s}
+.nustar:hover{transform:scale(1.2) rotate(12deg)}
+.nustar.on{color:#c4872a}
+.nulabel{padding-right:30px}
+.nulist{position:absolute;left:20px;bottom:calc(100% + 8px);z-index:20;width:600px;padding:14px 16px 16px;background:radial-gradient(120% 90% at 50% 0%,#2a1d18,#1a110e 75%);border:10px solid var(--wine);border-radius:8px;box-shadow:0 16px 34px rgb(0 0 0/.6);color:#fffdf6;animation:rise .18s ease both}
+.nulist p{margin:0 0 8px;font:700 28px/1 var(--hand);color:#ecc988;text-align:center}
+.nugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 8px}
+.nuopt{display:flex;align-items:center;gap:8px;min-height:46px;padding:2px 8px;border:1.5px solid transparent;border-radius:8px;background:none;color:inherit;text-align:left;cursor:pointer}
+.nuopt b{font:700 21px/.95 var(--hand)}.nuopt .dimg{flex:none}
+.nuopt.auto{display:grid;gap:1px;align-content:center}.nuopt small{font-size:11.5px;color:#cdbfae}
+.nuopt:hover{background:rgb(236 201 136/.15)}
+.nuopt.on{border-color:#ecc988;background:rgb(236 201 136/.12)}
+@media(max-width:700px){.nulist{left:0;right:0;width:auto;max-height:70vh;overflow-y:auto}.nugrid{grid-template-columns:repeat(2,minmax(0,1fr))}.nustar{right:calc(50% - 170px)}}
+.nutopic{min-height:2.5em}

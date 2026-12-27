@@ -32,27 +32,53 @@ function useNewBeans(n) {
   return drop;
 }
 
-/* Sıradaki durak: en son çalıştığın dersin bitmemiş ilk konusu; yoksa tahtandaki ilk bitmemiş ders. */
-function nextStop(attempts, uid, picks) {
+/* Sıradaki durak: seçtiğin ana ders; seçmediysen ya da bittiyse en son çalıştığın dersin bitmemiş ilk konusu; yoksa tahtandaki ilk bitmemiş ders. */
+function nextStop(attempts, uid, picks, main) {
   const of = code => {
     const pid = subjectOf(code)?.placement?.id, ts = (pid && TOPICS[pid]) || [], i = ts.findIndex((_, k) => !topicDone(attempts, uid, pid, k));
     return i < 0 ? null : { code, i, topic: ts[i].name, of: ts.length };
   };
   const codeOf = q => findQuiz(String(q).startsWith("konu:") ? q.split(":")[1] : q)?.code;
   const recent = attempts.filter(r => r.user_id === uid).slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).map(r => codeOf(r.quiz)).filter(Boolean);
-  for (const c of new Set([...recent.slice(0, 40), ...picks])) { const n = of(c); if (n) return n; }
+  for (const c of new Set([...(main ? [main] : []), ...recent.slice(0, 40), ...picks])) { const n = of(c); if (n) return n; }
   return null;
+}
+
+/* Kartın köşesindeki yıldız: tahtadaki içeceklerden birini "ana ders" yap. */
+function MainPicker({ picks, main, setMain }) {
+  const [open, setOpen] = useState(false), box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const out = e => { if (!box.current?.contains(e.target)) setOpen(false); }, esc = e => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", out); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", out); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const choose = c => { setMain(c); setOpen(false); };
+  const list = main && !picks.includes(main) ? [main, ...picks] : picks;
+  return (
+    <div className="nupick" ref={box}>
+      <button className={"nustar" + (main ? " on" : "")} onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label="Choose your main drink" title="Choose your main drink">{main ? "★" : "☆"}</button>
+      {open && <div className="nulist" role="dialog" aria-label="Choose your main drink">
+        <p>Pick your main drink</p>
+        <div className="nugrid">
+          <button className={"nuopt auto" + (main ? "" : " on")} aria-pressed={!main} onClick={() => choose(null)}><b>Automatic</b><small>the last one you studied</small></button>
+          {list.map(c => { const m = metaOf(c); return <button key={c} className={"nuopt" + (main === c ? " on" : "")} aria-pressed={main === c} onClick={() => choose(c)}>
+            <Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={34} /><b>{m.en}</b></button>; })}
+        </div>
+      </div>}
+    </div>
+  );
 }
 
 /* Ana sayfa: bir barın karşısı. Duvarda menü tahtası ve yön tabelası; tezgâhta kasa, sıradaki içeceğin, tatlı vitrini ve kahve makinesi. */
 export default function Today() {
   const { me, uid, attempts, status, errText, remote, tables } = useData();
-  const scene = useRef(null), { picks } = useMenuPicks();
+  const scene = useRef(null), { picks, main, setMain } = useMenuPicks();
   useSceneFit(scene);
   const place = picks.map(c => subjectOf(c)?.placement).filter(p => p && !lastPlacement(attempts, uid, p.id));
   const plan = reviewPlan(attempts, uid), wrong = plan.due.length, cardsDue = allDue(cardState(attempts, uid));
   const today = todayBeans(attempts, uid), drop = useNewBeans(today);
-  const total = totalBeans(attempts, uid), days = streak(attempts, uid), next = nextStop(attempts, uid, picks);
+  const total = totalBeans(attempts, uid), days = streak(attempts, uid), next = nextStop(attempts, uid, picks, main);
   const m = next ? metaOf(next.code) : metaOf("KF");
   return (
     <>
@@ -81,18 +107,21 @@ export default function Today() {
             <span className="rscreen"><b>{total} <Bean size={14} /></b><small>{days}-day streak</small></span>
           </Link>
 
+          <div className="nuwrap">
           <Link className="nextup" to={next ? `/ders/${encodeURIComponent(next.code)}/konu/${next.i}` : "/test/karisik"}>
             <span className="nucup">
               {drop > 0 && Array.from({ length: drop }, (_, i) => <span key={i} className="drop" style={{ left: 20 + (i * 13) % 50 + "%", animationDelay: i * 0.16 + "s" }}><Bean size={16} /></span>)}
               <Drink img={m.img} kind={m.kind} liq={m.liq} foam={m.foam} fill={1} size={152} />
             </span>
             <span className="nucard">
-              <small className="nulabel">Next up</small>
+              <small className="nulabel">{next && next.code === main ? "My main drink" : "Next up"}</small>
               <b>{next ? m.en : "Mixed 10"}</b>
               <span className="nutopic">{next ? next.topic : "Everything on your board is done"}</span>
               {next && <small className="nustop">stop {next.i + 1} of {next.of}</small>}
             </span>
           </Link>
+          <MainPicker picks={picks} main={main} setMain={setMain} />
+          </div>
 
           <div className="pastrycase">
             <span className="pclabel">Quick bites</span>
