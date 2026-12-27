@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { HashRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { DataProvider } from "./state.jsx";
+import Moved from "./pages/Moved.jsx";
+import { hasMoved, hasProgress, receiving, NEW_SITE } from "./lib/move.js";
 import "./styles.css";
 
 /* Eski sitedeki linkler (#tarih-1) yeni adrese (#/test/tarih-1) gitsin. */
@@ -12,7 +14,11 @@ if (h && !h.startsWith("#/") && !/access_token|error=|type=/.test(h)) location.r
 import { startThemeClock } from "./lib/theme.js";
 startThemeClock();
 
-createRoot(document.getElementById("root")).render(
+const root = () => createRoot(document.getElementById("root"));
+if (hasMoved()) { /* eski adres: ilerleme varsa sor, yoksa doğrudan yeni adrese git */
+  if (hasProgress()) root().render(<Moved />);
+  else location.replace(NEW_SITE + "/" + location.hash);
+} else if (!receiving()) root().render(
   <StrictMode>
     <HashRouter>
       <DataProvider>
