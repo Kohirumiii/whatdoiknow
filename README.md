@@ -1,25 +1,25 @@
-# What do I know? ☕
+# Study & Coffee ☕
 
-A small study website I built for me and a friend. We take quizzes, collect coffee beans for every right answer, write notes, keep our study files in one place, and set daily goals for each other.
+A small study website I built for me and a friend. We take quizzes, collect coffee beans for every right answer, leave post-it notes on any page, and set daily goals.
 
 **Live site:** https://kohirumiii.github.io/whatdoiknow/
-(You need an account to sign in. Sign-ups are closed, so it is only for the two of us.)
+(No account needed. Signing in only syncs your progress between devices.)
 
-The site's interface is in Turkish.
+The café (home, menu) is in English. Lessons are in Turkish, and questions are in English with a Turkish translation.
 
 ## Features
 
-- **Placement tests:** 16 subjects, about 265 questions, split into levels. You need 60% to pass a level.
+- **Placement tests:** 39 subjects, split into levels. You need 60% to pass a level.
 - **Lesson quizzes:** short quizzes for each topic, from accounting chapters (Ch. 1–12) to English grammar, history, math, geology, personal finance, biology, philosophy, Japanese, physics and Chinese.
 - **Chinese, from zero:** levels HSK 1 → HSK 3, a placement test and three first lessons (pinyin and tones, greetings, numbers). Grammar topics follow the free Chinese Grammar Wiki (AllSet Learning); pinyin is checked with the MDBG dictionary (CC-CEDICT). There is an HSK 1 card deck with 80 words.
-- **Subject paths and lessons:** every subject page starts with a path of stops (one per topic). Each stop opens an in-site lesson page (explanation, worked examples you try first, Turkish–English terms, summary, resources) and ends with a 5-question mini check; 70% marks the stop as done (saved as attempts kind "topic"). Lesson texts live in `src/data/learn/<subject>.js`; written so far: Accounting, Basic Physics, Chinese. Other subjects show "lesson coming soon" with resources and the mini check.
+- **Subject paths and lessons:** every subject page starts with a path of stops (one per topic). Each stop opens an in-site lesson page (explanation, worked examples you try first, Turkish–English terms, summary, resources) and ends with a 5-question mini check; 70% marks the stop as done (saved as attempts kind "topic"). Lesson texts live in `src/data/learn/<subject>.js`; every subject has them. Newer subjects live in one short format in `src/data/more/`.
 - **Flashcards:** decks for English, Japanese (hiragana, katakana, N5), Chinese (HSK 1), Ottoman letters, Latin, accounting terms and physics formulas. Cards you don't know come back the same day; cards you know come back after 1, 3, 7 and 30 days. Card sessions are saved in the attempts table (kind = "cards"), so no new table is needed.
 - **Badges and weekly summary:** small personal badges on the profile page, and a "this week" summary for both of you on the Goals page. Nothing is a race.
 - **Physics, two courses:** Basic Physics starts from zero, and Advanced Physics is for a 2nd-year physics student. Physics has no official level system like A1–C2 or JLPT N5–N1, so the site uses its own levels: F1–F3 in Basic Physics (high school to first-year university) and F4–F5 in Advanced Physics (2nd and 3rd year).
 - **Coffee beans:** 1 bean for each correct answer. One question only gives a bean once a day, so you can't farm the same quiz. Bonus beans for passing a quiz (70%+) or finishing a placement test.
 - **Daily goals:** fill the cup (20 beans a day), plus goals we set for ourselves or for both of us.
-- **Notes:** a rich text editor and a drawing board.
-- **Resources:** save books, videos and links, or upload PDFs and read them inside the site.
+- **Your own menu:** tick up to 20 subjects to show on the board at the counter, and star one as your main drink.
+- **Post-its:** a small paper in the corner of every page opens the notes you left there.
 - **Small Turkish translations** under each question, so the English questions are easier to follow (not shown in language subjects).
 
 ## Built with

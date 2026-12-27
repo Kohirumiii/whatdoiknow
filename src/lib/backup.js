@@ -15,7 +15,7 @@ export function exportProgress() {
 
 export async function importProgress(file) {
   const j = JSON.parse(await file.text());
-  if (j?.app !== "whatdoiknow" || typeof j.data !== "object") throw new Error("Bu dosya What do I know? ilerleme dosyası değil.");
+  if (j?.app !== "whatdoiknow" || typeof j.data !== "object") throw new Error("Bu dosya Study & Coffee ilerleme dosyası değil.");
   const entries = Object.entries(j.data).filter(([k, v]) => k.startsWith(PREFIX) && typeof v === "string");
   for (const [, v] of entries) JSON.parse(v); /* bozuk dosyayı yazmadan önce yakala */
   keys().forEach(k => localStorage.removeItem(k));

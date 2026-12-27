@@ -1,7 +1,7 @@
 {
-  "name": "What do I know?",
-  "short_name": "What do I know?",
-  "description": "Dersler, testler, notlar, kaynaklar ve hedefler.",
+  "name": "Study & Coffee",
+  "short_name": "Study & Coffee",
+  "description": "Dersler, testler, kartlar, post-itler ve hedefler.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

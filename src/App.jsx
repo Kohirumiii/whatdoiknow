@@ -36,7 +36,7 @@ export default function App() {
   return (
     <div className={"shell" + (inSubject ? " insubj" : "") + (loc.pathname === "/" ? " home" : "")}>
       {!inSubject && <header className="top">
-        <NavLink to="/" className="brand"><Bean size={24} /> What do I know?</NavLink>
+        <NavLink to="/" className="brand"><Bean size={24} /> Study &amp; Coffee</NavLink>
         <nav className="nav" aria-label="Sections" lang="en">
           {NAV.map(([to, label, ic]) => (
             <NavLink key={to} to={to} end={to === "/"} className="navi">

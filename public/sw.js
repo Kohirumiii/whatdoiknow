@@ -1,8 +1,8 @@
-/* What do I know? service worker: telefona kurulum ve internetsiz açılış.
+/* Study & Coffee service worker: telefona kurulum ve internetsiz açılış.
    Sayfa (HTML) önce internetten istenir, olmazsa kayıtlı kopya açılır; böylece site hep güncel kalır.
    /assets/ altındaki dosyaların adı her sürümde değişir, o yüzden bir kez kaydedilip tekrar kullanılır.
    Supabase (veriler, giriş) hiç kaydedilmez. */
-const CACHE = "wdik-v6";
+const CACHE = "wdik-v7";
 const BASE = new URL(self.registration.scope).pathname; /* /whatdoiknow/ (GitHub) ya da / (Cloudflare) */
 
 self.addEventListener("install", e => {

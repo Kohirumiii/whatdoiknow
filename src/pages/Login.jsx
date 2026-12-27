@@ -23,7 +23,7 @@ export default function Login() {
   return (
     <div className="center">
       <form className="login" onSubmit={submit}>
-        <h1>What do I know?</h1>
+        <h1>Study &amp; Coffee</h1>
         <p className="hint">Giriş yapınca ilerlemen telefonla bilgisayar arasında eşitlenir ve sevgilinle birbirinizi görürsünüz. {mode === "in" ? "Giriş yap." : "İlk kez geliyorsan hesap aç."}</p>
         {mode === "up" && <label>Adın<input value={f.name} onChange={on("name")} required maxLength={40} autoComplete="nickname" placeholder="Örneğin kohi" /></label>}
         <label>E-posta<input type="email" value={f.email} onChange={on("email")} required autoComplete="email" /></label>
