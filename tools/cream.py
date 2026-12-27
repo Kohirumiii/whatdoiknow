@@ -47,7 +47,7 @@ N=np.dstack([-gx,-gy,np.ones_like(gx)*1.15]); N/=np.linalg.norm(N,axis=2,keepdim
 Ld=np.array([-.45,-.65,.62]); Ld/=np.linalg.norm(Ld); diff=np.clip(N@Ld,0,1)
 Hv=Ld+np.array([0,0,1]); Hv/=np.linalg.norm(Hv); spec=np.clip(N@Hv,0,1)**46
 def hexc(s): return np.array([int(s[i:i+2],16) for i in (1,3,5)],float)
-a,b,c=map(hexc,("#a8917c","#e6d7c5","#fffaf0"))   # gölge, krema, ışık
+a,b,c=map(hexc,("#4f382c","#987660","#bb9a80"))   # gölge, krema, ışık
 t=np.clip((diff-.18)/.72,0,1)[...,None]
-col=np.where(t<.55,a+(b-a)*(t/.55),b+(c-b)*((t-.55)/.45)); col=col+(255-col)*(spec*.75)[...,None]
+col=np.where(t<.55,a+(b-a)*(t/.55),b+(c-b)*((t-.55)/.45)); col=col+(255-col)*(spec*.22)[...,None]
 cv2.imwrite(sys.argv[1],np.dstack([np.clip(col,0,255)[...,::-1],alpha*255]).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,86])

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Drink } from "./icons.jsx";
 
-export const BG_STYLES = [["kafe", "Gece kafesi"], ["cizim", "İçecek çizimleri"], ["tezgah", "Kafe tezgâhı"], ["kraft", "Kraft kâğıt"], ["pastel", "Pastel katmanlar"], ["dalga", "Ortada dalga"], ["duz", "Düz"]];
+export const BG_STYLES = [["duvar", "Kafe duvarı"], ["kafe", "Gece kafesi"], ["cizim", "İçecek çizimleri"], ["tezgah", "Kafe tezgâhı"], ["kraft", "Kraft kâğıt"], ["pastel", "Pastel katmanlar"], ["dalga", "Ortada dalga"], ["duz", "Düz"]];
 const KEY = "wdik-bg";
-export const getBg = () => { try { return localStorage.getItem(KEY) || "kafe"; } catch { return "kafe"; } };
+export const getBg = () => { try { return localStorage.getItem(KEY) || "duvar"; } catch { return "duvar"; } };
 export const setBg = v => { try { localStorage.setItem(KEY, v); } catch {} window.dispatchEvent(new Event("wdik-bg")); };
 export function useBg() {
   const [bg, set] = useState(getBg());

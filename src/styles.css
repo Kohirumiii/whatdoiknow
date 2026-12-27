@@ -985,10 +985,11 @@ a.receipt:hover .radd{color:var(--ink)}
 
 /* zincirli yön tahtası: geniş ekranda ana sayfanın menüsü */
 @media(min-width:1001px){.shell.home .top{display:none}}
-.hang{position:relative;margin-top:62px}
-.chain{position:absolute;top:-130px;height:134px;width:7px;background:radial-gradient(ellipse at 50% 50%,transparent 32%,#b9a184 36% 62%,transparent 66%) 0 0/7px 11px}
+/* sağdaki uzun damla 372px'de biter; tahtanın ortası tam orada: 372 - 52 (üst boşluk) - 262/2 */
+.hang{position:relative;margin-top:189px}
+.chain{position:absolute;top:-257px;height:261px;width:7px;background:radial-gradient(ellipse at 50% 50%,transparent 32%,#b9a184 36% 62%,transparent 66%) 0 0/7px 11px}
 .chain.a{left:26px}.chain.b{right:26px}
-.hang nav{position:relative;display:grid;padding:8px 14px;background:#1d1511;border:10px solid var(--frame);border-radius:7px;box-shadow:inset 0 0 0 2px var(--frame-in),0 10px 20px rgb(0 0 0/.4)}
+.hang nav{position:relative;display:grid;height:262px;padding:8px 14px;background:#1d1511;border:10px solid var(--frame);border-radius:7px;box-shadow:inset 0 0 0 2px var(--frame-in),0 10px 20px rgb(0 0 0/.4)}
 .hang a,.hang button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;width:100%;padding:0;color:#fffdf6;font:700 26px/1 var(--hand);text-decoration:none;background:none;border:0;border-bottom:1px dashed rgb(239 234 223/.22)}
 .hang a.l{flex-direction:row-reverse}.hang a.l .ar{transform:scaleX(-1)}
 .hang button{color:#ffe08a;border:0;justify-content:center;font-size:21px}
@@ -996,3 +997,73 @@ a.receipt:hover .radd{color:var(--ink)}
 .hang a.r:hover .ar{transform:translateX(4px)}.hang a.l:hover .ar{transform:scaleX(-1) translateX(4px)}
 .ar{flex:none;width:36px;height:17px;fill:none;stroke:#ffe08a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
 @media(max-width:1000px){.hang{display:none}.cream img{height:215px;width:1300px;margin-left:-650px;top:-4px}.cream{height:52px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}}
+
+/* =====================================================================
+   KOHFEE PALETİ: espresso, krema, bordo, pirinç. Bütün sayfalar bunu kullanır.
+   ===================================================================== */
+:root{--wine:#6a2536;--wine-deep:#471622;--brass:#b98f4f;--cream:#efe2cb;--espresso:#2e1a14}
+:root{--bg:light-dark(#f8f0e4,#160f0d);--ink:light-dark(#2e1a14,#f3e7d8);--soft:light-dark(#77594b,#bda694);--blue:light-dark(#7a2b3c,#d9ae6a);--band:light-dark(#4f1b29,#2b0f17);--tint:light-dark(#f0e3d0,#231714);--line:light-dark(#dfccb2,#402d27);--hl:light-dark(#f0dcb0,#4a2f1c);--paper:light-dark(#fffaf1,#1e1512)}
+:root[data-theme=light]{--bg:#f8f0e4;--tint:#f0e3d0;--line:#dfccb2;--band:#4f1b29;--blue:#7a2b3c}
+:root[data-theme=dark]{--bg:#160f0d;--tint:#231714;--line:#402d27;--band:#2b0f17;--blue:#d9ae6a;--hl:#4a2f1c}
+:root[data-theme=dark] body{background:var(--bg)}
+
+/* üst şerit: bordo, altında pirinç çizgi */
+.top{border-bottom:3px solid var(--brass)}
+.navi.active{background:rgb(217 174 106/.22)}
+.sbar{--bar:var(--band)!important;border-bottom:3px solid var(--brass);box-shadow:0 0 0 100vmax var(--bar);clip-path:inset(0 -100vmax)}
+.sbar::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:-3px;height:3px;background:var(--brass)}
+:root[data-theme=dark] .navi.active .ni{filter:none}
+@media(max-width:760px){.nav{background:var(--band);border-top:2px solid var(--brass)}.navi{color:#d8c3b4}.navi.active{color:#f0d9a6}}
+
+/* duvar: her sayfanın arkasında, ders sayfasında o içeceğin renginde hafif bir ışık */
+.backdrop.backdrop.bg-duvar{background:
+  radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,var(--liq) 16%,transparent),transparent 75%),
+  repeating-linear-gradient(0deg,rgb(0 0 0/.16) 0 2px,transparent 2px 44px),
+  repeating-linear-gradient(90deg,rgb(0 0 0/.1) 0 2px,transparent 2px 92px),#170f0c!important}
+:root[data-theme=light] .backdrop.backdrop.bg-duvar{background:radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,var(--liq) 18%,transparent),transparent 75%),repeating-linear-gradient(0deg,rgb(90 50 30/.06) 0 2px,transparent 2px 44px),#f6ecdd!important}
+.backdrop.wallbg{background:repeating-linear-gradient(0deg,rgb(0 0 0/.18) 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,rgb(0 0 0/.12) 0 2px,transparent 2px 92px),radial-gradient(90% 80% at 50% 25%,#2c1b16,#150d0b 75%)}
+:root[data-theme=light] .backdrop.wallbg{background:repeating-linear-gradient(0deg,rgb(90 50 30/.07) 0 2px,transparent 2px 44px),#ecdcc6}
+
+/* Menu sayfası ve ders sayfası */
+.menuboard:not(.chalkmenu){border:12px solid var(--wine);outline:none;border-radius:10px;box-shadow:inset 0 0 0 2px var(--wine-deep),0 10px 24px rgb(0 0 0/.25)}
+.menuboard:not(.chalkmenu) .mtitle{color:var(--ink)}
+.menuboard:not(.chalkmenu) .mtitle span,.menuboard:not(.chalkmenu) .msec h3{color:var(--blue)}
+.sbanner{border:1.5px solid var(--brass)!important;border-radius:14px}
+.stab.active{background:var(--wine)!important;color:#fff;border-color:var(--wine)!important}
+.stabs{border-bottom-color:var(--line)!important}
+@media(max-width:760px){.stabs{background:var(--band);border-top:2px solid var(--brass)}.stab{color:#d8c3b4}}
+.lcard{color-scheme:light;--paper:var(--cream);--ink:var(--espresso);--soft:#775a49;--line:#c9b190;color:var(--ink);border-color:var(--wine);box-shadow:0 0 0 6px var(--cream),0 0 0 9px var(--wine),0 14px 26px rgb(0 0 0/.3)}
+.lcard .lbrand{color:var(--wine)}
+.drawer{border-radius:12px}
+
+/* ---- ana sahnede tıklanan şeyler öne, krema geriye ---- */
+.barscene{--frame:#74293b;--frame-in:#471622;--brass:#b98f4f}
+.nametag{background:var(--cream);color:var(--espresso);border-radius:9px;box-shadow:0 0 0 2px var(--brass),0 8px 16px rgb(0 0 0/.45)}
+.nametag .ntop{background:var(--wine);color:#f3dcae}
+.nametag .nrole{color:#775a49}
+.receipt{--paper:var(--cream);--ink:var(--espresso);--soft:#775a49;--line:#bfa483}
+.pinned .pin{background:radial-gradient(circle at 35% 30%,#f0d59a,var(--brass) 55%,#7c5c2c)}
+.stamp{color:var(--wine);border-color:var(--wine)}
+.chalkmenu .mtitle span,.chalkmenu .msec h3,.tent .tgo,.tent:hover .tgo,.hang button,.hang a:hover,.hang button:hover,.pclabel{color:#ecc988}
+.ar{stroke:#ecc988}
+.barscene .dimg .dg{filter:saturate(.55) brightness(.95)!important;opacity:.62!important}
+.chalkmenu .mitem{border-radius:8px}
+.chalkmenu .mitem:hover{background:rgb(236 201 136/.13)}
+.chalkmenu .mitem:hover .dg{opacity:1!important;filter:none!important}
+.register .rscreen{background:#1b100d;color:#f0c777;border-color:var(--brass)}
+.register .rscreen small,.register .rscreen .bean{color:#dcb877}
+.rkeys{background:var(--frame);border:2px solid var(--brass);border-bottom:0;padding:8px 14px}
+.rkeys i{height:14px;border-radius:7px;background:var(--cream);box-shadow:inset 0 -2px 0 #bda27c}
+.rdrawer{background:linear-gradient(180deg,#5b1e2e,#43141f);border:2px solid var(--brass);border-bottom:0;box-shadow:none;position:relative}
+.rdrawer::after{content:"";position:absolute;left:50%;top:10px;width:34px;height:6px;margin-left:-17px;border-radius:4px;background:var(--brass)}
+.pastrycase,:root[data-theme=light] .pastrycase{background:linear-gradient(180deg,rgb(255 244 224/.13),rgb(255 244 224/.05));border:3px solid var(--brass);border-bottom:0;border-radius:12px 12px 0 0}
+.pastry,:root[data-theme=light] .pastry{background:var(--cream);color:var(--espresso);border-radius:8px;box-shadow:0 3px 0 #bfa483}
+.pastry small,:root[data-theme=light] .pastry small{color:#775a49;font-weight:600}
+.pastry:hover{background:#fbf0da}
+.pastry .pic{width:62px;height:56px}
+.barscene .barfront{background:repeating-linear-gradient(90deg,rgb(0 0 0/.28) 0 3px,transparent 3px 160px),linear-gradient(180deg,#481825,#260b13)}
+/* açık temada krem kâğıtlar duvarda kaybolmasın */
+:root[data-theme=light] .backdrop.wallbg{background:repeating-linear-gradient(0deg,rgb(70 35 20/.1) 0 2px,transparent 2px 44px),#cdb08d}
+:root[data-theme=light] .nametag,:root[data-theme=light] .receipt,:root[data-theme=light] .pastry{--cream:#fbf3e2;--paper:#fbf3e2;background-color:#fbf3e2}
+:root[data-theme=light] .barscene .receipt{filter:drop-shadow(0 5px 6px rgb(60 30 15/.35))}
+:root[data-theme=light] .chain{filter:brightness(.45) saturate(1.3)}

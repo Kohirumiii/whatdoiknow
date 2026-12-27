@@ -10,6 +10,7 @@ import { Receipt } from "./Receipt.jsx";
 import { MenuBoard } from "./Subjects.jsx";
 import { Drips } from "./Drips.jsx";
 import { Signpost } from "./Signpost.jsx";
+import { Pastry } from "./Pastry.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
 /* Bugün yeni kazanılan çekirdekler fincana düşsün (son bakıştan beri). */
@@ -77,10 +78,10 @@ export default function Today() {
 
           <div className="pastrycase">
             <span className="pclabel">Quick bites</span>
-            <Link to="/kartlar" className="pastry"><span aria-hidden="true">🍪</span><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></Link>
-            {wrong > 0 && <Link to="/test/tekrar" className="pastry" title="Questions you miss come back after 1, 3 and 7 days"><span aria-hidden="true">🥐</span><b>Review</b><small>{wrong} questions</small></Link>}
-            <Link to="/test/karisik" className="pastry"><span aria-hidden="true">🍰</span><b>Mixed 10</b><small>questions</small></Link>
-            {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><span aria-hidden="true">🧁</span><b>Placement</b><small>{title(place[0])}</small></Link>}
+            <Link to="/kartlar" className="pastry"><Pastry kind="cookie" /><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></Link>
+            {wrong > 0 && <Link to="/test/tekrar" className="pastry" title="Questions you miss come back after 1, 3 and 7 days"><Pastry kind="croissant" /><b>Review</b><small>{wrong} questions</small></Link>}
+            <Link to="/test/karisik" className="pastry"><Pastry kind="cake" /><b>Mixed 10</b><small>questions</small></Link>
+            {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><Pastry kind="cupcake" /><b>Placement</b><small>{title(place[0])}</small></Link>}
           </div>
         </div>
         <div className="barfront" aria-hidden="true" />
