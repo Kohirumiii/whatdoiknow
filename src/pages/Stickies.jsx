@@ -27,7 +27,7 @@ export function pageLabel(page) {
 const subjectIn = page => page.startsWith("/ders/") ? page.split("/")[2] : page.startsWith("/test/") ? findQuiz(page.split("/")[2])?.code || "" : "";
 
 /* Tek bir post-it. row yoksa taslaktır: ilk harf yazılınca kaydedilir. */
-export function Sticky({ row, page, focus, onSaved, onGone }) {
+export function Sticky({ row, page, focus, active = true, onSaved, onGone }) {
   const { ins, upd, del } = useData();
   const [text, setText] = useState(row?.body.text || ""), [color, setColor] = useState(row?.body.color || "yellow");
   const [ask, setAsk] = useState(false), [err, setErr] = useState(false);
@@ -49,15 +49,15 @@ export function Sticky({ row, page, focus, onSaved, onGone }) {
   const flushRef = useRef(flush); flushRef.current = flush;
   const touch = () => { dirty.current = true; clearTimeout(timer.current); timer.current = setTimeout(() => flushRef.current(), 500); };
   useEffect(() => () => flushRef.current(), []); /* sayfadan çıkarken kaydet */
-  useEffect(() => { if (focus) box.current?.focus({ preventScroll: true }); }, [focus]);
-  useEffect(() => { const el = box.current; if (el) { el.style.height = "auto"; el.style.height = Math.max(96, el.scrollHeight) + "px"; } }, [text]);
+  useEffect(() => { if (focus && active) box.current?.focus({ preventScroll: true }); }, [focus, active]);
+  useEffect(() => { const el = box.current; if (el) { el.style.height = "auto"; el.style.height = Math.max(96, el.scrollHeight) + "px"; } }, [text, active]);
   const remove = async () => {
     if (text.trim() && !ask) return setAsk(true);
     gone.current = true; clearTimeout(timer.current);
     try { await queue.current; if (id.current) await del("notes", id.current); onGone?.(); } catch (e) { console.error(e); gone.current = false; setErr(true); }
   };
   return (
-    <div className={"sticky s-" + color}>
+    <div className={"sticky s-" + color} hidden={!active}>
       <textarea ref={box} value={text} maxLength={2000} placeholder="Write a note…" aria-label="Post-it"
         onChange={e => { setText(e.target.value); setAsk(false); touch(); }} onBlur={() => flushRef.current()} />
       <div className="stools">
@@ -69,30 +69,39 @@ export function Sticky({ row, page, focus, onSaved, onGone }) {
   );
 }
 
-/* Sayfanın köşesindeki kâğıt + açılan notlar */
+/* Sayfanın köşesindeki kâğıt. Açılınca tek bir not destesi: üstte bir not durur, oklarla ötekilere geçilir. */
 export function StickyTab() {
   const { pathname } = useLocation(), page = pageOf(pathname);
   return <Tab key={page} page={page} />;
 }
 function Tab({ page }) {
   const { uid, tables } = useData();
-  const [open, setOpen] = useState(false), [drafts, setDrafts] = useState([]);
+  const [open, setOpen] = useState(false), [drafts, setDrafts] = useState([]), [at, setAt] = useState(0), box = useRef(null);
   const rows = tables.notes.filter(n => isSticky(n) && n.body.page === page && n.created_by === uid);
-  const known = new Set(drafts.map(d => d.id).filter(Boolean)), list = rows.filter(r => !known.has(r.id));
-  const n = rows.length;
-  const add = () => setDrafts(d => [...d, { key: Date.now() + "-" + d.length, id: null }]);
-  const toggle = () => { if (!open && !n && !drafts.length) add(); setOpen(o => !o); };
-  useEffect(() => { if (!open) return; const f = e => e.key === "Escape" && setOpen(false); window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, [open]);
+  const known = new Set(drafts.map(d => d.id).filter(Boolean));
+  const all = [...rows.filter(r => !known.has(r.id)).map(row => ({ key: row.id, row })), ...drafts.map(d => ({ key: d.key, draft: d }))];
+  const n = rows.length, i = Math.min(at, all.length - 1);
+  const add = () => { setAt(all.length); setDrafts(d => [...d, { key: "d" + Date.now(), id: null }]); };
+  const close = () => { setOpen(false); setDrafts([]); }; /* kapanınca kaydedilenler tablodan okunur */
+  const toggle = () => { if (open) return close(); setOpen(true); if (n) setAt(n - 1); else add(); };
+  useEffect(() => {
+    if (!open) return;
+    const esc = e => e.key === "Escape" && close(), out = e => { if (!box.current?.contains(e.target)) close(); };
+    document.addEventListener("keydown", esc); document.addEventListener("pointerdown", out);
+    return () => { document.removeEventListener("keydown", esc); document.removeEventListener("pointerdown", out); };
+  }, [open]);
   return (
-    <div className={"stickies" + (open ? " open" : "")} lang="en">
-      {open && <div className="stack" role="dialog" aria-label="Post-its on this page">
-        {list.map(r => <Sticky key={r.id} row={r} page={page} />)}
-        {drafts.map((d, i) => <Sticky key={d.key} page={page} focus={i === drafts.length - 1}
-          onSaved={id => setDrafts(ds => ds.map(x => x.key === d.key ? { ...x, id } : x))}
-          onGone={() => setDrafts(ds => ds.filter(x => x.key !== d.key))} />)}
-        <button className="sadd" onClick={add}>+ new post-it</button>
+    <div className={"stickies" + (open ? " open" : "")} lang="en" ref={box}>
+      {open && all.length > 0 && <div className={"pad" + (all.length > 1 ? " more" : "")} role="dialog" aria-label="Post-its on this page">
+        {all.map((x, k) => <Sticky key={x.key} row={x.row} page={page} active={k === i} focus={!!x.draft}
+          onSaved={id => setDrafts(ds => ds.map(d => d.key === x.key ? { ...d, id } : d))}
+          onGone={() => { setDrafts(ds => ds.filter(d => d.key !== x.key)); setAt(Math.max(0, i - 1)); if (all.length === 1) close(); }} />)}
       </div>}
-      <button className="stab-note" onClick={toggle} aria-expanded={open} aria-label={open ? "Close post-its" : n ? `Open ${n} post-its` : "Add a post-it"} title="Post-its for this page">{open ? "✕" : n || "+"}</button>
+      <div className="padbar">
+        {open && all.length > 1 && <><button onClick={() => setAt((i - 1 + all.length) % all.length)} aria-label="Previous post-it">‹</button><span>{i + 1}/{all.length}</span><button onClick={() => setAt((i + 1) % all.length)} aria-label="Next post-it">›</button></>}
+        {open && <button onClick={add} aria-label="New post-it" title="New post-it">+</button>}
+        <button className="stab-note" onClick={toggle} aria-expanded={open} aria-label={open ? "Close post-its" : n ? `Open ${n} post-its` : "Add a post-it"} title="Post-its for this page">{open ? "✕" : n || "+"}</button>
+      </div>
     </div>
   );
 }
