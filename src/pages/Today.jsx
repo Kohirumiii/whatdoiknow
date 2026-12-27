@@ -8,6 +8,8 @@ import { metaOf } from "../lib/subjectMeta.js";
 import { useSceneFit } from "../lib/fit.js";
 import { Receipt } from "./Receipt.jsx";
 import { MenuBoard } from "./Subjects.jsx";
+import { Drips } from "./Drips.jsx";
+import { Signpost } from "./Signpost.jsx";
 import { Bean, Cup } from "./icons.jsx";
 
 /* Bugün yeni kazanılan çekirdekler fincana düşsün (son bakıştan beri). */
@@ -42,6 +44,7 @@ export default function Today() {
       {status === "err" && <p className="msg">Could not load your data. Check your connection and refresh.{errText && <><br /><small>Error: {errText}</small></>}</p>}
 
       <div className="barscene" ref={scene} lang="en">
+        <Drips />
         <div className="wall" data-part>
           <aside className="wallL">
             <Link to="/ben" className="nametag" aria-label={`${me?.name || "Guest"}, barista. Open profile`}>
@@ -53,6 +56,7 @@ export default function Today() {
             <div className="pinned"><span className="pin" aria-hidden="true" /><Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} max={4} /></div>
           </aside>
           <MenuBoard chalk />
+          <Signpost />
         </div>
 
         <div className="countertop" data-part>

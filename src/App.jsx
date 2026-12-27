@@ -34,7 +34,7 @@ export default function App() {
   useViewTransitions();
   if (session === undefined) return <div className="center"><p className="hint">Yükleniyor…</p></div>;
   return (
-    <div className={"shell" + (inSubject ? " insubj" : "")}>
+    <div className={"shell" + (inSubject ? " insubj" : "") + (loc.pathname === "/" ? " home" : "")}>
       {!inSubject && <header className="top">
         <NavLink to="/" className="brand"><Bean size={24} /> What do I know?</NavLink>
         <nav className="nav" aria-label="Sections" lang="en">

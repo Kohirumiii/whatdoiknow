@@ -2,7 +2,7 @@
    hem genişliğine hem yüksekliğine göre topluca büyür ya da küçülür. 1000px altında kapalı (telefon düzeni). */
 import { useLayoutEffect } from "react";
 
-const DESIGN_W = 1240, SIDE = 32, MIN = 0.72, MAX = 3;
+const DESIGN_W = 1400, SIDE = 32, MIN = 0.72, MAX = 3;
 
 export function useSceneFit(ref) {
   useLayoutEffect(() => {
@@ -14,7 +14,7 @@ export function useSceneFit(ref) {
       /* Doğal yükseklik: parçaların toplamı, o anki büyütmeden arındırılmış */
       const parts = [...el.querySelectorAll("[data-part]")];
       const now = parts[0].getBoundingClientRect().width / DESIGN_W || 1;
-      const natural = parts.reduce((n, p) => n + p.getBoundingClientRect().height / now, 0) + 24 + 16 + 56; /* üst boşluk + ara + barın önü */
+      const natural = parts.reduce((n, p) => n + p.getBoundingClientRect().height / now, 0) + 52 + 16 + 56; /* üst boşluk (köpük) + ara + barın önü */
       const z = Math.min(MAX, Math.max(MIN, Math.min(W / (DESIGN_W + SIDE * 2), H / natural)));
       el.style.zoom = z.toFixed(4);
       el.style.minHeight = Math.floor(H / z) + "px";
