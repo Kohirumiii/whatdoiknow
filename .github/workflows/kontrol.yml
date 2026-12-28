@@ -1,0 +1,43 @@
+# Yayından önce otomatik kontrol.
+# Değişiklik önce "kontrol" dalına gönderilir. Kontrol geçerse "main" dalına kendiliğinden aktarılır ve site yayınlanır.
+# Geçmezse main değişmez, site eski hâliyle kalır. Neyin takıldığı bu işin kaydında, ekran görüntüleri "ekranlar" ekinde.
+name: Yayından önce kontrol
+on:
+  push:
+    branches: [kontrol]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kontrol
+  cancel-in-progress: true
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm i --no-save playwright@1.66.1 axe-core@4.14.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+        env:
+          VITE_LOCAL: "1"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar
+          path: check-shots
+          retention-days: 7
+      - name: Kontrol geçti, yayınla
+        run: |
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
