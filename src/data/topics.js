@@ -265,20 +265,6 @@ export const TOPICS = {
   ],
 };
 
-export const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-
-/* Bir seviye testi denemesinden konu konu sonuç çıkarır. wrong / asked: "seviye-x:3" gibi soru kimlikleri. */
-export function topicReport(pid, wrong, asked) {
-  const ts = TOPICS[pid]; if (!ts) return null;
-  const W = new Set(wrong || []), A = asked && asked.length ? new Set(asked) : null;
-  return ts.map(t => {
-    const ids = t.qs.map(k => pid + ":" + k).filter(id => !A || A.has(id));
-    const ok = ids.filter(id => !W.has(id)).length, n = ids.length;
-    const status = !n ? "na" : ok === n ? "good" : ok / n >= 0.5 ? "some" : "weak";
-    return { ...t, ok, n, status };
-  });
-}
-
 /* Her konu için seçilmiş videolar (v) ve okuma linkleri (a): makaleler ve ücretsiz açık kitaplar.
    Sıra TOPICS'teki konu sırasıyla aynı. Linkler 2026-12-11'de web aramasıyla bulundu. */
 const Y = id => "https://www.youtube.com/watch?v=" + id;

@@ -28,6 +28,12 @@ if (hasMoved()) { /* eski adres: ilerleme varsa sor, yoksa doğrudan yeni adrese
   </StrictMode>
 );
 
+/* Site açıkken yeni sürüm yayınlanırsa eski parçalar bulunamaz: bir kez yenile. */
+window.addEventListener("vite:preloadError", e => {
+  try { if (Date.now() - (+sessionStorage.getItem("wdik-reload") || 0) < 60000) return; sessionStorage.setItem("wdik-reload", Date.now()); } catch { return; }
+  e.preventDefault(); location.reload();
+});
+
 /* Telefona kurulum (PWA): sadece yayındaki sitede. */
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js").catch(e => console.warn("sw", e)));

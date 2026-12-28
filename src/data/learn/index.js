@@ -19,4 +19,3 @@ import LA from "./LA.js";
 import TR from "./TR.js";
 import OS from "./OS.js";
 export const LEARN = { ...MU, ...FZ, ...ZH, ...EN, ...IF, ...JA, ...MA, ...BI, ...JE, ...FI, ...TA, ...IK, ...IN, ...LA, ...TR, ...OS };
-export const lessonOf = (pid, n) => LEARN[pid]?.[n] || null;

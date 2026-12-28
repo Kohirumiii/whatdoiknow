@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "vite build --outDir check-dist --emptyOutDir && node tools/check.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.1",

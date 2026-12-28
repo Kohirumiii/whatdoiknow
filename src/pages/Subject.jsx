@@ -3,14 +3,12 @@
 import { Link, NavLink, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { DeckList } from "./Cards.jsx";
-import { decksFor } from "../data/cards.js";
 import { subjectOf, lastPlacement, placeName, placeNameEn } from "../lib/quiz.js";
 import { QuizCard, Feed, TopicMap } from "./parts.jsx";
 import { subjectColor } from "../lib/beans.js";
 import { metaOf } from "../lib/subjectMeta.js";
-import { TOPICS } from "../data/topics.js";
+import { TOPICS, lessonOf, decksFor } from "../lib/content.js";
 import { topicDone } from "../lib/learn.js";
-import { lessonOf } from "../data/learn/index.js";
 import Lesson, { Path } from "./Lesson.jsx";
 import { Drink } from "./icons.jsx";
 import ThemeButton from "./ThemeButton.jsx";

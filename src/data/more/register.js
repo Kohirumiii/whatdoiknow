@@ -1,4 +1,4 @@
-/* Yeni dersleri sitenin eski veri biçimine çevirip listelere ekler. lib/quiz.js bunu en başta yükler. */
+/* Yeni dersleri sitenin eski veri biçimine çevirip listelere ekler. tools/content-plugin.js bunu en başta yükler. */
 import { PLACEMENT } from "../placement.js";
 import { TOPICS } from "../topics.js";
 import { LEARN } from "../learn/index.js";

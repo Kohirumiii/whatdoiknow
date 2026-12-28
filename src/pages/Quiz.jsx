@@ -225,8 +225,8 @@ function Sheet({ st, onRow }) {
         {st.items.map((it, k) => {
           const p = st.picks[k];
           return (
-            <button key={k} className={"row" + (k === st.i && st.view === "quiz" ? " cur" : "")} disabled={!onRow || (p === null && k !== st.i)} onClick={() => onRow?.(k)} aria-label={"Soru " + (k + 1)}>
-              <span className="n">{k + 1}</span>
+            <button key={k} className={"row" + (k === st.i && st.view === "quiz" ? " cur" : "")} disabled={!onRow || (p === null && k !== st.i)} onClick={() => onRow?.(k)} title={"Soru " + (k + 1)}>
+              <span className="n"><span className="sr">Soru </span>{k + 1}</span>
               {[0, 1, 2, 3].map(j => {
                 if (j >= it.opts.length) return <span key={j} />;
                 let c = "dot";

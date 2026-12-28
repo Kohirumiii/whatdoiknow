@@ -6,8 +6,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { subjectOf, makeItem, PASS, shuffle, findQuiz } from "../lib/quiz.js";
 import { subjectColor } from "../lib/beans.js";
-import { TOPICS } from "../data/topics.js";
-import { lessonOf } from "../data/learn/index.js";
+import { TOPICS, lessonOf } from "../lib/content.js";
 import { topicKey, topicDone } from "../lib/learn.js";
 import { Links } from "./parts.jsx";
 

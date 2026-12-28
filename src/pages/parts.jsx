@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
-import { topicReport, ytSearch, TOPICS } from "../data/topics.js";
+import { topicReport, ytSearch, TOPICS } from "../lib/content.js";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean } from "./icons.jsx";
 

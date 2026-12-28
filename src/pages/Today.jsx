@@ -14,7 +14,7 @@ import { Pastry } from "./Pastry.jsx";
 import { Machine, Register } from "./BarArt.jsx";
 import { Bean, Drink } from "./icons.jsx";
 import { useMenuPicks } from "../lib/menuPick.js";
-import { TOPICS } from "../data/topics.js";
+import { TOPICS } from "../lib/content.js";
 import { topicDone } from "../lib/learn.js";
 
 /* Bugün yeni kazanılan çekirdekler fincana düşsün (son bakıştan beri). */
@@ -89,7 +89,7 @@ export default function Today() {
         <Drips />
         <div className="wall" data-part>
           <aside className="wallL">
-            <Link to="/ben" className="nametag" aria-label={`${me?.name || "Guest"}, barista. Open profile`}>
+            <Link to="/ben" className="nametag" title="Open profile">
               <span className="ntop">BARISTA</span>
               <h1>{me?.name || "Guest"}</h1>
               <span className="nrole">{rankOf(total).name}</span>
@@ -102,9 +102,9 @@ export default function Today() {
         </div>
 
         <div className="countertop" data-part>
-          <Link to="/ben" className="register" aria-label={`Register: ${total} beans, ${days}-day streak`}>
+          <Link to="/ben" className="register" title="Open profile">
             <Register />
-            <span className="rscreen"><b>{total} <Bean size={14} /></b><small>{days}-day streak</small></span>
+            <span className="rscreen"><b>{total} <Bean size={14} /><span className="sr"> beans</span></b><small>{days}-day streak</small></span>
           </Link>
 
           <div className="nuwrap">

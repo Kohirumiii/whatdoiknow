@@ -7,15 +7,15 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Barlow Yedek",system-ui,sans-serif;overflow-x:clip}
 .ar,[lang=ota]{font-family:"Noto Naskh Arabic",Barlow,serif}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Barlow Condensed Yedek",Barlow,"Barlow Yedek",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-height:112px;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--blue);transform:translateY(-2px)}
-.code{grid-row:span 3;width:64px;height:64px;border-radius:50%;border:2.5px solid var(--sc,var(--blue));color:var(--sc,var(--blue));display:grid;place-items:center;font:700 26px/1 "Barlow Condensed",sans-serif}
+.code{grid-row:span 3;width:64px;height:64px;border-radius:50%;border:2.5px solid var(--sc,var(--blue));color:var(--sc,var(--blue));display:grid;place-items:center;font:700 26px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .card.locked{opacity:.6;cursor:not-allowed}
 .card.locked:hover{border-color:var(--line);transform:none}
 .lock{display:inline-block;margin-top:4px;font-weight:600;color:var(--soft)}
@@ -32,13 +32,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:
 .solid{background:var(--blue);color:var(--bg);border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-weight:600}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
 @media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}}
-.qno{font:700 18px/1 "Barlow Condensed",sans-serif;color:var(--blue)}
+.qno{font:700 18px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;color:var(--blue)}
 .q{font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.3;margin:10px 0 22px;text-wrap:pretty}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;min-height:58px;font-size:18px}
 .opt:hover:not(:disabled){border-color:var(--blue);background:var(--tint)}
 .opt:disabled{cursor:default}
-.opt .b{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font:700 16px/1 "Barlow Condensed",sans-serif;color:var(--blue)}
+.opt .b{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font:700 16px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;color:var(--blue)}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
 .opt.ok .b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
@@ -57,21 +57,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:
 .next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
 .keys{color:var(--soft);font-size:14px}
 .sheet{border:2px solid var(--blue);border-radius:14px;overflow:hidden;background:var(--bg)}
-.sheet header{background:var(--blue);color:var(--bg);padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.sheet header{background:var(--blue);color:var(--bg);padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;font:700 20px/1.1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .sheet header span{font-size:16px}
 .rows{padding:6px 0;max-height:min(70vh,640px);overflow-y:auto}
 .row{display:grid;grid-template-columns:40px repeat(4,1fr);align-items:center;padding:5px 12px;width:100%;background:none;border:0;border-bottom:1px dashed var(--line)}
 .row:last-child{border-bottom:0}
 .row.cur{background:var(--hl)}
-.row .n{font:700 18px/1 "Barlow Condensed",sans-serif;text-align:left;color:var(--blue)}
-.dot{justify-self:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;font:600 12px/1 "Barlow Condensed",sans-serif;color:var(--blue)}
+.row .n{font:700 18px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;text-align:left;color:var(--blue)}
+.dot{justify-self:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;font:600 12px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;color:var(--blue)}
 .dot.pick{background:var(--pen);border-color:var(--pen);color:transparent}
 .dot.pick.okd{box-shadow:0 0 0 3px var(--ok)}
 .dot.pick.badd{box-shadow:0 0 0 3px var(--bad)}
 .dot.ring{border:3px solid var(--ok);color:var(--ok)}
 .dot.x{opacity:.35}
 .tally{display:flex;justify-content:space-between;padding:10px 14px;border-top:2px solid var(--blue);font-size:15px}
-.tally b{font:700 20px/1 "Barlow Condensed",sans-serif}
+.tally b{font:700 20px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
 @media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
 .score{background:var(--tint);border-radius:16px;padding:28px;text-align:center}
@@ -117,13 +117,13 @@ a.solid{color:var(--bg);display:inline-grid;place-items:center}
 a.ghost{display:inline-grid;place-items:center}
 /* ---------- kabuk: üst bant, gezinme (telefonda altta) ---------- */
 .top{position:sticky;top:0;z-index:10;background:var(--band);color:#fff;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px)}
-.brand{font:700 26px/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.brand{font:700 26px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:4px;margin-left:auto}
 .navi{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;opacity:.85;min-height:44px}
 .navi:hover{opacity:1;background:rgb(255 255 255/.12)}
 .navi.active{opacity:1;background:rgb(255 255 255/.2)}
 .navi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);border:2px solid #fff;color:#fff;display:grid;place-items:center;font:700 20px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);border:2px solid #fff;color:#fff;display:grid;place-items:center;font:700 20px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;text-decoration:none}
 main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 56px}
 @media(max-width:760px){
   .nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--bg);border-top:1.5px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:10}
@@ -144,7 +144,7 @@ main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 56px}
 .person h3{font-size:28px;margin-bottom:10px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .nums div{display:grid}
-.nums b{font:700 34px/1 "Barlow Condensed",sans-serif}
+.nums b{font:700 34px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .nums span{font-size:13px;color:var(--soft)}
 .done{margin:12px 0 0;font-weight:600}
 .done.y{color:var(--ok)}
@@ -193,7 +193,7 @@ input:focus-visible{outline:3px solid var(--hl);border-color:var(--blue)}
 .mission h2{font-size:clamp(28px,4vw,38px);margin:4px 0 6px;text-wrap:balance}
 .mission p{margin:0}
 .mission .next{margin-top:14px}
-.eyebrow{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.eyebrow{font:700 15px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .cup{flex:none;display:block}
 .steam path{fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round;animation:steam 2.4s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:.4s}.steam path:nth-child(3){animation-delay:.8s}
@@ -201,14 +201,14 @@ input:focus-visible{outline:3px solid var(--hl);border-color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.steam path{animation:none}}
 .person h3{font-size:26px;margin-bottom:4px}
 .pline{margin:0;font-size:15px;color:var(--soft)}
-.pline b{color:var(--ink);font:700 19px/1 "Barlow Condensed",sans-serif}
+.pline b{color:var(--ink);font:700 19px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .person .done{margin-top:4px;font-size:15px}
-.rank{font:600 14px/1 Barlow,sans-serif;color:var(--blue);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:3px 10px;vertical-align:4px;white-space:nowrap}
+.rank{font:600 14px/1 Barlow,"Barlow Yedek",sans-serif;color:var(--blue);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:3px 10px;vertical-align:4px;white-space:nowrap}
 .earn{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:var(--blue);justify-self:end}
 .earned{display:flex;justify-content:center;align-items:center;gap:6px;font-weight:600;color:var(--blue);margin:-8px 0 16px!important}
 .beanbox{background:var(--tint);border-radius:16px;padding:18px 20px;margin-top:16px}
 .beanbox .big{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.beanbox .big b{font:700 44px/1 "Barlow Condensed",sans-serif}
+.beanbox .big b{font:700 44px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .beanbox .track{background:var(--bg)}
 .navi em{font-style:normal;font-size:11px;font-weight:600;background:rgb(255 255 255/.18);border-radius:999px;padding:1px 7px}
 .navi.soonnav{opacity:.6}
@@ -221,7 +221,7 @@ input:focus-visible{outline:3px solid var(--hl);border-color:var(--blue)}
 .wallets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:20px}
 .walletc{display:grid;gap:4px;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px 16px}
 .walletc span{font-size:14px;color:var(--soft)}
-.walletc b{display:flex;align-items:center;gap:6px;font:700 34px/1 "Barlow Condensed",sans-serif}
+.walletc b{display:flex;align-items:center;gap:6px;font:700 34px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .walletc small{color:var(--soft)}
 .walletc.joint{--c:var(--crema);background:var(--tint)}
 .walletc.joint .track{background:var(--bg);margin-top:4px}
@@ -235,7 +235,7 @@ table.goals td,table.goals th{padding:10px 8px}
 table.goals .c{text-align:center;width:6.5em}
 table.goals .na{color:var(--soft)}
 .auto{color:var(--soft);font-size:13px}
-.tick{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font:700 20px/1 Barlow,sans-serif;color:var(--bg);padding:0}
+.tick{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font:700 20px/1 Barlow,"Barlow Yedek",sans-serif;color:var(--bg);padding:0}
 .tick.on{background:var(--ok);border-color:var(--ok)}
 button.tick{min-width:44px;min-height:44px;width:44px;height:44px}
 button.tick:hover:not(:disabled){border-color:var(--ok)}
@@ -259,7 +259,7 @@ select.chip{font:inherit;font-weight:600;color:inherit;background:var(--bg)}
 .card.note .code{font-size:20px}
 .noteview{margin-top:-8px}
 .notebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.ntitle{flex:1;min-width:min(100%,220px);font:700 28px/1.1 "Barlow Condensed",sans-serif;border-color:transparent;background:transparent;padding:6px 8px}
+.ntitle{flex:1;min-width:min(100%,220px);font:700 28px/1.1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;border-color:transparent;background:transparent;padding:6px 8px}
 .ntitle:hover,.ntitle:focus{border-color:var(--line);background:var(--bg)}
 .notebar select{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 .tog{display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-weight:500;font-size:15px}
@@ -307,7 +307,7 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 /* ---------- PDF ---------- */
 .tb.dot2 span,.tb.hl2 span{display:block;width:20px;height:20px;border-radius:50%}
 .tb.hl2 span{width:24px;height:12px;border-radius:3px;opacity:.7}
-.zl{font:600 14px/1 Barlow,sans-serif;min-width:3.4em;text-align:center}
+.zl{font:600 14px/1 Barlow,"Barlow Yedek",sans-serif;min-width:3.4em;text-align:center}
 .pdfv .toolbar .saved{margin:0 0 0 auto;font-size:14px}
 .pages{display:grid;gap:18px;justify-items:center;overflow-x:auto;padding-bottom:20px}
 .pg{position:relative;background:#fff;box-shadow:0 2px 10px rgb(43 29 20/.18);border-radius:4px;max-width:none}
@@ -315,7 +315,7 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .inkc{touch-action:pan-y pinch-zoom}
 .inkc.pen,.inkc.hl,.inkc.erase{touch-action:none;cursor:crosshair}
 .inkc.erase{cursor:cell}
-.pno{position:absolute;right:8px;bottom:6px;font:600 12px/1 Barlow,sans-serif;color:#7a6555;background:rgb(255 255 255/.8);padding:2px 6px;border-radius:6px}
+.pno{position:absolute;right:8px;bottom:6px;font:600 12px/1 Barlow,"Barlow Yedek",sans-serif;color:#7a6555;background:rgb(255 255 255/.8);padding:2px 6px;border-radius:6px}
 /* ---------- haftanın yarışı ---------- */
 .race{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--tint)}
 .race.compact{padding:14px 18px}
@@ -326,7 +326,7 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 .lane .who small{color:var(--soft);font-weight:400}
 .bar2{height:16px;border-radius:8px;background:var(--bg);overflow:hidden;display:block}
 .bar2 span{display:block;height:100%;background:var(--c);border-radius:8px;transition:width .4s}
-.lane b{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end;font:700 20px/1 "Barlow Condensed",sans-serif}
+.lane b{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end;font:700 20px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .confirm{display:inline-flex;gap:4px}
 .ghost.sm{min-height:34px;padding:4px 10px;font-size:14px}
 .hero+.race{margin-top:20px}
@@ -529,7 +529,7 @@ a.rt:hover{color:var(--blue);text-decoration:underline}
 @media(max-width:760px){.navi .avatar{width:24px;height:24px}.top .themebtn{margin-left:auto}}
 
 /* ---- sayfa geçişleri ---- */
-html.novt .pgwrap{animation:rise .35s ease both}
+html.novt .pgwrap{animation:rise .35s ease backwards} /* "both" olursa sabit sekmeler ekrana değil sayfaya yapışır */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 ::view-transition-old(root){animation:.22s ease both vt-out}
 ::view-transition-new(root){animation:.32s ease both vt-in}
@@ -577,7 +577,7 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .drawer summary:focus-visible{outline:3px solid var(--hl);outline-offset:-3px}
 .di{font-size:28px;line-height:1;width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center;flex:none}
 .dt{display:grid;flex:1}
-.dt b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.dt b{font:700 22px/1.1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .dt small{color:var(--soft);font-size:14px}
 .chev{transition:transform .25s;color:var(--soft);font-size:18px}
 .drawer[open] .chev{transform:rotate(180deg)}
@@ -592,8 +592,8 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .receipt li{display:flex;gap:8px}
 .receipt li.on{color:var(--soft);text-decoration:line-through}
 .receipt .rtot{display:flex;justify-content:space-between;margin:12px 0 0;padding-top:8px;border-top:2px dashed var(--line);font-weight:700}
-.receipt .rlink{display:block;margin-top:10px;font-family:Barlow,sans-serif;font-weight:600}
-.stamp{position:absolute;right:14px;top:38%;padding:4px 12px;border:3px solid var(--ok);color:var(--ok);border-radius:8px;font:700 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;transform:rotate(-14deg);animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.receipt .rlink{display:block;margin-top:10px;font-family:Barlow,"Barlow Yedek",sans-serif;font-weight:600}
+.stamp{position:absolute;right:14px;top:38%;padding:4px 12px;border:3px solid var(--ok);color:var(--ok);border-radius:8px;font:700 26px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;letter-spacing:.06em;transform:rotate(-14deg);animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both;background:color-mix(in srgb,var(--paper) 70%,transparent)}
 @keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -673,7 +673,7 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .mtitle span{font-size:.55em;color:var(--soft)}
 .msub{text-align:center;margin:2px 0 14px;color:var(--soft);font-size:15px}
 .msecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:6px 40px;align-items:start}
-.msec h3{display:flex;align-items:center;gap:10px;font:700 15px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:14px 0 4px}
+.msec h3{display:flex;align-items:center;gap:10px;font:700 15px/1 Barlow,"Barlow Yedek",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:14px 0 4px}
 .msec h3::before,.msec h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .msec ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .msec li{animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}
@@ -683,13 +683,13 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .mitem .drink{flex:none;color:var(--sc);transform-origin:50% 90%}
 .mitem:hover .drink{animation:wiggle .7s ease}
 .mname{display:grid;flex:0 1 auto;line-height:1.25}
-.mname b{font:700 23px/1.1 "Barlow Condensed",sans-serif}
+.mname b{font:700 23px/1.1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
 .mname small{color:var(--soft);font-size:14px}
 .mname i{color:var(--sc);font-style:normal;font-weight:600}
 .mname .mlv{color:var(--sc);font-weight:600;font-size:13px}
 .leader{flex:1 1 16px;align-self:center;border-bottom:2.5px dotted var(--line);margin-top:10px;min-width:12px}
 .price{display:grid;justify-items:end;line-height:1}
-.price b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--sc)}
+.price b{font:700 24px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;color:var(--sc)}
 .price small{color:var(--soft);font-size:12px}
 .drink .steam path{stroke-width:2.5}
 .dhint{margin:0 0 12px}
@@ -755,7 +755,7 @@ html.novt .pgwrap{animation:rise .35s ease both}
 .lchead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:var(--soft);font-size:14px;font-weight:600}
 .lbrand{font:700 32px/1 var(--hand);color:var(--sc)}
 .stamps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.slot{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;border:2.5px dashed color-mix(in srgb,var(--sc) 40%,var(--line));color:var(--soft);font:700 22px/1 "Barlow Condensed",sans-serif;transition:transform .2s,background .2s}
+.slot{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;border:2.5px dashed color-mix(in srgb,var(--sc) 40%,var(--line));color:var(--soft);font:700 22px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;transition:transform .2s,background .2s}
 .slot:hover{transform:scale(1.07);background:color-mix(in srgb,var(--sc) 8%,transparent)}
 .slot.cur{border-style:solid;border-color:var(--sc);color:var(--sc);animation:pulse 1.6s ease-in-out infinite}
 .slot.on{border:3px solid var(--sc);color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,var(--paper))}
@@ -875,7 +875,7 @@ main:has(.barscene){max-width:none;padding:0}
 /* barista isimliği */
 .nametag{position:relative;display:grid;justify-items:center;gap:2px;padding:0 12px 12px;border-radius:12px;overflow:hidden;background:#f7efe1;color:#3b2618;text-decoration:none;text-align:center;box-shadow:0 6px 14px rgb(0 0 0/.4);transform:rotate(-1.5deg);transition:transform .2s}
 .nametag:hover{transform:rotate(0)}
-.nametag .ntop{justify-self:stretch;margin:0 -12px 6px;padding:7px 0 6px;background:#5a1c2b;color:#f0d9a6;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em}
+.nametag .ntop{justify-self:stretch;margin:0 -12px 6px;padding:7px 0 6px;background:#5a1c2b;color:#f0d9a6;font:700 15px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;letter-spacing:.2em}
 .nametag h1{font:700 44px/1 var(--hand);max-width:100%;overflow-wrap:anywhere;text-shadow:none}
 .nametag .nrole{font-size:13px;font-weight:600;color:#7a5a40}
 
@@ -1186,7 +1186,7 @@ a.receipt:hover .radd{color:var(--ink)}
 
 /* ===== Menü sayfası: kutucuklar ===== */
 .pickbar{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:14px 0 12px;padding:10px 16px;border:1.5px solid var(--brass);border-radius:12px;background:var(--paper)}
-.pickbar b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--blue)}
+.pickbar b{font:700 24px/1 "Barlow Condensed","Barlow Condensed Yedek",sans-serif;color:var(--blue)}
 .pickbar small{color:var(--soft);flex:1;min-width:180px}
 .menuboard:not(.chalkmenu) .msecs{gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .menuboard:not(.chalkmenu) .msec{margin-bottom:14px}
@@ -1222,7 +1222,7 @@ a.receipt:hover .radd{color:var(--ink)}
 .sdot.s-yellow{--n:#ffe27a}
 .sdot{width:20px;height:20px;padding:0;border-radius:50%;border:2px solid rgb(58 43 18/.35);background:var(--n);cursor:pointer}
 .sdot.on{border-color:#3a2b12}
-.sdel{margin-left:auto;min-width:32px;height:32px;border:0;background:none;color:inherit;font:700 17px/1 Barlow,sans-serif;cursor:pointer}
+.sdel{margin-left:auto;min-width:32px;height:32px;border:0;background:none;color:inherit;font:700 17px/1 Barlow,"Barlow Yedek",sans-serif;cursor:pointer}
 @media(max-width:760px){.stickies{bottom:calc(80px + env(safe-area-inset-bottom));right:12px}.shell.insubj .stickies{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(min-width:2200px){.stickies{zoom:1.4}}
 .cork{display:grid;gap:22px;margin-top:18px;padding:22px;border:12px solid var(--wine);border-radius:10px;background:radial-gradient(circle at 20% 30%,rgb(0 0 0/.12) 0 1.500px,transparent 2px) 0 0/19px 17px,radial-gradient(circle at 70% 60%,rgb(255 255 255/.12) 0 1.500px,transparent 2px) 0 0/23px 21px,#b98a5a;color-scheme:light}
@@ -1284,3 +1284,57 @@ a.receipt:hover .radd{color:var(--ink)}
 .padbar .stab-note{margin-left:8px}
 .stickies.open .padbar{padding-left:8px;border-radius:12px;background:rgb(30 18 14/.8)}
 @media(hover:none){.pad .stools{opacity:.8}}
+
+/* ===== Okunurluk düzeltmeleri (tools/check.mjs bunları her yayından önce ölçer) ===== */
+/* Telefonda ders sekmeleri: kutu zemini yok, yazı bordo şeridin üstünde açık renk */
+@media(max-width:760px){
+  .ssite .stab:not(.active){background:none;color:#ecd9c8}
+  .stab,.navi{font-size:12px}
+}
+/* Ders metni: satır başına yaklaşık 70 karakter */
+.lesson{max-width:640px}
+.lbody,.sumlist{font-size:20px;line-height:1.6}
+.lintro{font-size:20px}
+@media(max-width:760px){.lbody,.sumlist{font-size:17.5px}.lintro{font-size:18px}}
+/* Dar telefon (320–400 px): ana sayfa ekrana sığar, menüde sayı adın altına iner */
+@media(max-width:560px){
+  .nuwrap,.nextup{min-width:0}
+  .nuwrap{flex:1 1 100%}
+  .nucard{min-width:0}
+}
+@media(max-width:400px){
+  .chalkmenu .mitem{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 6px;align-content:center}
+  .chalkmenu .mitem .dimg{grid-row:1/span 2}
+  .chalkmenu .mname{align-self:end}
+  .chalkmenu .price{grid-column:2;justify-self:start;align-self:start;text-align:left}
+  .chalkmenu .mitem:not(:has(.price:not(.none))) .mname{grid-row:1/span 2;align-self:center}
+}
+@media(max-width:360px){.nucup{flex:0 0 118px}.nucup .dimg{width:118px!important;height:auto!important}.nustar{right:0}}
+/* Telefonda ders başlığı hep tek sıra: yazı tipi geç gelince sayfa zıplamasın */
+@media(max-width:560px){.sbanner{flex-wrap:nowrap;gap:12px}.sbanner>div:last-of-type{flex:1;min-width:0}.sbanner .sbig{flex:none}}
+/* Dar menüde uzun ders adı sayının üstüne binmesin */
+.mname{min-width:0}.mname b{overflow-wrap:break-word}
+@media(max-width:400px){
+  .menuboard:not(.chalkmenu){border-width:8px;padding-inline:8px}
+  .menuboard:not(.chalkmenu) .mitem{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+  .menuboard:not(.chalkmenu) .mitem .dimg{grid-row:1/span 2}
+  .menuboard:not(.chalkmenu) .price{grid-column:2;justify-self:start;text-align:left;display:flex;align-items:baseline;gap:5px}
+}
+/* Ana sayfanın küçük yazıları: sahne dizüstünde küçülünce de okunsun (0,72 × 16 ≈ 11,5 px) */
+@media(min-width:1001px){
+  .nametag .ntop{font-size:17px}
+  .nametag .nrole,.wallL .msg,.pinned .receipt{font-size:16px}
+  .pinned .receipt{padding-inline:12px;letter-spacing:-.03em}
+  .barscene .ptag small,:root[data-theme=light] .barscene .ptag small,.nustop,.barscene .spname small{font-size:16px}
+  .nutopic{font-size:16px;line-height:1.2}
+  .register .rscreen small{font:600 15.3px/1 Barlow,"Barlow Yedek",sans-serif;letter-spacing:-.02em}
+  .barscene .ptag small,:root[data-theme=light] .barscene .ptag small{line-height:1.3}
+  .register .rscreen{gap:1px}
+}
+@media(max-width:1000px){.barscene .ptag small,:root[data-theme=light] .barscene .ptag small,.nuopt small,.register .rscreen small{font-size:12px}}
+/* Açık temada küçük etiketlerin kontrastı */
+:root[data-theme=light] .tag{color:#5f4637}
+:root[data-theme=light] .tag.free{color:#24592f}
+/* Barlow inene kadar aynı ölçüde bir yedek yazı görünür; yazı tipi gelince sayfa kaymaz */
+@font-face{font-family:"Barlow Yedek";src:local("Arial"),local("Liberation Sans");size-adjust:95.4%;ascent-override:104.8%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Yedek";src:local("Arial Bold"),local("Liberation Sans Bold");size-adjust:75.6%;ascent-override:132.3%;descent-override:26.5%;line-gap-override:0%}

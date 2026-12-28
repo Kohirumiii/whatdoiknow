@@ -6,7 +6,7 @@ import { useData } from "../state.jsx";
 import { isSticky } from "../lib/menuPick.js";
 import { findQuiz, subjectOf } from "../lib/quiz.js";
 import { metaOf } from "../lib/subjectMeta.js";
-import { TOPICS } from "../data/topics.js";
+import { TOPICS } from "../lib/content.js";
 
 export const COLORS = ["yellow", "pink", "mint", "blue"];
 const NAMES = { "/": "Counter", "/dersler": "Menu", "/hedefler": "Goals", "/notlar": "Post-its", "/ben": "Me", "/kartlar": "Flashcards" };

@@ -1,9 +1,5 @@
-import "../data/more/register.js"; /* yeni dersler: SUBJECTS kurulmadan önce eklenir */
-import { QT } from "../data/qt.js";
-import { BI } from "../data/bi/index.js";
 /* Test kuralları: karıştırma, kilit (%70), seviye testi (%60 / seviye). */
-import { QUIZZES } from "../data/quizzes.js";
-import { PLACEMENT } from "../data/placement.js";
+import { QUIZZES, PLACEMENT, QT, BI } from "./content.js";
 export { QUIZZES, PLACEMENT };
 
 export const PASS = 0.7;

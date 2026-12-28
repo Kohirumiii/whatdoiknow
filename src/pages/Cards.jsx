@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
-import { DECKS, deckOf } from "../data/cards.js";
+import { DECKS, deckOf } from "../lib/content.js";
 import { cardState, deckStats, pickSession, CARD_KIND } from "../lib/cards.js";
 import { subjectOf } from "../lib/quiz.js";
 import { subjectColor } from "../lib/beans.js";

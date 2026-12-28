@@ -3,7 +3,7 @@
    Bilmiyorum → bugün tekrar. Biliyorum → 1, 3, 7, 30 gün sonra; sonra 60 günde bir.
    İlk görüşte "biliyorum" → 3 gün sonra. Vaktinden önce görmek sırayı ilerletmez. */
 import { dayKey } from "./quiz.js";
-import { DECKS, deckOf } from "../data/cards.js";
+import { DECKS, deckOf } from "./content.js";
 
 const GAPS = [1, 3, 7, 30, 60];
 const addDays = (day, n) => { const d = new Date(day + "T12:00:00"); d.setDate(d.getDate() + n); return dayKey(d); };

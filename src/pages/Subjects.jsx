@@ -4,7 +4,7 @@ import { SUBJECTS, subjectOf, lastPlacement, placeNameEn, dayKey } from "../lib/
 import { subjectColor } from "../lib/beans.js";
 import { metaOf, MENU } from "../lib/subjectMeta.js";
 import { lastOpened } from "../lib/vt.js";
-import { TOPICS } from "../data/topics.js";
+import { TOPICS } from "../lib/content.js";
 import { topicDone } from "../lib/learn.js";
 import { MAX_PICKS, useMenuPicks } from "../lib/menuPick.js";
 import { Drink } from "./icons.jsx";
