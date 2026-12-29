@@ -1,22 +1,25 @@
 import { Link } from "react-router-dom";
-import { PASS, lvName, placeName, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
+import { PASS, lvNameEn, placeNameEn, bestOf, lastPlacement, lockedBy, subjectOf, findQuiz } from "../lib/quiz.js";
 import { topicReport, ytSearch, TOPICS } from "../lib/content.js";
+import { metaOf } from "../lib/subjectMeta.js";
 import { beansOf, subjectColor } from "../lib/beans.js";
+import { attemptName } from "../lib/names.js";
+import { Art } from "./BarArt.jsx";
 import { Bean } from "./icons.jsx";
 
 export function QuizCard({ z, attempts, uid, showSubject = true }) {
   const isPlace = !!z.start;
   const lock = lockedBy(attempts, uid, z);
   const b = isPlace ? lastPlacement(attempts, uid, z.id) : bestOf(attempts, uid, z.id);
-  const name = subjectOf(z.code)?.name || z.subject;
+  const name = metaOf(z.code).en || subjectOf(z.code)?.name || z.subject;
   const body = <>
     <span className="code">{z.code}</span>
-    <h3>{showSubject ? name : isPlace ? "Seviye testi" : z.lesson}</h3>
+    <h3>{showSubject ? name : isPlace ? "Placement test" : z.lesson}</h3>
     <small>
-      {isPlace ? <>{showSubject && "Seviye testi · "}{z.qs.length} soru · kolaydan zora</>
-        : <>{showSubject && z.lesson + ": "}{z.title}<span className="lvl">{lvName(z.level || 1, z.code)}</span> · {z.qs.length} soru</>}
-      {lock ? <><br /><span className="lock">Kilitli: önce {lock.lesson} testinden en az %{Math.round(PASS * 100)} al</span></>
-        : b && <><br /><span className="best">{isPlace ? `Son sonucun: ${placeName(b.level, z.code)}` : `En iyi puanın: ${b.score}/${b.total}`}</span></>}
+      {isPlace ? <>{showSubject && "Placement test · "}{z.qs.length} questions · easy to hard</>
+        : <>{showSubject && z.lesson + ": "}<span lang="tr">{z.title}</span><span className="lvl">{lvNameEn(z.level || 1, z.code)}</span> · {z.qs.length} questions</>}
+      {lock ? <><br /><span className="lock">Locked: first get {Math.round(PASS * 100)}% on {lock.lesson}</span></>
+        : b && <><br /><span className="best">{isPlace ? `Last result: ${placeNameEn(b.level, z.code)}` : `Best score: ${b.score}/${b.total}`}</span></>}
     </small>
   </>;
   const style = { "--sc": subjectColor(z.code) };
@@ -25,15 +28,15 @@ export function QuizCard({ z, attempts, uid, showSubject = true }) {
 }
 
 export function Feed({ items, profileOf, uid, attempts }) {
-  if (!items.length) return <p className="hint">Henüz bir şey yok. İlk testi çözünce burada görünür.</p>;
+  if (!items.length) return <Empty img="notebook" title="No attempts yet">Finish a test and your scores show up here.</Empty>;
   return (
     <ul className="feed">
       {items.map(r => {
-        const p = profileOf(r.user_id);
+        const p = profileOf(r.user_id), nm = attemptName(r);
         return (
           <li key={r.id}>
-            <b style={{ color: p?.color || "var(--blue)" }}>{r.user_id === uid ? "Sen" : p?.name || "?"}</b>
-            <span>{r.subject}{r.part && r.kind !== "review" ? " (yanlışlar)" : ""}{r.kind === "placement" ? `: ${placeName(r.level, findQuiz(r.quiz)?.code)}` : ""}</span>
+            <b className="fwho" style={{ "--c": p?.color || "var(--blue)" }}>{r.user_id === uid ? "You" : p?.name || "?"}</b>
+            <span>{nm.subject}{nm.what && " · " + nm.what}{nm.topic && <> · <span lang="tr">{nm.topic}</span></>}{r.part && r.kind !== "topic" && r.kind !== "review" ? " (missed ones)" : ""}{r.kind === "placement" ? `: ${placeNameEn(r.level, findQuiz(r.quiz)?.code)}` : ""}</span>
             <span className="num">{r.score}/{r.total}</span>
             <span className="earn">+{beansOf(r, attempts)}<Bean size={15} /></span>
           </li>
@@ -44,7 +47,7 @@ export function Feed({ items, profileOf, uid, attempts }) {
 }
 
 /* Seviye testinin konu haritası: ne biliyorsun, neyi çalışmalısın, nereden başlamalısın. */
-const ST = { good: ["✓", "Biliyorsun"], some: ["◐", "Kısmen biliyorsun"], weak: ["✗", "Çalışman gerekiyor"] };
+const ST = { good: ["✓", "You know this"], some: ["◐", "Partly there"], weak: ["✗", "Needs work"] };
 /* Bir konunun kaynakları: her biri ikonlu, başlıklı, türü yazan sade bir satır. */
 export function Links({ t, attempts, uid }) {
   const z = t.quiz && findQuiz(t.quiz), lock = z && lockedBy(attempts, uid, z);
@@ -52,9 +55,9 @@ export function Links({ t, attempts, uid }) {
   const links = (t.links || []).filter(l => !t.read || l.url !== t.read.url);
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
   return <ul className="rl">
-    {z && !lock && <Row to={"/test/" + z.id} icon="📝" title={z.lesson} kind="Sitedeki test" />}
-    {vids.map(v => <Row key={v.url} href={v.url} icon="▶" title={v.t} kind={v.search ? "YouTube araması" : "Video · YouTube"} />)}
-    {links.map(l => <Row key={l.url} href={l.url} icon="🔗" title={l.t.replace(/^[^:]{2,30}:\s*/, "")} kind={"Makale · " + (l.t.match(/^([^:]{2,30}):/)?.[1] || host(l.url))} />)}
+    {z && !lock && <Row to={"/test/" + z.id} icon="📝" title={z.lesson} kind="Test on this site" />}
+    {vids.map(v => <Row key={v.url} href={v.url} icon="▶" title={v.t} kind={v.search ? "YouTube search" : "Video · YouTube"} />)}
+    {links.map(l => <Row key={l.url} href={l.url} icon="🔗" title={l.t.replace(/^[^:]{2,30}:\s*/, "")} kind={"Article · " + (l.t.match(/^([^:]{2,30}):/)?.[1] || host(l.url))} />)}
     {t.read && <Read r={t.read} />}
   </ul>;
 }
@@ -67,11 +70,11 @@ function Row({ to, href, icon, title, kind, tag, children }) {
    buy = satın alınacak kitap. own = kitap sende var. */
 const FREE_PDF = /openstax\.org|opentextbc\.ca/;
 function Read({ r }) {
-  if (r.url) return <Row href={r.url} icon="📖" title={r.t} kind="Okuma" tag={<em className="tag free">{FREE_PDF.test(r.url) ? "ücretsiz · PDF var" : "ücretsiz"}</em>} />;
-  if (r.own) return <Row icon="📖" title={r.t} kind="Okuma" tag={<em className="tag">kitabın sende</em>}><span /></Row>;
-  if (r.buy) return <Row icon="📖" title={r.t} kind="Okuma" tag={<em className="tag buy">satın alınacak</em>}>
+  if (r.url) return <Row href={r.url} icon="📖" title={r.t} kind="Reading" tag={<em className="tag free">{FREE_PDF.test(r.url) ? "free · has PDF" : "free"}</em>} />;
+  if (r.own) return <Row icon="📖" title={r.t} kind="Reading" tag={<em className="tag">you own it</em>}><span /></Row>;
+  if (r.buy) return <Row icon="📖" title={r.t} kind="Reading" tag={<em className="tag buy">to buy</em>}>
     <span /></Row>;
-  return <Row icon="💡" title={r.t} kind="Öneri"><span /></Row>;
+  return <Row icon="💡" title={r.t} kind="Tip"><span /></Row>;
 }
 export function TopicMap({ pid, wrong, asked, attempts, uid }) {
   const rep = topicReport(pid, wrong, asked);
@@ -79,12 +82,12 @@ export function TopicMap({ pid, wrong, asked, attempts, uid }) {
   const list = rep.filter(t => t.status !== "na"), start = list.find(t => t.status !== "good");
   return (
     <div className="tmap">
-      {start ? <div className="tstart"><span className="eyebrow">Buradan başla</span><h3>{start.name}</h3><Links t={start} attempts={attempts} uid={uid} /></div>
-        : <div className="tstart"><span className="eyebrow">Harika</span><h3>Bu testteki bütün konuları biliyorsun.</h3><p className="hint">Ders testleriyle daha ileri konulara geçebilirsin.</p></div>}
+      {start ? <div className="tstart"><span className="eyebrow">Start here</span><h3 lang="tr">{start.name}</h3><Links t={start} attempts={attempts} uid={uid} /></div>
+        : <div className="tstart"><span className="eyebrow">Great</span><h3>You know every topic in this test.</h3><p className="hint">Move on with the topic tests.</p></div>}
       <ul className="tlist">
         {list.map(t => <li key={t.name} className={"t-" + t.status}>
           <span className="tic" aria-hidden="true">{ST[t.status][0]}</span>
-          <div><b>{t.name}</b> <small>{ST[t.status][1]}</small>{t.status !== "good" && t !== start && <Links t={t} attempts={attempts} uid={uid} />}</div>
+          <div><b lang="tr">{t.name}</b> <small>{ST[t.status][1]}</small>{t.status !== "good" && t !== start && <Links t={t} attempts={attempts} uid={uid} />}</div>
         </li>)}
       </ul>
     </div>
@@ -107,4 +110,9 @@ export function Drawer({ id, icon, title, badge, children, open = false, classNa
       <div className="dbody">{children}</div>
     </details>
   );
+}
+
+/* Boş liste: ne olduğunu ve ne yapılacağını söyler. */
+export function Empty({ img, title, children, action }) {
+  return <div className="empty"><Art n={img} lazy /><div><b>{title}</b><p>{children}</p>{action}</div></div>;
 }

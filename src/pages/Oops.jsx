@@ -10,10 +10,10 @@ class Oops extends Component {
   render() {
     if (!this.state.err) return this.props.children;
     return <section className="center"><div>
-      <h2>Bu sayfa açılırken bir sorun çıktı</h2>
-      <p className="hint">İlerlemen güvende. Sayfayı yenile ya da başka bir bölüme geç.</p>
+      <h1>This page did not open</h1>
+      <p className="hint">Your progress is safe. Refresh the page or open another section.</p>
       <p className="hint"><small>{String(this.state.err?.message || this.state.err).slice(0, 200)}</small></p>
-      <button className="solid" onClick={() => location.reload()}>Sayfayı yenile</button>
+      <button className="solid" onClick={() => location.reload()}>Refresh the page</button>
     </div></section>;
   }
 }

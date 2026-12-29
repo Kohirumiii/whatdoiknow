@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Drink } from "./icons.jsx";
 
-export const BG_STYLES = [["duvar", "Kafe duvarı"], ["kafe", "Gece kafesi"], ["cizim", "İçecek çizimleri"], ["tezgah", "Kafe tezgâhı"], ["kraft", "Kraft kâğıt"], ["pastel", "Pastel katmanlar"], ["dalga", "Ortada dalga"], ["duz", "Düz"]];
+export const BG_STYLES = [["duvar", "Plain wall"], ["kafe", "Night café"], ["cizim", "Drink drawings"], ["tezgah", "Counter"], ["kraft", "Kraft paper"], ["pastel", "Pastel layers"], ["dalga", "Wave"], ["duz", "Flat colour"]];
 const KEY = "wdik-bg";
 export const getBg = () => { try { return localStorage.getItem(KEY) || "duvar"; } catch { return "duvar"; } };
 export const setBg = v => { try { localStorage.setItem(KEY, v); } catch {} window.dispatchEvent(new Event("wdik-bg")); };

@@ -13,7 +13,7 @@ export function Bean({ size = 18, className = "" }) {
 export function Cup({ fill = 0, size = 120 }) {
   const f = Math.max(0, Math.min(1, fill)), top = 30, bottom = 92, y = bottom - (bottom - top) * f;
   return (
-    <svg className="cup" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`Fincan %${Math.round(f * 100)} dolu`}>
+    <svg className="cup" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`Cup ${Math.round(f * 100)}% full`}>
       <defs><clipPath id="cupIn"><path d="M22 30h64l-6 56a8 8 0 0 1-8 7H36a8 8 0 0 1-8-7z" /></clipPath></defs>
       {f >= 1 && <g className="steam"><path d="M42 22c-4-5 4-8 0-14" /><path d="M56 22c-4-5 4-8 0-14" /><path d="M70 22c-4-5 4-8 0-14" /></g>}
       <path d="M22 30h64l-6 56a8 8 0 0 1-8 7H36a8 8 0 0 1-8-7z" fill="var(--tint)" />
@@ -47,7 +47,7 @@ export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice, img
   if (img) {
     const f = Math.max(0, Math.min(1, fill));
     /* Alttaki kat soluk (boş bardak), üstteki renkli kat aşağıdan yukarı doldukça görünür. */
-    return <span className="dimg" style={{ height: size * 1.25, width: size * 1.25 * 0.72 }} role="img" aria-label={`%${Math.round(f * 100)} dolu`}>
+    return <span className="dimg" style={{ height: size * 1.25, width: size * 1.25 * 0.72 }} role="img" aria-label={`${Math.round(f * 100)}% full`}>
       <img className="dg" src={img} alt="" draggable="false" />
       <img className="df" src={img} alt="" draggable="false" style={{ clipPath: `inset(${(1 - f) * 100}% 0 0 0)` }} />
     </span>;
@@ -55,7 +55,7 @@ export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice, img
   const id = useId().replace(/:/g, ""), S = SHAPES[kind] || SHAPES.cup, f = Math.max(0, Math.min(1, fill));
   const y = S.bot - (S.bot - S.top - 3) * f, full = S.top + 3;
   return (
-    <svg className={"drink k-" + kind} width={size} height={size * 72 / 64} viewBox="0 0 64 72" role="img" aria-label={`%${Math.round(f * 100)} dolu`}>
+    <svg className={"drink k-" + kind} width={size} height={size * 72 / 64} viewBox="0 0 64 72" role="img" aria-label={`${Math.round(f * 100)}% full`}>
       <defs><clipPath id={id}><path d={S.body} /></clipPath></defs>
       {kind === "cup" || kind === "small" ? f >= 1 && <g className="steam"><path d="M28 20c-3-4 3-6 0-10" /><path d="M36 20c-3-4 3-6 0-10" /></g> : null}
       <path d={S.body} fill="var(--paper)" />
@@ -82,3 +82,17 @@ export function Drink({ kind = "cup", liq, foam, fill = 0, size = 56, spice, img
     </svg>
   );
 }
+
+/* Menülerdeki ikonlar: tek çizgi kalınlığı, tek renk (emoji her cihazda başka göründüğü için). */
+const LINES = {
+  home: <><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8 3c-1 1.200 1 1.800 0 3M12 3c-1 1.200 1 1.800 0 3" /></>,
+  menu: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
+  goals: <><path d="M5 3h14v18l-2.300-1.600L14.300 21 12 19.400 9.700 21l-2.400-1.600L5 21z" /><path d="M8.500 11l2.300 2.300 4.700-4.800" /></>,
+  notes: <><path d="M4 4h16v10l-6 6H4z" /><path d="M20 14h-6v6" /></>,
+  topics: <><rect x="3" y="5" width="18" height="14" rx="2.500" /><circle cx="8" cy="12" r="2" /><circle cx="15.500" cy="12" r="2" /></>,
+  tests: <><path d="M6 3h12v18H6z" /><path d="M9 8l1.300 1.300L12.500 7M9 15l1.300 1.300L12.500 14M14.500 8.500H16M14.500 15.500H16" /></>,
+  cards: <><rect x="3" y="7" width="12" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400" /></>,
+  moon: <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" />,
+};
+export const Icon = ({ n, size = 22 }) => <svg className="ico" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{LINES[n]}</svg>;

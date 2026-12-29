@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { isSticky } from "../lib/menuPick.js";
-import { findQuiz, subjectOf } from "../lib/quiz.js";
+import { findQuiz, mockOf, subjectOf } from "../lib/quiz.js";
 import { metaOf } from "../lib/subjectMeta.js";
 import { TOPICS } from "../lib/content.js";
 
 export const COLORS = ["yellow", "pink", "mint", "blue"];
-const NAMES = { "/": "Counter", "/dersler": "Menu", "/hedefler": "Goals", "/notlar": "Post-its", "/ben": "Me", "/kartlar": "Flashcards" };
+const NAMES = { "/": "Home", "/dersler": "Menu", "/hedefler": "Goals", "/notlar": "Post-its", "/ben": "Me", "/kartlar": "Flashcards" };
 export const pageOf = path => { let p = path; try { p = decodeURIComponent(path); } catch { /* bozuk adres */ } return p.replace(/\/+$/, "") || "/"; };
 /* Sayfanın okunur adı (Post-its sayfasındaki başlıklar için) */
 export function pageLabel(page) {
@@ -20,7 +20,8 @@ export function pageLabel(page) {
     const name = metaOf(b).en || s.name, t = c === "konu" && TOPICS[s.placement?.id]?.[+n];
     return t ? `${name}: ${t.name}` : c === "testler" ? `${name}: tests` : c === "kartlar" ? `${name}: flashcards` : name;
   }
-  if (a === "test") { const z = findQuiz(b); return z ? `${metaOf(z.code).en || z.subject}: ${z.start ? "placement" : z.lesson}` : b === "tekrar" ? "Review" : "Mixed 10"; }
+  if (a === "test" && mockOf(b)) return `${metaOf(mockOf(b).z.code).en}: practice exam`;
+  if (a === "test") { const z = findQuiz(b); return z ? `${metaOf(z.code).en || z.subject}: ${z.start ? "placement test" : z.lesson}` : b === "tekrar" ? "Review" : "Mixed 10"; }
   if (a === "kartlar") return "Flashcards";
   return page;
 }

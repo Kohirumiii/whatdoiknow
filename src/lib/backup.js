@@ -15,7 +15,7 @@ export function exportProgress() {
 
 export async function importProgress(file) {
   const j = JSON.parse(await file.text());
-  if (j?.app !== "whatdoiknow" || typeof j.data !== "object") throw new Error("Bu dosya Study & Coffee ilerleme dosyası değil.");
+  if (j?.app !== "whatdoiknow" || typeof j.data !== "object") throw new Error("This is not a Study & Coffee progress file.");
   const entries = Object.entries(j.data).filter(([k, v]) => k.startsWith(PREFIX) && typeof v === "string");
   for (const [, v] of entries) if (/^[[{]/.test(v)) JSON.parse(v); /* tema gibi ayarlar düz yazıdır */
   /* bozuk dosyayı yazmadan önce yakala */

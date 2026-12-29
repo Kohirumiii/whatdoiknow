@@ -10,8 +10,7 @@ import { Receipt } from "./Receipt.jsx";
 import { ChalkMenu } from "./Subjects.jsx";
 import { Drips } from "./Drips.jsx";
 import { Signpost } from "./Signpost.jsx";
-import { Pastry } from "./Pastry.jsx";
-import { Machine, Register } from "./BarArt.jsx";
+import { Art } from "./BarArt.jsx";
 import { Bean, Drink } from "./icons.jsx";
 import { useMenuPicks } from "../lib/menuPick.js";
 import { TOPICS } from "../lib/content.js";
@@ -95,7 +94,7 @@ export default function Today() {
               <span className="nrole">{rankOf(total).name}</span>
             </Link>
             <div className="pinned"><span className="pin" aria-hidden="true" /><Receipt goals={tables.goals} checks={tables.checks} attempts={attempts} uid={uid} max={4} /></div>
-            {!remote && <p className="msg info">Guest mode: your beans are saved only in this browser.</p>}
+            {!remote && <p className="msg info guest">Guest mode: your beans are saved only in this browser.</p>}
           </aside>
           <ChalkMenu />
           <Signpost />
@@ -103,8 +102,9 @@ export default function Today() {
 
         <div className="countertop" data-part>
           <Link to="/ben" className="register" title="Open profile">
-            <Register />
-            <span className="rscreen"><b>{total} <Bean size={14} /><span className="sr"> beans</span></b><small>{days}-day streak</small></span>
+            <Art n="register" />
+            <span className="rscreen"><b>{total} <Bean size={14} /><span className="sr"> beans</span></b></span>
+            <span className="ptag"><small>{days}-day streak</small></span>
           </Link>
 
           <div className="nuwrap">
@@ -116,7 +116,7 @@ export default function Today() {
             <span className="nucard">
               <small className="nulabel">{next && next.code === main ? "My main drink" : "Next up"}</small>
               <b>{next ? m.en : "Mixed 10"}</b>
-              <span className="nutopic">{next ? next.topic : "Everything on your board is done"}</span>
+              <span className="nutopic" lang={next ? "tr" : undefined}>{next ? next.topic : "Everything on your board is done"}</span>
               {next && <small className="nustop">stop {next.i + 1} of {next.of}</small>}
             </span>
           </Link>
@@ -126,15 +126,15 @@ export default function Today() {
           <div className="pastrycase">
             <span className="pclabel">Quick bites</span>
             <div className="pshelf">
-              <Link to="/kartlar" className="pastry"><Pastry kind="cookie" /><span className="ptag"><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></span></Link>
-              {wrong > 0 && <Link to="/test/tekrar" className="pastry" title="Questions you miss come back after 1, 3 and 7 days"><Pastry kind="croissant" /><span className="ptag"><b>Review</b><small>{wrong} questions</small></span></Link>}
-              <Link to="/test/karisik" className="pastry"><Pastry kind="cake" /><span className="ptag"><b>Mixed 10</b><small>questions</small></span></Link>
-              {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><Pastry kind="cupcake" /><span className="ptag"><b>Placement</b><small>{metaOf(place[0].code).en}</small></span></Link>}
+              <Link to="/kartlar" className="pastry"><Art n="cookie" className="pic" /><span className="ptag"><b>Flashcards</b><small>{cardsDue > 0 ? `${cardsDue} due` : "practice"}</small></span></Link>
+              {wrong > 0 && <Link to="/test/tekrar" className="pastry" title="Questions you miss come back after 1, 3 and 7 days"><Art n="croissant" className="pic" /><span className="ptag"><b>Review</b><small>{wrong} questions</small></span></Link>}
+              <Link to="/test/karisik" className="pastry"><Art n="cake" className="pic" /><span className="ptag"><b>Mixed 10</b><small>questions</small></span></Link>
+              {place[0] && <Link to={"/test/" + place[0].id} className="pastry"><Art n="cupcake" className="pic" /><span className="ptag"><b>Placement</b><small>{metaOf(place[0].code).en}</small></span></Link>}
             </div>
             <span className="glass" aria-hidden="true" />
           </div>
 
-          <Machine />
+          <span className="machine"><Art n="machine" /></span>
         </div>
         <div className="barfront" data-part aria-hidden="true"><i className="slab" /><i className="edge" /><i className="panel" /></div>
       </div>

@@ -1,6 +1,6 @@
 import { NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { findQuiz } from "./lib/quiz.js";
-import { Bean } from "./pages/icons.jsx";
+import { Bean, Icon } from "./pages/icons.jsx";
 import ThemeButton from "./pages/ThemeButton.jsx";
 import { useData } from "./state.jsx";
 import Login from "./pages/Login.jsx";
@@ -8,6 +8,7 @@ import Oops from "./pages/Oops.jsx";
 import Today from "./pages/Today.jsx";
 import Subjects from "./pages/Subjects.jsx";
 import { StickyTab } from "./pages/Stickies.jsx";
+import { useRouteChange } from "./lib/route.js";
 import { lazy, Suspense, useEffect } from "react";
 import { loadContent } from "./lib/content.js";
 import { lazyPage } from "./lib/lazyPage.jsx";
@@ -23,33 +24,34 @@ const Notes = lazyPage(() => import("./pages/Notes.jsx"));
 const PAGES = [Subject, Quiz, Cards, Me, Goals, Notes];
 const Note = lazy(() => import("./pages/Note.jsx"));
 const Resource = lazy(() => import("./pages/Resource.jsx"));
-const wait = el => <Suspense fallback={<p className="hint">Yükleniyor…</p>}>{el}</Suspense>;
+const wait = el => <Suspense fallback={<p className="hint">Loading…</p>}>{el}</Suspense>;
 
-/* Kafenin bölümleri: Tezgâh (ana sayfa), Menü (dersler), Hedefler (sipariş fişi), Post-itler, Ben. */
+/* Kafenin bölümleri. Etiketler bilinen kelimeler: Home, Menu, Goals, Post-its, Me. */
 const NAV = [
-  ["/", "Counter", "☕"],
-  ["/dersler", "Menu", "📋"],
-  ["/hedefler", "Goals", "🧾"],
-  ["/notlar", "Post-its", "📌"],
+  ["/", "Home", "home"],
+  ["/dersler", "Menu", "menu"],
+  ["/hedefler", "Goals", "goals"],
+  ["/notlar", "Post-its", "notes"],
 ];
 
 export default function App() {
   const { session, me, guest, remote } = useData();
   const loc = useLocation(), inSubject = loc.pathname.startsWith("/ders/");
   useViewTransitions();
+  useRouteChange();
   useEffect(() => {
     const t = setTimeout(() => PAGES.forEach(p => p.preload().catch(() => {})), 1200);
     return () => clearTimeout(t);
   }, []);
-  if (session === undefined) return <div className="center"><p className="hint">Yükleniyor…</p></div>;
+  if (session === undefined) return <div className="center"><p className="hint">Loading…</p></div>;
   return (
     <div className={"shell" + (inSubject ? " insubj" : "") + (loc.pathname === "/" ? " home" : "")}>
       {!inSubject && <header className="top">
         <NavLink to="/" className="brand"><Bean size={24} /> Study &amp; Coffee</NavLink>
-        <nav className="nav" aria-label="Sections" lang="en">
+        <nav className="nav" aria-label="Sections">
           {NAV.map(([to, label, ic]) => (
             <NavLink key={to} to={to} end={to === "/"} className="navi">
-              <span className="ni" aria-hidden="true">{ic}</span><span>{label}</span>
+              <span className="ni"><Icon n={ic} /></span><span>{label}</span>
             </NavLink>
           ))}
           <NavLink to="/ben" className="navi">

@@ -2,7 +2,7 @@
 import { dayKey } from "./quiz.js";
 import { DAILY_GOAL, beansOn } from "./beans.js";
 
-export const FINCAN = { id: "fincan", title: `Fincanı doldur (${DAILY_GOAL} çekirdek)`, who: "both", auto: true };
+export const FINCAN = { id: "fincan", title: `Fill your cup (${DAILY_GOAL} beans)`, who: "both", auto: true };
 
 export const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return dayKey(d); };
 export const today = () => daysAgo(0);

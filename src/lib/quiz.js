@@ -12,6 +12,7 @@ const ownLevels = code => code && PLACEMENT.find(p => p.code === code);
 export const lvName = (n, code) => ownLevels(code)?.lvNames?.[n] || LV[n] || "Seviye " + n;
 /* Seviye adının İngilizcesi (menü ve ders sayfası başlığı için). */
 const PN_EN = { "Başlangıç": "Beginner", "Orta": "Intermediate", "İleri": "Advanced", "İleri+": "Advanced+" };
+export const lvNameEn = (n, code) => { const t = lvName(n, code); return PN_EN[t] || t.replace(/^Seviye /, "Level "); };
 export const placeNameEn = (n, code) => { const t = placeName(n, code); return PN_EN[t] || t.replace(/ tamam$/, " complete"); };
 export const placeName = (n, code) => { const o = ownLevels(code)?.placeNames; return o ? o[n] || o[0] : PN[n] || "Başlangıç"; };
 

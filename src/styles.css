@@ -1360,3 +1360,124 @@ a.receipt:hover .radd{color:var(--ink)}
 .official{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;color:var(--soft)}
 .official a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;font-weight:600}
 .official a:hover{border-color:var(--sc)}
+
+/* ===== Tasarım rehberine göre rötuşlar (2026-12-29) ===== */
+/* sayfa değişince odak başlığa gider: fareyle gezerken çerçeve görünmez, klavyede görünür */
+h1:focus{outline:none}h1:focus-visible{outline:3px solid var(--hl);outline-offset:6px;border-radius:6px}
+:root{--focus:light-dark(#7a1f38,#ffd889)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+.barscene a:focus-visible,.barscene button:focus-visible,.top a:focus-visible,.top button:focus-visible,.sbar a:focus-visible,.sbar button:focus-visible,.nav a:focus-visible,.stabs a:focus-visible{outline-color:#ffd889!important}
+.bar h1{font-size:clamp(28px,4vw,40px)}
+.center h1{font-size:clamp(28px,4vw,40px)}
+.ico{display:block;flex:none}
+.themebtn .ico{width:21px;height:21px}
+.themebtn{width:44px;height:44px;color:#fff}
+.brand{min-height:44px}
+.crumb{display:inline-flex;align-items:center;min-height:36px}
+input:not([type=checkbox]):not([type=file]),select,textarea:not(.sticky textarea){border-color:color-mix(in srgb,var(--soft) 85%,transparent)}
+.srfile{position:absolute;opacity:0;width:1px;height:1px}.filebtn:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+
+/* listeler sırayla gecikmeli belirmesin: sayfa bir anda hazır olsun */
+.msec li,.tile{animation-delay:0s!important}
+
+/* duvar çizgisiz: yalnız içeceğin renginde hafif bir ışık */
+.backdrop.backdrop.bg-duvar{background:radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,var(--liq) 14%,transparent),transparent 75%),#170f0c!important}
+:root[data-theme=light] .backdrop.backdrop.bg-duvar{background:radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,var(--liq) 16%,transparent),transparent 75%),#f6ecdd!important}
+:root[data-theme=dark] .sec,:root[data-theme=dark] .hero h1{text-shadow:none}
+.ssite .hint:not(.sstats){background:none}
+
+/* konu okurken: süs yok */
+.ssite.reading .sbody{padding-top:8px}
+.ssite.reading .lhead{border-left:0;padding-left:0}
+@media(min-width:761px){.ssite.reading .stabs{margin-top:16px}}
+
+/* ana sayfa: misafir notu */
+.wallL .msg.guest{background:#fbf3e2;color:#4a3327;font-size:16px;line-height:1.3}
+
+/* ders sayfası: geniş ekranda kart solda, konular sağda */
+@media(min-width:1000px){.loyal{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}.loyal .lcard{margin:6px 0 0}}
+
+/* hedefler: fiş ve liste yan yana */
+.goalday{display:grid;gap:8px 36px;margin-top:18px}
+.goalday .receipt{width:100%;margin:6px auto 10px}
+@media(min-width:900px){.goalday{grid-template-columns:340px minmax(0,1fr);align-items:start}.goalday .sec{margin-top:0}}
+.weekbeans{margin:0 0 8px}
+
+/* profil: solda çekirdekler ve fincanlar, sağda ayarlar */
+.megrid{display:grid;gap:8px 56px;margin-top:18px}
+@media(min-width:1000px){.megrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.mesets>.sec{margin-top:0}}
+.me .megrid>div{max-width:640px}
+.beanbox summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
+.beanbox summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;line-height:1}
+.beanbox details[open] summary::before{content:"−"}
+.beanbox details .hint{margin:0}
+.mesets h3{margin-top:26px}.mesets .hint{margin-top:6px}
+
+/* boş liste */
+.empty{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:18px;padding:22px 24px;border:1.5px dashed var(--line);border-radius:16px}
+.empty img{width:170px;height:130px;object-fit:contain}
+.empty>div{flex:1;min-width:min(100%,220px);max-width:520px}
+.empty b{font:700 24px/1.15 "Barlow Condensed","Barlow Condensed Yedek",sans-serif}
+.empty p{margin:4px 0 0;color:var(--soft)}
+
+.decks .dd,.opt small.ot,.stamps+.lfoot{font-size:14px}
+.decks .track{background:color-mix(in srgb,var(--soft) 28%,transparent);height:8px}
+.opt.dim{opacity:.7}
+
+/* dokunmatik ekranda klavye ipucu gereksiz */
+@media(hover:none) and (pointer:coarse){.keys{display:none}}
+
+/* telefon: post-it kâğıdı üst şeritte durur, düğmelerin üstünü kapatmaz */
+@media(max-width:760px){
+  .stickies,.shell.insubj .stickies{top:7px;bottom:auto;right:calc(max(4vw,16px) + 54px);flex-direction:column-reverse;gap:14px}
+  .stickies.open{right:12px}
+  .sbar .avatar{display:none}
+  .stab-note{width:42px;height:42px}
+  main{padding-bottom:100px}
+}
+.me{max-width:none}
+.ssite .grid>.official{background:none}
+.toplist a.nextup{justify-content:flex-start;align-items:center}
+.bar{flex-wrap:nowrap}.bar>div:first-child{flex:1}.bar>.ghost{flex:none}
+h1:focus-visible{width:fit-content;max-width:100%;outline-offset:3px}
+.fwho::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px var(--soft)}
+.card.locked{opacity:1;border-style:dashed}
+.card.locked h3,.card.locked .code{color:var(--soft)}.card.locked .code{border-color:var(--line)}
+@media(max-width:760px){.sbrand{flex:1;min-width:0;margin-right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* boyalı eşyalar: hepsi aynı ışıkta, tezgâha değdiği yerde ince koyu gölge */
+.art{height:auto;user-select:none}
+.register,.machine{position:relative;display:block;flex:none}
+.register{width:186px}.machine{width:226px}
+.register>.art,.machine>.art{width:100%;position:relative;filter:saturate(.88) brightness(.94)}
+.register::before,.machine::before{content:"";position:absolute;left:1%;right:4%;bottom:-5px;height:13px;border-radius:50%;background:#000;opacity:.5;filter:blur(3px)}
+.register::before{right:12%}
+.register .rscreen{left:21%;top:7.5%;width:48%;height:11.5%}
+.register .rscreen b{font-size:18px}
+.register .ptag{position:absolute;left:43%;bottom:7%;transform:translateX(-50%) rotate(-1deg);padding:3px 10px 4px}
+.barscene .pastry .pic{width:112px;height:92px;object-fit:contain;object-position:center bottom}
+.empty .art{width:170px;height:auto}
+@media(max-width:700px){.machine,.register{display:none}}
+
+/* telefon: önce "kaldığın yerden devam et", sonra menü */
+@media(max-width:700px){
+  .barscene{display:flex;flex-direction:column;gap:0}
+  .barscene>.wall,.barscene>.countertop,.barscene .wallL{display:contents}
+  .barscene .nametag{order:1;margin-bottom:12px;padding-bottom:10px}
+  .barscene .wallL .msg{order:5;margin:16px 0 0}
+  .barscene .nuwrap{order:2;flex:none;margin:0 0 26px;position:relative}
+  .barscene .nuwrap::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-12px;height:12px;background:linear-gradient(180deg,#a5694a,#6b3d29);border-bottom:4px solid #c4964f;box-shadow:0 6px 10px rgb(0 0 0/.4)}
+  .barscene .menuboard.chalkmenu{order:3}
+  .barscene .pastrycase{order:6;flex:none;margin-top:34px;z-index:2}
+  .barscene .barfront{order:7}
+  .barscene .nucup .dimg{width:92px!important;height:128px!important}
+}
+@media(max-width:700px){
+  .barscene .nextup{width:100%}.barscene .nucard{flex:1 1 auto}
+  .barscene .nupick .nustar{right:4px}
+  .barscene .pastry{flex:1 1 30%;min-width:0}
+  .barscene .pastry .pic{width:92px;height:78px}
+  .barscene .ptag{padding-inline:8px}.barscene .ptag b{font-size:20px}
+  .pshelf:has(>:nth-child(4)) .pastry{flex-basis:46%}
+}
+.wallL .msg{align-self:start}

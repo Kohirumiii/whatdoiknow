@@ -5,11 +5,13 @@ import { useData } from "../state.jsx";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean, BeanRain } from "./icons.jsx";
 import { TopicMap } from "./parts.jsx";
+import { metaOf } from "../lib/subjectMeta.js";
 import RoadPic from "./RoadPic.jsx";
-import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf, mockOf, mockItems } from "../lib/quiz.js";
+import { NAME_EN } from "../lib/names.js";
+import { QUIZZES, PASS, L, placeNameEn, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf, mockOf, mockItems } from "../lib/quiz.js";
 
-const MIX = { id: "karisik", code: "10", subject: "Karışık test", lesson: "Rastgele 10 soru", title: "" };
-const REVIEW = { id: "tekrar", code: "↺", subject: "Yanlışların tekrarı", lesson: "Bugün tekrar zamanı gelen sorular (1-3-7 gün)", title: "" };
+const MIX = { id: "karisik", code: "10", subject: "Karışık test", en: "Mixed 10", lesson: "10 random questions", title: "" };
+const REVIEW = { id: "tekrar", code: "↺", subject: "Yanlışların tekrarı", en: "Review", lesson: "Questions you missed, back after 1, 3 and 7 days", title: "" };
 
 function build(id, attempts, uid) {
   if (id === "karisik") {
@@ -21,7 +23,7 @@ function build(id, attempts, uid) {
     return items.length ? { z: REVIEW, items } : null;
   }
   const m = mockOf(id);
-  if (m) return { z: { id: m.id, code: m.z.code, subject: m.z.subject, lesson: m.isSample ? "DMV örnek testlerinin konuları" : "DMV deneme sınavı", title: `${m.n} soru, geçmek için ${m.pass} doğru`, pass: m.pass, pid: m.z.id }, items: mockItems(m) };
+  if (m) return { z: { id: m.id, code: m.z.code, subject: m.z.subject, lesson: m.isSample ? "DMV sample topics" : "Practice exam", title: `${m.n} questions, ${m.pass} correct to pass`, pass: m.pass, pid: m.z.id }, items: mockItems(m) };
   const z = findQuiz(id);
   if (!z || lockedBy(attempts, uid, z)) return null;
   return { z, items: z.qs.map((q, k) => makeItem(q, z, k)) };
@@ -121,28 +123,28 @@ export default function Quiz() {
     const n = st.items.length, ok = st.items.filter((it, k) => st.picks[k] === it.a).length;
     const isPlace = !!st.z.start && st.full;
     if (st.full && !isPlace && (st.z.pass ? ok >= st.z.pass : ok / n >= PASS)) setPassedNow(true);
-    setSaveMsg("Puanın kaydediliyor…");
+    setSaveMsg("Saving your score…");
     add({
       quiz: st.z.id, subject: st.z.subject + (st.z.start ? " (seviye testi)" : ""),
       kind: st.z.start ? "placement" : st.z.id === "karisik" || st.z.pass ? "mix" : st.z.id === "tekrar" ? "review" : "lesson",
       level: isPlace ? placementResult(st.items, st.picks).reached : st.z.level || 0,
       score: ok, total: n, wrong: st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi), asked: st.items.map(it => it.qi), part: !st.full || st.z.id === "tekrar",
-    }).then(row => { setSavedId(row.id); setSaveMsg("Puanın kaydedildi."); }, e => { console.error(e); setSaveMsg("Puanın kaydedilemedi. İnternet bağlantını kontrol et."); });
+    }).then(row => { setSavedId(row.id); setSaveMsg("Score saved."); }, e => { console.error(e); setSaveMsg("Your score was not saved. Check your connection."); });
   }, [st, add]);
 
-  if (!ready || !st) return <p className="hint">Yükleniyor…</p>;
+  if (!ready || !st) return <p className="hint">Loading…</p>;
   if (st === "none") {
     const z = findQuiz(id), lock = z && lockedBy(attempts, uid, z);
-    return <div className="soon"><h1>{lock ? "Bu test kilitli" : id === "tekrar" ? "Tekrar edilecek yanlış yok" : "Test bulunamadı"}</h1>
-      <p>{lock ? `Önce ${lock.lesson} testinden en az %${Math.round(PASS * 100)} al.` : id === "tekrar" ? "Yanlış yaptığın bütün soruları sonradan doğru yapmışsın." : "Link yanlış olabilir."}</p>
-      <Link className="solid" to={z ? "/ders/" + encodeURIComponent(z.code) : "/dersler"}>Derse dön</Link></div>;
+    return <div className="soon"><h1>{lock ? "This test is locked" : id === "tekrar" ? "Nothing to review" : "Test not found"}</h1>
+      <p>{lock ? `First get ${Math.round(PASS * 100)}% on ${lock.lesson}.` : id === "tekrar" ? "No missed questions are due today." : "The link may be wrong."}</p>
+      <Link className="solid" to={z ? "/ders/" + encodeURIComponent(z.code) : id === "tekrar" ? "/" : "/dersler"}>{z ? "Back to the subject" : id === "tekrar" ? "Home" : "Open the menu"}</Link></div>;
   }
 
   const back = st.z.code && st.z.id !== "karisik" && st.z.id !== "tekrar" ? "/ders/" + encodeURIComponent(st.z.code) : "/";
   const head = (suffix = "") => (
-    <div className="bar"><div><h2>{st.z.subject}{suffix}</h2><div className="sub">{st.z.start ? "Seviye testi" : st.z.lesson}{st.z.title ? " · " + st.z.title : ""}
-      {st.z.doc && /^https:\/\//.test(st.z.doc) && <> · <a className="doc" href={st.z.doc} target="_blank" rel="noopener noreferrer">{st.z.source ? "Kaynağı aç" : "Dersi aç"}</a></>}{st.z.source && <><br /><small className="srcnote">{st.z.source}</small></>}</div></div>
-      <Link className="ghost" to={back}>Geri dön</Link></div>
+    <div className="bar"><div><h1>{st.z.en || metaOf(st.z.code).en || st.z.subject}{suffix}</h1><div className="sub">{st.z.start ? "Placement test" : st.z.lesson}{st.z.title && !st.z.start ? <> · <span lang={st.z.pass ? undefined : "tr"}>{st.z.title}</span></> : ""}
+      {st.z.doc && /^https:\/\//.test(st.z.doc) && <> · <a className="doc" href={st.z.doc} target="_blank" rel="noopener noreferrer">{st.z.source ? "Open the source" : "Open the lesson"}</a></>}{st.z.source && <><br /><small className="srcnote">{st.z.source}</small></>}</div></div>
+      <Link className="ghost" to={back}>← {back === "/" ? "Home" : "Leave"}</Link></div>
   );
 
   if (st.view === "done") {
@@ -151,25 +153,25 @@ export default function Quiz() {
     const nx = st.full && !st.z.start && findQuiz(st.z.id) ? near(st.z, 1) : null;
     const pass = passedNow;
     const exam = st.full && st.z.pass, left = exam ? ok - st.z.pass : 0;
-    const msg = exam ? (left >= 3 ? "Sınava hazırsın. Aynı sonucu bir kez daha al." : left >= 0 ? `Geçtin ama az farkla: gerçek sınavda ${left + 1} yanlış daha seni düşürürdü. Hedefin ${st.z.pass + 3}.` : `Kaldın: ${-left} doğru daha gerekiyordu. Aşağıda zayıf konulara bak.`) : p >= 80 ? "Harika! Bu dersi iyi anlamışsın." : p >= 50 ? "İyi gidiyor. Yanlışlara bir daha bak." : "Dersi bir kez daha oku, sonra tekrar dene.";
+    const msg = exam ? (left >= 3 ? "You are ready. Get the same result once more." : left >= 0 ? `You passed, but only just: ${left + 1} more wrong and you would have failed. Aim for ${st.z.pass + 3}.` : `Not passed: you needed ${-left} more. See your weak topics below.`) : p >= 80 ? "Great! You know this well." : p >= 50 ? "Going well. Look at the ones you missed." : "Read the lesson once more, then try again.";
     return (
       <>
-        {head(": sonuç")}
+        {head(": result")}
         <p className="saved" role="status">{saveMsg}</p>
         {!isPlace && pass && <BeanRain />}
         <div className="res">
           <div>
             <div className="score">
-              {isPlace ? <><span className="eyebrow">Seviye haritan</span><h3 className="plv">Genel seviyen: {placeName(pr.reached, st.z.code)}</h3></>
-                : <><div className="num">{ok}<small> / {n}</small></div><p><b>%{p}</b> · {msg}</p></>}
-              {savedId !== null && <p className="earned">{(() => { const b = beansOf({ id: savedId }, attempts); return b ? <>+{b} <Bean size={22} /> çekirdek kazandın</> : "Bu soruların çekirdeğini bugün zaten almıştın."; })()}</p>}
+              {isPlace ? <><span className="eyebrow">Your level map</span><h3 className="plv">Your level: {placeNameEn(pr.reached, st.z.code)}</h3></>
+                : <><div className="num">{ok}<small> / {n}</small></div><p><b>{p}%</b> · {msg}</p></>}
+              {savedId !== null && <p className="earned">{(() => { const b = beansOf({ id: savedId }, attempts); return b ? <>+{b} <Bean size={22} /> beans earned</> : "You already got the beans for these questions today."; })()}</p>}
               {isPlace && <TopicMap pid={st.z.id} wrong={st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi)} asked={st.items.map(it => it.qi)} attempts={attempts} uid={uid} />}
               {exam && <TopicMap pid={st.z.pid} wrong={st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi)} asked={st.items.map(it => it.qi)} attempts={attempts} uid={uid} />}
-              {!isPlace && nx && (pass ? <p>Sonraki test açıldı: <b>{nx.lesson}</b></p> : <p>Sonraki test ({nx.lesson}) için en az %{Math.round(PASS * 100)} gerekiyor.</p>)}
+              {!isPlace && nx && (pass ? <p>Next test unlocked: <b>{nx.lesson}</b></p> : <p>The next test ({nx.lesson}) needs at least {Math.round(PASS * 100)}%.</p>)}
               <div className="next">
-                {nx && pass ? <><button className="solid" onClick={() => nav("/test/" + nx.id)}>Sonraki teste geç</button><button className="ghost" onClick={again}>Baştan çöz</button></>
-                  : <button className="solid" onClick={again}>Baştan çöz</button>}
-                {ok < n && <button className="ghost" onClick={onlyWrong}>Sadece yanlışları çöz</button>}
+                {nx && pass ? <><button className="solid" onClick={() => nav("/test/" + nx.id)}>Go to the next test</button><button className="ghost" onClick={again}>Start over</button></>
+                  : <button className="solid" onClick={again}>Start over</button>}
+                {ok < n && <button className="ghost" onClick={onlyWrong}>Only the missed ones</button>}
               </div>
             </div>
             <div style={{ marginTop: 20 }}><Sheet st={st} /></div>
@@ -177,7 +179,7 @@ export default function Quiz() {
           <div className="review">
             {st.items.map((it, k) => { const pk = st.picks[k], good = pk === it.a, dir = it.ar ? "auto" : undefined;
               return <div key={k} className={"rv" + (good ? "" : " bad")}>{it.pic && <RoadPic k={it.pic} size={56} />}<p dir={dir}>{k + 1}. {it.q}{it.qt && <small className="qt">{it.qt}</small>}</p>
-                <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">Senin cevabın: {it.opts[pk]}</span><br /><span className="c">Doğru: {it.opts[it.a]}</span></>}<br />{it.why}{it.we && <small className="qt">{it.we}</small>}</div></div>; })}
+                <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">✗ Your answer: {it.opts[pk]}</span><br /><span className="c">✓ Correct: {it.opts[it.a]}</span></>}<br />{it.why}{it.we && <small className="qt">{it.we}</small>}</div></div>; })}
           </div>
         </div>
       </>
@@ -189,11 +191,11 @@ export default function Quiz() {
   return (
     <>
       {head()}
-      {st.z.pass && <div className="exambar"><span>{(() => { const w = st.items.filter((x, k) => st.picks[k] !== null && st.picks[k] !== x.a).length, lim = n - st.z.pass; return !st.full ? "Yanlışlarını tekrar çözüyorsun." : w > lim ? <><b>{w}</b> yanlış: sınır {lim}. Bitir, zayıf konularını gör.</> : <>Yanlış: <b>{w}</b> / {lim} hakkın</>; })()}</span>
-        <button className="ghost sm" aria-pressed={enOnly} onClick={flipEn}>{enOnly ? "Türkçesini göster" : "Yalnız İngilizce çöz"}</button></div>}
+      {st.z.pass && <div className="exambar"><span>{(() => { const w = st.items.filter((x, k) => st.picks[k] !== null && st.picks[k] !== x.a).length, lim = n - st.z.pass; return !st.full ? "You are redoing the ones you missed." : w > lim ? <><b>{w}</b> wrong, the limit is {lim}. Finish it to see your weak topics.</> : <>Wrong: <b>{w}</b> of {lim} allowed</>; })()}</span>
+        <button className="ghost sm" aria-pressed={enOnly} onClick={flipEn}>{enOnly ? "Show Turkish" : "English only"}</button></div>}
       <div className={"lay" + (st.z.pass && enOnly && p === null ? " enonly" : "")} style={{ "--sc": subjectColor(st.z.code) }}>
         <section aria-live="polite" ref={secRef}>
-          <div className="qno">Soru {st.i + 1} / {n}{st.z.id === "karisik" || st.z.id === "tekrar" ? " · " + it.src : ""}</div>
+          <div className="qno">Question {st.i + 1} / {n}{st.z.id === "karisik" || st.z.id === "tekrar" ? " · " + (NAME_EN.get(it.src) || it.src) : ""}</div>
           {it.pic && <RoadPic k={it.pic} size={150} />}
           <p className="q" dir={dir}><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
           <div className="opts">
@@ -205,17 +207,17 @@ export default function Quiz() {
           </div>
           {p === null ? <>
             <div className="next">
-              <button className="solid" data-confirm disabled={s === null} onClick={answer}>Cevapla</button>
-              <button className="ghost" disabled={!st.undo.length} title="Ctrl+Z" onClick={() => step(true)}>Geri al</button>
-              <button className="ghost" disabled={!st.redo.length} title="Ctrl+Y" onClick={() => step(false)}>Yinele</button>
+              <button className="solid" data-confirm disabled={s === null} onClick={answer}>Answer</button>
+              <button className="ghost" disabled={!st.undo.length} title="Ctrl+Z" onClick={() => step(true)}>Undo</button>
+              <button className="ghost" disabled={!st.redo.length} title="Ctrl+Y" onClick={() => step(false)}>Redo</button>
             </div>
-            <p className="keys">İpucu: A, B, C, D veya 1–4 tuşlarıyla seç, Enter ile cevapla. Ctrl+Z geri alır, Ctrl+Y yineler.</p>
+            <p className="keys">Keys: A, B, C, D or 1–4 to pick, Enter to answer. Ctrl+Z undoes, Ctrl+Y redoes.</p>
           </> : <>
-            <div className={"fb " + (p === it.a ? "ok" : "bad")}><b>{p === it.a ? "Doğru!" : "Yanlış. Doğru cevap: " + L[it.a]}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>
+            <div className={"fb " + (p === it.a ? "ok" : "bad")}><b>{p === it.a ? "✓ Correct!" : "✗ Wrong. The answer is " + L[it.a]}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>
             <div className="next">
-              {last ? <button className="solid" onClick={() => { window.scrollTo?.(0, 0); up(() => ({ view: "done" })); }}>Sonucu gör</button>
-                : <button className="solid" onClick={next}>Sonraki soru</button>}
-              <span className="keys">Enter ile devam</span>
+              {last ? <button className="solid" onClick={() => { window.scrollTo?.(0, 0); up(() => ({ view: "done" })); }}>See result</button>
+                : <button className="solid" onClick={next}>Next question</button>}
+              <span className="keys">Enter to continue</span>
             </div>
           </>}
         </section>
@@ -229,14 +231,14 @@ function Sheet({ st, onRow }) {
   const cnt = st.picks.filter(p => p !== null).length;
   const ok = st.items.filter((it, k) => st.picks[k] === it.a).length;
   return (
-    <aside className="sheet" aria-label="Cevap kâğıdı">
-      <header>Cevap kâğıdı<span>{cnt} / {st.items.length}</span></header>
+    <aside className="sheet" aria-label="Answer sheet">
+      <header>Answer sheet<span>{cnt} / {st.items.length}</span></header>
       <div className="rows">
         {st.items.map((it, k) => {
           const p = st.picks[k];
           return (
-            <button key={k} className={"row" + (k === st.i && st.view === "quiz" ? " cur" : "")} disabled={!onRow || (p === null && k !== st.i)} onClick={() => onRow?.(k)} title={"Soru " + (k + 1)}>
-              <span className="n"><span className="sr">Soru </span>{k + 1}</span>
+            <button key={k} className={"row" + (k === st.i && st.view === "quiz" ? " cur" : "")} disabled={!onRow || (p === null && k !== st.i)} onClick={() => onRow?.(k)} title={"Question " + (k + 1)}>
+              <span className="n"><span className="sr">Question </span>{k + 1}</span>
               {[0, 1, 2, 3].map(j => {
                 if (j >= it.opts.length) return <span key={j} />;
                 let c = "dot";
@@ -247,7 +249,7 @@ function Sheet({ st, onRow }) {
           );
         })}
       </div>
-      <div className="tally"><span>Doğru <b style={{ color: "var(--ok)" }}>{ok}</b></span><span>Yanlış <b style={{ color: "var(--bad)" }}>{cnt - ok}</b></span><span>Boş <b>{st.items.length - cnt}</b></span></div>
+      <div className="tally"><span>Right <b style={{ color: "var(--ok)" }}>{ok}</b></span><span>Wrong <b style={{ color: "var(--bad)" }}>{cnt - ok}</b></span><span>Blank <b>{st.items.length - cnt}</b></span></div>
     </aside>
   );
 }

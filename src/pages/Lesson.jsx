@@ -31,9 +31,9 @@ function Block({ b }) {
   if (b.tip) return <div className="tipbox">💡 <Rich t={b.tip} /></div>;
   if (b.tbl) return <div style={{ overflowX: "auto" }}><table className="ltable"><thead><tr>{b.tbl[0].map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
     <tbody>{b.tbl.slice(1).map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={/[\u0600-\u06FF]/.test(c) ? "ar big" : undefined}><Rich t={c} /></td>)}</tr>)}</tbody></table></div>;
-  if (b.say) return <div className="sayrow"><button className="ghost sm" onClick={() => speak(b.say, b.lang)} aria-label={"Dinle: " + b.say}>🔊</button><span lang={b.lang} className="saytext">{b.say}</span>{b.t && <small> · <Rich t={b.t} /></small>}</div>;
-  if (b.ex) return <div className="worked"><b>Örnek:</b> <Rich t={b.ex} />
-    {open ? <div className="sol"><Rich t={b.a} /></div> : <div><button className="ghost sm" onClick={() => setOpen(true)}>Önce kendin dene, sonra çözümü göster</button></div>}</div>;
+  if (b.say) return <div className="sayrow"><button className="ghost sm" onClick={() => speak(b.say, b.lang)} aria-label={"Listen: " + b.say}>🔊</button><span lang={b.lang} className="saytext">{b.say}</span>{b.t && <small> · <Rich t={b.t} /></small>}</div>;
+  if (b.ex) return <div className="worked"><b>Example:</b> <Rich t={b.ex} />
+    {open ? <div className="sol"><Rich t={b.a} /></div> : <div><button className="ghost sm" onClick={() => setOpen(true)}>Try it first, then show the solution</button></div>}</div>;
   return null;
 }
 
@@ -45,20 +45,20 @@ function Check({ s, pid, n, t, onDone }) {
     return shuffle(pool).map(([zz, k]) => ({ ...makeItem(zz.qs[k], zz, k), id: zz.id + ":" + k }));
   }, [s, t]);
   const [i, setI] = useState(0), [pick, setPick] = useState(null), [res, setRes] = useState([]);
-  if (!items.length) return <p className="hint">Bu konunun kontrol sorusu henüz yok.</p>;
+  if (!items.length) return <p className="hint">This topic has no check questions yet.</p>;
   if (i >= items.length) return null;
   const it = items[i];
   const answer = j => { if (pick !== null) return; setPick(j); setRes(r => [...r, j === it.a]); };
   const next = () => { if (i + 1 >= items.length) onDone(items, [...res]); setI(i + 1); setPick(null); };
   return <div className="check">
-    <div className="qno">Soru {i + 1} / {items.length}</div>
+    <div className="qno">Question {i + 1} / {items.length}</div>
     {it.pic && <RoadPic k={it.pic} size={130} />}
     <p className="q"><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
     <div className="opts">{it.opts.map((o, j) => <button key={j} className={"opt" + (pick === null ? "" : j === it.a ? " ok" : j === pick ? " bad" : " dim")} disabled={pick !== null} onClick={() => answer(j)}>
       <span className="b">{"ABCD"[j]}</span><bdi>{o}{it.ot?.[j] && <small className="ot">{it.ot[j]}</small>}</bdi></button>)}</div>
     {pick !== null && <>
-      <div className={"fb " + (pick === it.a ? "ok" : "bad")}><b>{pick === it.a ? "Doğru!" : "Yanlış."}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>
-      <div className="next"><button className="solid" onClick={next}>{i + 1 >= items.length ? "Sonucu gör" : "Sonraki soru"}</button></div>
+      <div className={"fb " + (pick === it.a ? "ok" : "bad")}><b>{pick === it.a ? "✓ Correct!" : "✗ Not quite."}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>
+      <div className="next"><button className="solid" onClick={next}>{i + 1 >= items.length ? "See result" : "Next question"}</button></div>
     </>}
   </div>;
 }
@@ -70,7 +70,7 @@ export default function Lesson() {
   const [phase, setPhase] = useState("read"), [result, setResult] = useState(null);
   useEffect(() => { setPhase("read"); setResult(null); window.scrollTo?.(0, 0); }, [code, n]);
   const pid = s?.placement?.id, ts = (pid && TOPICS[pid]) || [], t = ts[n];
-  if (!s || !t) return <p className="hint">Bu konu bulunamadı. <Link to={"/ders/" + code}>Derse dön</Link></p>;
+  if (!s || !t) return <p className="hint">This topic does not exist. <Link to={"/ders/" + code}>Back to the subject</Link></p>;
   const L = lessonOf(pid, n), done = topicDone(attempts, uid, pid, n);
   const finish = async (items, ok) => {
     const score = ok.filter(Boolean).length, total = items.length, pass = score / total >= PASS;
@@ -80,23 +80,23 @@ export default function Lesson() {
   };
   return <article className="lesson" style={{ "--sc": subjectColor(s.code) }}>
     <div className="lhead">
-      <Link to={"/ders/" + s.code} className="crumb">← {s.name} yolu</Link>
-      <div className="lstep">Durak {n + 1} / {ts.length}{done && " · bitti ✓"}{L?.mins ? ` · ~${L.mins} dk okuma` : ""}</div>
-      <h1>{t.name}</h1>
-      {L?.intro && <p className="lintro"><Rich t={L.intro} /></p>}
+      <Link to={"/ders/" + s.code} className="crumb">← {metaOf(s.code).en || s.name}: all topics</Link>
+      <div className="lstep">Stop {n + 1} of {ts.length}{done && " · done ✓"}{L?.mins ? ` · ~${L.mins} min read` : ""}</div>
+      <h1 lang="tr">{t.name}</h1>
+      {L?.intro && <p className="lintro" lang="tr"><Rich t={L.intro} /></p>}
     </div>
 
     {phase === "read" && <>
-      {L ? <div className="lbody">{L.blocks.map((b, i) => <Block key={i} b={b} />)}</div>
-        : <div className="tipbox">✍️ Bu konunun anlatımı yazılıyor. Şimdilik aşağıdaki kaynaklardan okuyup mini kontrolü çözebilirsin.</div>}
-      {L?.terms?.length > 0 && <><h2 className="sec">Terimler · Terms</h2>
-        <div className="terms">{L.terms.map(([tr, en], i) => <div key={i}><b>{tr}</b><span>{en}</span></div>)}</div></>}
-      {L?.sum?.length > 0 && <><h2 className="sec">Özet</h2><ul className="sumlist">{L.sum.map((x, i) => <li key={i}><Rich t={x} /></li>)}</ul></>}
-      <h2 className="sec">Daha fazlası</h2>
+      {L ? <div className="lbody" lang="tr">{L.blocks.map((b, i) => <Block key={i} b={b} />)}</div>
+        : <div className="tipbox">This lesson is still being written. For now, read from the sources below and take the quick check.</div>}
+      {L?.terms?.length > 0 && <><h2 className="sec">Terms</h2>
+        <div className="terms">{L.terms.map(([tr, en], i) => <div key={i}><b lang="tr">{tr}</b><span>{en}</span></div>)}</div></>}
+      {L?.sum?.length > 0 && <><h2 className="sec">Summary</h2><ul className="sumlist" lang="tr">{L.sum.map((x, i) => <li key={i}><Rich t={x} /></li>)}</ul></>}
+      <h2 className="sec">More</h2>
       <div className="lsrc"><Links t={t} attempts={attempts} uid={uid} /></div>
       <div className="lcta">
-        <div><b>Mini kontrol</b><small>{Math.min(5, t.qs.length + (t.quiz ? findQuiz(t.quiz)?.qs.length || 0 : 0))} soru · %{Math.round(PASS * 100)} ile durak biter</small></div>
-        <button className="solid" onClick={() => { setPhase("check"); window.scrollTo?.(0, 0); }} disabled={!t.qs.length && !t.quiz}>Başla</button>
+        <div><b>Quick check</b><small>{Math.min(5, t.qs.length + (t.quiz ? findQuiz(t.quiz)?.qs.length || 0 : 0))} questions · {Math.round(PASS * 100)}% finishes this stop</small></div>
+        <button className="solid" onClick={() => { setPhase("check"); window.scrollTo?.(0, 0); }} disabled={!t.qs.length && !t.quiz}>Start</button>
       </div>
     </>}
 
@@ -104,19 +104,19 @@ export default function Lesson() {
 
     {phase === "result" && result && <div className="cardend">
       {result.pass && <BeanRain />}
-      <p className="big">{result.pass ? "Durak tamam! 🎉" : "Biraz daha 💪"}</p>
-      <p><b>{result.score}</b> / {result.total} doğru</p>
-      <p className="hint">{result.pass ? "Yolda bir sonraki durağa geçebilirsin." : "Anlatıma bir kez daha bak, sonra tekrar dene. Yanlışların 1-3-7 tekrarına eklendi."}</p>
+      <p className="big">{result.pass ? "Stop finished!" : "Almost there"}</p>
+      <p><b>{result.score}</b> / {result.total} correct</p>
+      <p className="hint">{result.pass ? "You can move on to the next stop. This topic comes back for review if you missed a question." : "Look at the lesson once more and try again. The ones you missed come back after 1, 3 and 7 days."}</p>
       <div className="next">
-        {result.pass && n + 1 < ts.length && <button className="solid" onClick={() => nav(`/ders/${s.code}/konu/${n + 1}`)}>Sıradaki durak →</button>}
-        {!result.pass && <button className="solid" onClick={() => setPhase("read")}>Anlatıma dön</button>}
-        <Link className="ghost" to={"/ders/" + s.code}>Yola dön</Link>
+        {result.pass && n + 1 < ts.length && <button className="solid" onClick={() => nav(`/ders/${s.code}/konu/${n + 1}`)}>Next stop →</button>}
+        {!result.pass && <button className="solid" onClick={() => setPhase("read")}>Back to the lesson</button>}
+        <Link className="ghost" to={"/ders/" + s.code}>All topics</Link>
       </div>
     </div>}
 
     <div className="lnav">
-      {n > 0 ? <Link className="ghost" to={`/ders/${s.code}/konu/${n - 1}`}>← Önceki durak</Link> : <span />}
-      {n + 1 < ts.length && <Link className="ghost" to={`/ders/${s.code}/konu/${n + 1}`}>Sonraki durak →</Link>}
+      {n > 0 ? <Link className="ghost" to={`/ders/${s.code}/konu/${n - 1}`}>← Previous stop</Link> : <span />}
+      {n + 1 < ts.length && <Link className="ghost" to={`/ders/${s.code}/konu/${n + 1}`}>Next stop →</Link>}
     </div>
   </article>;
 }
@@ -139,11 +139,11 @@ export function Path({ s }) {
           </Link>
         </li>)}
       </ol>
-      <p className="lfoot">{count === ts.length ? "Card complete! You finished every topic 🎉" : <>{count} / {ts.length} stamps · {ts.length - count} topics left. Read a topic and pass its quick check to get a stamp.</>}</p>
+      <p className="lfoot">{count === ts.length ? "Card complete! You finished every topic." : <>{count} / {ts.length} stamps · {ts.length - count} topics left. Read a topic and pass its quick check to get a stamp.</>}</p>
     </div>
     <ol className="toplist">{ts.map((t, i) => {
       const L = lessonOf(pid, i);
       return <li key={i}><Link to={`${base}/konu/${i}`} className={i === cur ? "nextup" : ""}><span className={"tnum" + (done[i] ? " on" : "")}>{done[i] ? "✓" : i + 1}</span>
-        <span><b>{t.name}{t.quiz && <small className="boss" title="This topic also has a full test"> ⭐</small>}</b><small>{done[i] ? "Done · " : i === cur ? "Up next · " : ""}{L ? `~${L.mins} min read` : "quick check ready"}</small></span></Link></li>; })}</ol>
+        <span><b><span lang="tr">{t.name}</span>{t.quiz && <small className="boss" title="This topic also has a full test"> ★</small>}</b><small>{done[i] ? "Done · " : i === cur ? "Up next · " : ""}{L ? `~${L.mins} min read` : "quick check ready"}</small></span></Link></li>; })}</ol>
   </section>;
 }

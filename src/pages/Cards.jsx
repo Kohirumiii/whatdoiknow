@@ -7,8 +7,11 @@ import { useData } from "../state.jsx";
 import { DECKS, deckOf } from "../lib/content.js";
 import { cardState, deckStats, pickSession, CARD_KIND } from "../lib/cards.js";
 import { subjectOf } from "../lib/quiz.js";
+import { metaOf } from "../lib/subjectMeta.js";
 import { subjectColor } from "../lib/beans.js";
 import { useMenuPicks } from "../lib/menuPick.js";
+
+const nameOf = code => metaOf(code).en || subjectOf(code)?.name;
 
 export function DeckList({ code }) {
   const { uid, attempts } = useData();
@@ -24,13 +27,13 @@ export function DeckList({ code }) {
         return (
           <li key={d.id} style={{ "--sc": subjectColor(d.code) }}>
             <div>
-              <b>{d.name}</b>
-              <small className="dd">{!code && subjectOf(d.code)?.name + " · "}{d.desc}</small>
+              <b lang="tr">{d.name}</b>
+              <small className="dd">{!code && nameOf(d.code) + " · "}<span lang="tr">{d.desc}</span></small>
               <span className="track"><span className="g" style={{ width: s.learned / s.total * 100 + "%" }} /></span>
-              <small className="dd">{s.learned}/{s.total} öğrenildi{s.due ? ` · ${s.due} tekrar bekliyor` : ""}{s.fresh ? ` · ${s.fresh} yeni` : ""}</small>
+              <small className="dd">{s.learned}/{s.total} learned{s.due ? ` · ${s.due} due` : ""}{s.fresh ? ` · ${s.fresh} new` : ""}</small>
             </div>
-            {todo > 0 ? <Link className="solid" to={"/kartlar/" + d.id}>Çalış ({Math.min(todo, 20)})</Link>
-              : <span className="lvl">Bugünlük bitti ✓</span>}
+            {todo > 0 ? <Link className="solid" to={"/kartlar/" + d.id} aria-label={`Study ${d.name}, ${Math.min(todo, 20)} cards`}>Study ({Math.min(todo, 20)})</Link>
+              : <span className="lvl">Done for today ✓</span>}
           </li>
         );
       })}
@@ -43,7 +46,7 @@ export default function Cards() {
   if (deck) return <Session id={deck} />;
   return (
     <section>
-      <div className="bar"><div><h1>Kartlar</h1><div className="sub">Kelime ve formül kartları. Bilmediğin kart aynı gün, bildiğin kart 1, 3, 7 ve 30 gün sonra tekrar gelir.</div></div></div>
+      <div className="hero"><h1>Flashcards</h1><p>Words and formulas. A card you miss comes back the same day. A card you know comes back after 3, 7 and 30 days.</p></div>
       <DeckList />
     </section>
   );
@@ -66,9 +69,9 @@ function Session({ id }) {
     if (!done || saved.current || !shown.length) return;
     saved.current = true;
     const wrong = shown.filter(c => !first[c]);
-    setMsg("Kaydediliyor…");
+    setMsg("Saving…");
     add({ quiz: "kart-" + id, subject: deck.name + " (kartlar)", kind: CARD_KIND, level: 0, score: shown.length - wrong.length, total: shown.length, wrong, asked: shown, part: false })
-      .then(() => setMsg("Kaydedildi."), e => { console.error(e); setMsg("Kaydedilemedi. İnternet bağlantını kontrol et."); });
+      .then(() => setMsg("Saved."), e => { console.error(e); setMsg("Not saved. Check your connection."); });
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Klavye: boşluk = çevir, 1 = bilmiyorum, 2 = biliyorum */
@@ -82,18 +85,18 @@ function Session({ id }) {
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   });
 
-  if (!deck) return <p className="hint">Bu deste bulunamadı. <Link to="/kartlar">Kartlara dön</Link></p>;
-  const head = <div className="bar"><div><h2>{deck.name}</h2><div className="sub">{subjectOf(deck.code)?.name} · {deck.desc}</div></div><Link className="ghost" to="/kartlar">Geri dön</Link></div>;
-  if (q === null) return <>{head}<p className="hint">Yükleniyor…</p></>;
+  if (!deck) return <p className="hint">This deck does not exist. <Link to="/kartlar">Back to flashcards</Link></p>;
+  const head = <div className="bar"><div><h1 lang="tr">{deck.name}</h1><div className="sub">{nameOf(deck.code)} · <span lang="tr">{deck.desc}</span></div></div><Link className="ghost" to="/kartlar">← All decks</Link></div>;
+  if (q === null) return <>{head}<p className="hint">Loading…</p></>;
 
   if (done) {
     const ok = shown.filter(c => first[c]).length;
     return <>{head}
       <div className="cardend">
-        {shown.length ? <><p className="big"><b>{ok}</b> / {shown.length} kartı bildin.</p>
-          <p className="hint">Bilmediklerin bugün tekrar gelir; bildiklerin birkaç gün sonra. {msg}</p></>
-          : <p className="big">Bu destede bugün çalışacak kart yok ✓</p>}
-        <div className="next"><Link className="solid" to="/kartlar">Diğer desteler</Link><Link className="ghost" to="/">Bugün</Link></div>
+        {shown.length ? <><p className="big"><b>{ok}</b> / {shown.length} cards known.</p>
+          <p className="hint">The ones you missed come back today, the rest in a few days. {msg}</p></>
+          : <p className="big">No cards to study in this deck today ✓</p>}
+        <div className="next"><Link className="solid" to="/kartlar">Other decks</Link><Link className="ghost" to="/">Home</Link></div>
       </div></>;
   }
 
@@ -105,15 +108,15 @@ function Session({ id }) {
   }
   return <>{head}
     <div className="flash" style={{ "--sc": subjectColor(deck.code) }}>
-      <div className="qno">Kalan {q.length} kart{cid in first ? " · tekrar" : ""}</div>
-      <button className={"fcard" + (flip ? " on" : "")} onClick={() => setFlip(true)} aria-label={flip ? "Kartın arka yüzü" : "Kartı çevir"}>
+      <div className="qno">{q.length} cards left{cid in first ? " · again" : ""}</div>
+      <button className={"fcard" + (flip ? " on" : "")} onClick={() => setFlip(true)}>
         <span className="front" lang={deck.code === "JA" ? "ja" : deck.code === "ZH" ? "zh-CN" : deck.code === "OS" ? "ota" : deck.code === "LA" ? "la" : undefined} dir="auto">{c.f}</span>
-        {flip ? <><span className="back">{c.b}</span>{c.x && <span className="ex">{c.x}</span>}</> : <span className="tap">Çevirmek için dokun</span>}
+        {flip ? <><span className="back">{c.b}</span>{c.x && <span className="ex">{c.x}</span>}</> : <span className="tap">Tap to flip</span>}
       </button>
       {flip ? <div className="next two">
-        <button className="ghost bad" onClick={() => answer(false)}>Bilmiyorum</button>
-        <button className="solid" onClick={() => answer(true)}>Biliyorum</button>
-      </div> : <div className="next"><button className="solid" onClick={() => setFlip(true)}>Çevir</button></div>}
-      <p className="keys">İpucu: Boşluk ile çevir, 1 = bilmiyorum, 2 = biliyorum.</p>
+        <button className="ghost bad" onClick={() => answer(false)}>I don't know it</button>
+        <button className="solid" onClick={() => answer(true)}>I know it</button>
+      </div> : <div className="next"><button className="solid" onClick={() => setFlip(true)}>Flip</button></div>}
+      <p className="keys">Keys: Space flips, 1 = I don't know it, 2 = I know it.</p>
     </div></>;
 }

@@ -23,16 +23,16 @@ export function badges(attempts, uid) {
   const lang = new Set(mine.map(r => SUBJECTS.find(s => r.quiz.startsWith("kart-") ? false : s.quizzes.some(z => z.id === r.quiz) || s.placement?.id === r.quiz)?.code).filter(c => ["EN", "JA", "ZH", "LA", "OS", "TR"].includes(c)));
   const doneSubj = SUBJECTS.filter(s => s.quizzes.length >= 2 && s.quizzes.every(z => passed(attempts, uid, z.id)));
   return [
-    ["☕", "İlk adım", "İlk testini çöz", tests.length > 0],
-    ["🃏", "Kart sever", "İlk kart oturumunu bitir", mine.some(r => r.kind === CARD_KIND)],
-    ["📈", "Seviye atladım", "Bir seviye testinde ilk seviyeyi geç", tests.some(r => r.kind === "placement" && r.level >= 1)],
-    ["🔥", "7 gün seri", "7 gün üst üste çalış", best >= 7, `en uzun serin: ${best} gün`],
-    ["🌋", "30 gün seri", "30 gün üst üste çalış", best >= 30],
-    ["💯", "100 doğru", "Testlerde toplam 100 doğru cevap", correct >= 100, `${correct}/100`],
-    ["🏅", "500 doğru", "Testlerde toplam 500 doğru cevap", correct >= 500],
-    ["🫖", "10 dolu fincan", "10 farklı gün fincanını doldur", cups >= 10, `${cups}/10`],
-    ["🧠", "50 kart", "50 kartı öğren (7 günlük aralığı geç)", learned >= 50, `${learned}/50`],
-    ["🌍", "Çok dilli", "3 farklı dil dersinde test çöz", lang.size >= 3, `${lang.size}/3`],
-    ["🎓", "Ders bitti", "Bir dersin bütün ders testlerini geç", doneSubj.length > 0, doneSubj.length ? doneSubj.map(s => s.name).join(", ") : ""],
+    ["☕", "First sip", "Finish your first test", tests.length > 0],
+    ["🃏", "Card fan", "Finish your first card session", mine.some(r => r.kind === CARD_KIND)],
+    ["📈", "Level up", "Pass the first level in a placement test", tests.some(r => r.kind === "placement" && r.level >= 1)],
+    ["🔥", "7-day streak", "Study 7 days in a row", best >= 7, `longest: ${best} days`],
+    ["🌋", "30-day streak", "Study 30 days in a row", best >= 30],
+    ["💯", "100 right", "100 correct answers in tests", correct >= 100, `${correct}/100`],
+    ["🏅", "500 right", "500 correct answers in tests", correct >= 500],
+    ["🫖", "10 full cups", "Fill your cup on 10 different days", cups >= 10, `${cups}/10`],
+    ["🧠", "50 cards", "Learn 50 cards (pass the 7-day gap)", learned >= 50, `${learned}/50`],
+    ["🌍", "Polyglot", "Take a test in 3 language subjects", lang.size >= 3, `${lang.size}/3`],
+    ["🎓", "Subject done", "Pass every test in one subject", doneSubj.length > 0, doneSubj.length ? doneSubj.map(s => s.name).join(", ") : ""],
   ].map(([icon, name, how, on, note]) => ({ icon, name, how, on, note }));
 }

@@ -1,9 +1,10 @@
 /* Bugünün sıralaması: giriş yapan herkes. Önce bugünkü çekirdek, eşitse seri, sonra toplam. */
 import { useState } from "react";
+import { attemptName } from "../lib/names.js";
 import { DAILY_GOAL, todayBeans, totalBeans, rankOf } from "../lib/beans.js";
 import { streak, dayKey } from "../lib/quiz.js";
 
-const todaySubjects = (attempts, id) => [...new Set(attempts.filter(r => r.user_id === id && dayKey(r.created_at) === dayKey(Date.now())).map(r => r.subject))];
+const todaySubjects = (attempts, id) => [...new Set(attempts.filter(r => r.user_id === id && dayKey(r.created_at) === dayKey(Date.now())).map(r => attemptName(r).subject))];
 
 export function Ranking({ people, attempts, uid }) {
   const [all, setAll] = useState(false);
