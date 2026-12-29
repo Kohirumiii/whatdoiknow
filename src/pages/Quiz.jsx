@@ -5,7 +5,8 @@ import { useData } from "../state.jsx";
 import { beansOf, subjectColor } from "../lib/beans.js";
 import { Bean, BeanRain } from "./icons.jsx";
 import { TopicMap } from "./parts.jsx";
-import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf } from "../lib/quiz.js";
+import RoadPic from "./RoadPic.jsx";
+import { QUIZZES, PASS, PLACE_PASS, L, lvName, placeName, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf, mockOf, mockItems } from "../lib/quiz.js";
 
 const MIX = { id: "karisik", code: "10", subject: "Karışık test", lesson: "Rastgele 10 soru", title: "" };
 const REVIEW = { id: "tekrar", code: "↺", subject: "Yanlışların tekrarı", lesson: "Bugün tekrar zamanı gelen sorular (1-3-7 gün)", title: "" };
@@ -19,6 +20,8 @@ function build(id, attempts, uid) {
     const items = shuffle(reviewPlan(attempts, uid).due).slice(0, 10).map(qi => { const x = questionOf(qi); return makeItem(x.q, x.z, x.k); });
     return items.length ? { z: REVIEW, items } : null;
   }
+  const m = mockOf(id);
+  if (m) return { z: { id: m.id, code: m.z.code, subject: m.z.subject, lesson: "DMV deneme sınavı", title: `${m.n} soru, geçmek için ${m.pass} doğru`, pass: m.pass, pid: m.z.id }, items: mockItems(m) };
   const z = findQuiz(id);
   if (!z || lockedBy(attempts, uid, z)) return null;
   return { z, items: z.qs.map((q, k) => makeItem(q, z, k)) };
@@ -34,6 +37,8 @@ export default function Quiz() {
   const [saveMsg, setSaveMsg] = useState("");
   const [passedNow, setPassedNow] = useState(false);
   const [savedId, setSavedId] = useState(null);
+  const [enOnly, setEnOnly] = useState(() => { try { return localStorage.getItem("wdik-enonly") === "1"; } catch { return false; } });
+  const flipEn = () => setEnOnly(v => { try { localStorage.setItem("wdik-enonly", v ? "0" : "1"); } catch { /* sorun değil */ } return !v; });
   const savedRef = useRef(null);
   const focusRef = useRef(false);
 
@@ -115,11 +120,11 @@ export default function Quiz() {
     savedRef.current = st;
     const n = st.items.length, ok = st.items.filter((it, k) => st.picks[k] === it.a).length;
     const isPlace = !!st.z.start && st.full;
-    if (st.full && !isPlace && ok / n >= PASS) setPassedNow(true);
+    if (st.full && !isPlace && (st.z.pass ? ok >= st.z.pass : ok / n >= PASS)) setPassedNow(true);
     setSaveMsg("Puanın kaydediliyor…");
     add({
       quiz: st.z.id, subject: st.z.subject + (st.z.start ? " (seviye testi)" : ""),
-      kind: st.z.start ? "placement" : st.z.id === "karisik" ? "mix" : st.z.id === "tekrar" ? "review" : "lesson",
+      kind: st.z.start ? "placement" : st.z.id === "karisik" || st.z.pass ? "mix" : st.z.id === "tekrar" ? "review" : "lesson",
       level: isPlace ? placementResult(st.items, st.picks).reached : st.z.level || 0,
       score: ok, total: n, wrong: st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi), asked: st.items.map(it => it.qi), part: !st.full || st.z.id === "tekrar",
     }).then(row => { setSavedId(row.id); setSaveMsg("Puanın kaydedildi."); }, e => { console.error(e); setSaveMsg("Puanın kaydedilemedi. İnternet bağlantını kontrol et."); });
@@ -145,7 +150,8 @@ export default function Quiz() {
     const isPlace = !!st.z.start && st.full, pr = isPlace ? placementResult(st.items, st.picks) : null;
     const nx = st.full && !st.z.start && findQuiz(st.z.id) ? near(st.z, 1) : null;
     const pass = passedNow;
-    const msg = p >= 80 ? "Harika! Bu dersi iyi anlamışsın." : p >= 50 ? "İyi gidiyor. Yanlışlara bir daha bak." : "Dersi bir kez daha oku, sonra tekrar dene.";
+    const exam = st.full && st.z.pass, left = exam ? ok - st.z.pass : 0;
+    const msg = exam ? (left >= 3 ? "Sınava hazırsın. Aynı sonucu bir kez daha al." : left >= 0 ? `Geçtin ama az farkla: gerçek sınavda ${left + 1} yanlış daha seni düşürürdü. Hedefin ${st.z.pass + 3}.` : `Kaldın: ${-left} doğru daha gerekiyordu. Aşağıda zayıf konulara bak.`) : p >= 80 ? "Harika! Bu dersi iyi anlamışsın." : p >= 50 ? "İyi gidiyor. Yanlışlara bir daha bak." : "Dersi bir kez daha oku, sonra tekrar dene.";
     return (
       <>
         {head(": sonuç")}
@@ -158,6 +164,7 @@ export default function Quiz() {
                 : <><div className="num">{ok}<small> / {n}</small></div><p><b>%{p}</b> · {msg}</p></>}
               {savedId !== null && <p className="earned">{(() => { const b = beansOf({ id: savedId }, attempts); return b ? <>+{b} <Bean size={22} /> çekirdek kazandın</> : "Bu soruların çekirdeğini bugün zaten almıştın."; })()}</p>}
               {isPlace && <TopicMap pid={st.z.id} wrong={st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi)} asked={st.items.map(it => it.qi)} attempts={attempts} uid={uid} />}
+              {exam && <TopicMap pid={st.z.pid} wrong={st.items.filter((it, k) => st.picks[k] !== it.a).map(it => it.qi)} asked={st.items.map(it => it.qi)} attempts={attempts} uid={uid} />}
               {!isPlace && nx && (pass ? <p>Sonraki test açıldı: <b>{nx.lesson}</b></p> : <p>Sonraki test ({nx.lesson}) için en az %{Math.round(PASS * 100)} gerekiyor.</p>)}
               <div className="next">
                 {nx && pass ? <><button className="solid" onClick={() => nav("/test/" + nx.id)}>Sonraki teste geç</button><button className="ghost" onClick={again}>Baştan çöz</button></>
@@ -169,7 +176,7 @@ export default function Quiz() {
           </div>
           <div className="review">
             {st.items.map((it, k) => { const pk = st.picks[k], good = pk === it.a, dir = it.ar ? "auto" : undefined;
-              return <div key={k} className={"rv" + (good ? "" : " bad")}><p dir={dir}>{k + 1}. {it.q}{it.qt && <small className="qt">{it.qt}</small>}</p>
+              return <div key={k} className={"rv" + (good ? "" : " bad")}>{it.pic && <RoadPic k={it.pic} size={56} />}<p dir={dir}>{k + 1}. {it.q}{it.qt && <small className="qt">{it.qt}</small>}</p>
                 <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">Senin cevabın: {it.opts[pk]}</span><br /><span className="c">Doğru: {it.opts[it.a]}</span></>}<br />{it.why}{it.we && <small className="qt">{it.we}</small>}</div></div>; })}
           </div>
         </div>
@@ -182,9 +189,12 @@ export default function Quiz() {
   return (
     <>
       {head()}
-      <div className="lay" style={{ "--sc": subjectColor(st.z.code) }}>
+      {st.z.pass && <div className="exambar"><span>{(() => { const w = st.items.filter((x, k) => st.picks[k] !== null && st.picks[k] !== x.a).length, lim = n - st.z.pass; return !st.full ? "Yanlışlarını tekrar çözüyorsun." : w > lim ? <><b>{w}</b> yanlış: sınır {lim}. Bitir, zayıf konularını gör.</> : <>Yanlış: <b>{w}</b> / {lim} hakkın</>; })()}</span>
+        <button className="ghost sm" aria-pressed={enOnly} onClick={flipEn}>{enOnly ? "Türkçesini göster" : "Yalnız İngilizce çöz"}</button></div>}
+      <div className={"lay" + (st.z.pass && enOnly && p === null ? " enonly" : "")} style={{ "--sc": subjectColor(st.z.code) }}>
         <section aria-live="polite" ref={secRef}>
           <div className="qno">Soru {st.i + 1} / {n}{st.z.id === "karisik" || st.z.id === "tekrar" ? " · " + it.src : ""}</div>
+          {it.pic && <RoadPic k={it.pic} size={150} />}
           <p className="q" dir={dir}><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
           <div className="opts">
             {it.opts.map((o, j) => {

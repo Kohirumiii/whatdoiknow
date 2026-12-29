@@ -10,8 +10,9 @@ import science from "./science.js";
 import society from "./society.js";
 import arts from "./arts.js";
 import langs from "./langs.js";
+import driving from "./driving.js";
 
-export const MORE = [...faiths, ...science, ...society, ...arts, ...langs];
+export const MORE = [...faiths, ...science, ...society, ...arts, ...langs, ...driving];
 const two = s => { const i = s.indexOf("|"); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 1)]; };
 
 for (const s of MORE) {
@@ -26,12 +27,12 @@ for (const s of MORE) {
       const k = qs.length, id = s.pid + ":" + k;
       if (qt) QT[id] = qt;
       BI[id] = { o };
-      qs.push({ lv, q, ok, no, why, we }); idx.push(k);
+      qs.push({ lv, q, ok, no, why, we, ...(it.pic && { pic: it.pic }) }); idx.push(k);
     }
     topics.push({ name: t.name, qs: idx, ...(s.read && { read: s.read }) });
   });
   const first = l => s.topics.findIndex((_, ti) => 1 + Math.floor((ti * 3) / n) === l) + 1;
-  PLACEMENT.push({ id: s.pid, code: s.code, subject: s.name, qs, start: {
+  PLACEMENT.push({ id: s.pid, code: s.code, subject: s.name, qs, ...(s.mock && { mock: s.mock }), start: {
     0: `1. konudan başla: ${s.topics[0].name}.`,
     1: `${first(2)}. konudan devam et: ${s.topics[first(2) - 1].name}.`,
     2: `${first(3)}. konudan devam et: ${s.topics[first(3) - 1].name}.`,
@@ -40,4 +41,5 @@ for (const s of MORE) {
   LEARN[s.pid] = s.topics.map(t => t.L);
   DECKS.push({ id: "terim-" + s.code.toLowerCase(), code: s.code, name: "Terimler", desc: "Türkçe → İngilizce",
     cards: s.topics.flatMap(t => t.L.terms.map(([f, b]) => ({ f, b, x: t.name }))) });
+  for (const d of s.decks || []) DECKS.push({ code: s.code, ...d });
 }

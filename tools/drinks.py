@@ -6,7 +6,7 @@ NEW={ # kod: (temel çizim, içecek rengi)
  "YH":("IK","#e8b23c"),"HR":("IK","#7f93d8"),"IS":("IK","#b67a42"),"FD":("IK","#6fa7a2"),"KF":("IK","#a06a40"),
  "DO":("ZH","#93c489"),"DI":("ZH","#f2c04a"),"AS":("ZH","#3b4fa8"),"BL":("ZH","#45b4cd"),"PS":("ZH","#e08aa2"),"PZ":("ZH","#c4814a"),"SA":("ZH","#e8695c"),
  "KM":("IF","#7cc142"),"CO":("IF","#35a383"),"ST":("IF","#f2a07c"),"SO":("IF","#cc3358"),"HU":("IF","#8a4522"),"MN":("IF","#ecca3e"),"MZ":("IF","#a04fcb"),"SG":("IF","#f38428"),
- "ED":("EN","#7c1c3c"),"KO":("BI","#cf9650"),"ES":("BI","#ead2ae"),
+ "ED":("EN","#7c1c3c"),"KO":("BI","#cf9650"),"ES":("BI","#ead2ae"),"DM":("BI","#3f86c9"),
 }
 RANGE={"IK":(5,24),"ZH":(125,165),"IF":(105,165),"EN":(165,190),"BI":(22,60)} # OpenCV ton aralığı (0-180)
 for code,(base,hx) in NEW.items():

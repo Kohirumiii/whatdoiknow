@@ -39,6 +39,7 @@ export const DRINKS = {
   ED: { en: "World Literature", drinkEn: "Black cherry frappe", tagEn: "From Gilgamesh to detectives", drink: "Vişneli frappe", kind: "frappe", liq: "#7c1c3c", foam: "#fbe6ec", acc: ["#7c1c3c", "#ee93b0"], tag: "Gılgamış'tan polisiyeye" },
   KF: { en: "Coffee & Barista", drinkEn: "Iced latte", tagEn: "Beans, brewing, milk", drink: "Buzlu latte", kind: "foam", liq: "#a06a40", foam: "#fff6e6", acc: ["#7a4a24", "#dcab82"], tag: "Çekirdek, demleme, süt" },
   SG: { en: "Health & First Aid", drinkEn: "Orange carrot juice", tagEn: "Body basics and emergencies", drink: "Portakal havuç suyu", kind: "glass", liq: "#f38428", foam: "#ffe9d5", acc: ["#a04a05", "#ffb77a"], tag: "Vücut ve acil durumlar" },
+  DM: { en: "Driving (DMV)", drinkEn: "Road trip frappe", tagEn: "California license test", drink: "Yol frappesi", kind: "frappe", liq: "#3f86c9", foam: "#eaf3fb", acc: ["#1f5f9c", "#93c4f2"], tag: "California ehliyet sınavı" },
   KO: { en: "Korean", drinkEn: "Dalgona latte", tagEn: "From Hangul to ordering", drink: "Dalgona latte", kind: "frappe", liq: "#cf9650", foam: "#fff3e0", acc: ["#8a5714", "#efc184"], tag: "Hangul'dan siparişe" },
   ES: { en: "Spanish", drinkEn: "Horchata", tagEn: "From hola to the café", drink: "Horchata", kind: "frappe", liq: "#ead2ae", foam: "#fffaf0", acc: ["#7d6030", "#f0dcb8"], tag: "Hola'dan kafeye" },
 };
@@ -53,7 +54,7 @@ export const MENU = [
   ["Science", ["FZ", "İF", "KM", "Bİ", "JE", "AS", "CO", "BL"]],
   ["People & ideas", ["TA", "İN", "MN", "PS", "SO", "HU"]],
   ["Faiths & beliefs", ["YH", "HR", "IS", "DO", "DI", "FD"]],
-  ["Arts & life", ["SA", "MZ", "ED", "KF", "SG"]],
+  ["Arts & life", ["DM", "SA", "MZ", "ED", "KF", "SG"]],
 ];
 const DEF = { drink: "Kahve", kind: "cup", liq: "#6b3f22", foam: "#d9a066", acc: ["#7b4a2a", "#e0a96d"], tag: "" };
 export const metaOf = code => DRINKS[code] || DEF;

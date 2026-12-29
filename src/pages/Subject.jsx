@@ -40,7 +40,7 @@ export default function Subject() {
         <div>
           <h1>{m.en || s.name}</h1>
           <p>{m.tagEn || tag}</p>
-          <p className="sstats"><b>{done}</b>/{ts.length} stops · {lp ? <>Your level: <b>{placeNameEn(lp.level, s.code)}</b></> : <Link to={"/test/" + pid}>Find your level</Link>}</p>
+          <p className="sstats"><b>{done}</b>/{ts.length} stops · {lp ? <>Your level: <b>{placeNameEn(lp.level, s.code)}</b></> : s.placement?.mock ? <Link to={"/test/" + s.placement.mock.id}>Practice exam</Link> : <Link to={"/test/" + pid}>Find your level</Link>}</p>
         </div>
       </section>
       <nav className="stabs" aria-label={(m.en || s.name) + " sections"}>
@@ -67,6 +67,17 @@ function Yol({ s }) {
   </>;
 }
 
+/* Gerçek sınav ölçüsünde deneme: her açılışta başka sorular. */
+function MockCard({ m, rows }) {
+  const best = rows.reduce((b, r) => Math.max(b, r.score), 0);
+  return <Link className="mockcard" to={"/test/" + m.id}>
+    <span className="mk">DMV</span>
+    <span><b>Practice exam</b><small>{m.n} questions · {m.pass} correct to pass · new questions every time</small>
+      <small>{rows.length ? <>Last: <b>{rows[0].score}/{m.n}</b> · Best: <b>{best}/{m.n}</b> · Passed {rows.filter(r => r.score >= m.pass).length} of {rows.length}</> : "Not taken yet"}</small></span>
+    <span className="go">Start →</span>
+  </Link>;
+}
+
 function Tab({ s }) {
   const { tab } = useParams();
   const { uid, attempts, profileOf } = useData();
@@ -75,9 +86,10 @@ function Tab({ s }) {
     const L = lessonOf(pid, i), d = topicDone(attempts, uid, pid, i);
     return <li key={i}><Link to={`${base}/konu/${i}`}><span className={"tnum" + (d ? " on" : "")}>{d ? "✓" : i + 1}</span>
       <span><b>{t.name}</b><small>{L ? `~${L.mins} dk okuma · ${L.terms?.length || 0} terim` : "Anlatım yazılıyor · kaynaklar ve mini kontrol hazır"}</small></span></Link></li>; })}</ol>;
-  const ids = new Set([pid, ...s.quizzes.map(z => z.id)]);
+  const mock = s.placement?.mock, ids = new Set([pid, mock?.id, ...s.quizzes.map(z => z.id)]);
   if (tab === "testler") return <><div className="grid">
-    {s.placement && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
+    {mock && <MockCard m={mock} rows={attempts.filter(r => r.user_id === uid && r.quiz === mock.id && !r.part)} />}
+    {s.placement && !mock && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
     {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
   </div>
     <h2 className="sec">Bu dersteki denemeler</h2>

@@ -9,6 +9,7 @@ import { subjectColor } from "../lib/beans.js";
 import { TOPICS, lessonOf } from "../lib/content.js";
 import { topicKey, topicDone } from "../lib/learn.js";
 import { Links } from "./parts.jsx";
+import RoadPic, { PicGrid } from "./RoadPic.jsx";
 
 /* **kalın** ve `kod` destekli satır içi yazı */
 export function Rich({ t }) {
@@ -24,6 +25,7 @@ function Block({ b }) {
   if (typeof b === "string") return <p><Rich t={b} /></p>;
   if (b.h) return <h3>{b.h}</h3>;
   if (b.ul) { const T = b.ol ? "ol" : "ul"; return <T>{b.ul.map((x, i) => <li key={i}><Rich t={x} /></li>)}</T>; }
+  if (b.pics) return <PicGrid list={b.pics} />;
   if (b.f) return <div className="formula" dir="ltr">{b.f}</div>;
   if (b.code) return <pre className="codebox" dir="ltr">{b.code}</pre>;
   if (b.tip) return <div className="tipbox">💡 <Rich t={b.tip} /></div>;
@@ -50,6 +52,7 @@ function Check({ s, pid, n, t, onDone }) {
   const next = () => { if (i + 1 >= items.length) onDone(items, [...res]); setI(i + 1); setPick(null); };
   return <div className="check">
     <div className="qno">Soru {i + 1} / {items.length}</div>
+    {it.pic && <RoadPic k={it.pic} size={130} />}
     <p className="q"><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
     <div className="opts">{it.opts.map((o, j) => <button key={j} className={"opt" + (pick === null ? "" : j === it.a ? " ok" : j === pick ? " bad" : " dim")} disabled={pick !== null} onClick={() => answer(j)}>
       <span className="b">{"ABCD"[j]}</span><bdi>{o}{it.ot?.[j] && <small className="ot">{it.ot[j]}</small>}</bdi></button>)}</div>

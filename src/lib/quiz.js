@@ -1,5 +1,5 @@
 /* Test kuralları: karıştırma, kilit (%70), seviye testi (%60 / seviye). */
-import { QUIZZES, PLACEMENT, QT, BI } from "./content.js";
+import { QUIZZES, PLACEMENT, TOPICS, QT, BI } from "./content.js";
 export { QUIZZES, PLACEMENT };
 
 export const PASS = 0.7;
@@ -20,7 +20,7 @@ export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i
    Ekranda önce Türkçe açıklama, altında küçük harfle İngilizcesi çıkar. Şıkların çevirisi şıkkın altında küçük yazılır. */
 export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]), b = BI[z.id + ":" + k] || {};
   const why = b.wl === "tr" ? b.w : q.why || "", we = q.we || (b.wl === "tr" ? q.why || "" : b.w || "");
-  return { q: q.q, qt: QT[z.id + ":" + k], opts, ot: opts.map(o => { const t = b.o?.[o] || ""; return t.toLocaleLowerCase("tr") === o.toLocaleLowerCase("tr") ? "" : t; }), a: opts.indexOf(q.ok), why, we, src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv }; };
+  return { q: q.q, qt: QT[z.id + ":" + k], opts, ot: opts.map(o => { const t = b.o?.[o] || ""; return t.toLocaleLowerCase("tr") === o.toLocaleLowerCase("tr") ? "" : t; }), a: opts.indexOf(q.ok), why, we, src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv, pic: q.pic }; };
 
 /* Dersler: kodu ve adıyla, testleri sırasıyla. */
 const num = id => +(id.match(/(\d+)$/) || [0, 0])[1];
@@ -35,6 +35,14 @@ export const SUBJECTS = (() => {
 })();
 export const subjectOf = code => SUBJECTS.find(s => s.code === code);
 export const findQuiz = id => PLACEMENT.find(z => z.id === id) || QUIZZES.find(z => z.id === id) || null;
+
+/* Gerçek sınav ölçüsünde deneme (şimdilik ehliyet): sorular dersin havuzundan, her konudan dengeli çekilir. */
+export const mockOf = id => { const p = PLACEMENT.find(z => z.mock && (z.mock.id === id || z.id === id)); return p && { ...p.mock, z: p }; };
+export function mockItems(m) {
+  const ts = (TOPICS[m.z.id] || []).map(t => shuffle(t.qs)), out = [];
+  for (let r = 0; out.length < m.n && ts.some(t => t.length > r); r++) out.push(...shuffle(ts.filter(t => t.length > r).map(t => t[r])));
+  return shuffle(out.slice(0, m.n)).map(k => makeItem(m.z.qs[k], m.z, k));
+}
 
 export const pct = r => r.score / r.total;
 export const passed = (attempts, uid, id) => attempts.some(r => r.user_id === uid && r.quiz === id && !r.part && pct(r) >= PASS);
