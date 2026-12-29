@@ -18,7 +18,7 @@ export const placeName = (n, code) => { const o = ownLevels(code)?.placeNames; r
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* İki dil: BI[soru] = { w: açıklamanın öbür dildeki hâli, wl: "tr" | "en" (w hangi dilde), o: { şık: çevirisi } }.
    Ekranda önce Türkçe açıklama, altında küçük harfle İngilizcesi çıkar. Şıkların çevirisi şıkkın altında küçük yazılır. */
-export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...q.no]), b = BI[z.id + ":" + k] || {};
+export const makeItem = (q, z, k) => { const opts = shuffle([q.ok, ...(z.mock ? shuffle(q.no).slice(0, 2) : q.no)]) /* DMV soruları üç şıklı */, b = BI[z.id + ":" + k] || {};
   const why = b.wl === "tr" ? b.w : q.why || "", we = q.we || (b.wl === "tr" ? q.why || "" : b.w || "");
   return { q: q.q, qt: QT[z.id + ":" + k], opts, ot: opts.map(o => { const t = b.o?.[o] || ""; return t.toLocaleLowerCase("tr") === o.toLocaleLowerCase("tr") ? "" : t; }), a: opts.indexOf(q.ok), why, we, src: z.subject, ar: z.id.startsWith("osmanlica") || z.id === "seviye-osmanlica", qi: z.id + ":" + k, lv: q.lv, pic: q.pic }; };
 
@@ -37,9 +37,15 @@ export const subjectOf = code => SUBJECTS.find(s => s.code === code);
 export const findQuiz = id => PLACEMENT.find(z => z.id === id) || QUIZZES.find(z => z.id === id) || null;
 
 /* Gerçek sınav ölçüsünde deneme (şimdilik ehliyet): sorular dersin havuzundan, her konudan dengeli çekilir. */
-export const mockOf = id => { const p = PLACEMENT.find(z => z.mock && (z.mock.id === id || z.id === id)); return p && { ...p.mock, z: p }; };
+export const mockOf = id => {
+  const p = PLACEMENT.find(z => z.mock && [z.mock.id, z.mock.sample, z.id].includes(id)); if (!p) return null;
+  const m = p.mock, sample = id === m.sample, n = sample ? m.core.length : m.n;
+  return { ...m, z: p, id: sample ? m.sample : m.id, isSample: sample, n, pass: sample ? Math.ceil(n * m.pass / m.n) : m.pass };
+};
 export function mockItems(m) {
-  const ts = (TOPICS[m.z.id] || []).map(t => shuffle(t.qs)), out = [];
+  if (m.isSample) return shuffle(m.core).map(k => makeItem(m.z.qs[k], m.z, k));
+  /* her konudan dengeli; DMV'nin örnek testlerinde geçen konular biraz daha sık gelir */
+  const core = new Set(m.core), ts = (TOPICS[m.z.id] || []).map(t => t.qs.map(k => [Math.random() + (core.has(k) ? 0.4 : 0), k]).sort((a, b) => b[0] - a[0]).map(x => x[1])), out = [];
   for (let r = 0; out.length < m.n && ts.some(t => t.length > r); r++) out.push(...shuffle(ts.filter(t => t.length > r).map(t => t[r])));
   return shuffle(out.slice(0, m.n)).map(k => makeItem(m.z.qs[k], m.z, k));
 }

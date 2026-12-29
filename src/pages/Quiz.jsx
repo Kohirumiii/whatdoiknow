@@ -21,7 +21,7 @@ function build(id, attempts, uid) {
     return items.length ? { z: REVIEW, items } : null;
   }
   const m = mockOf(id);
-  if (m) return { z: { id: m.id, code: m.z.code, subject: m.z.subject, lesson: "DMV deneme sınavı", title: `${m.n} soru, geçmek için ${m.pass} doğru`, pass: m.pass, pid: m.z.id }, items: mockItems(m) };
+  if (m) return { z: { id: m.id, code: m.z.code, subject: m.z.subject, lesson: m.isSample ? "DMV örnek testlerinin konuları" : "DMV deneme sınavı", title: `${m.n} soru, geçmek için ${m.pass} doğru`, pass: m.pass, pid: m.z.id }, items: mockItems(m) };
   const z = findQuiz(id);
   if (!z || lockedBy(attempts, uid, z)) return null;
   return { z, items: z.qs.map((q, k) => makeItem(q, z, k)) };

@@ -6,9 +6,9 @@ import { S, T, Q } from "./make.js";
 const DM = S("DM", "seviye-dmv", "Ehliyet (California DMV)", [
 T("Sınav nasıl işliyor?", 4, "Ehliyet üç adım: **göz testi**, **yazılı sınav** (knowledge test) ve **direksiyon sınavı** (behind-the-wheel). Bu ders yazılı sınav için.", [
   { h: "Yazılı sınav" },
-  { ul: ["Çoktan seçmeli. 18 yaş ve üstü için hazırlık kaynaklarında yazan sayı: **36 soru, geçmek için 30 doğru**, yani en fazla **6 yanlış**.", "DMV'nin kendi kitabı soru sayısını yazmıyor, o yüzden hedefin 30 değil **33 ve üstü** olsun.", "Başvuru başına **3 hakkın** var. Üçünde de kalırsan yeniden başvurursun.", "Sınavda kitap, telefon ve not **yasak**."] },
+  { ul: ["Çoktan seçmeli. 18 yaş ve üstü için hazırlık kaynaklarında yazan sayı: **36 soru, geçmek için 30 doğru**, yani en fazla **6 yanlış**.", "DMV'nin örnek testlerinde her sorunun **3 şıkkı** var; buradaki testler de öyle.", "DMV'nin kendi kitabı soru sayısını yazmıyor, o yüzden hedefin 30 değil **33 ve üstü** olsun.", "Başvuru başına **3 hakkın** var. Üçünde de kalırsan yeniden başvurursun.", "Sınavda kitap, telefon ve not **yasak**."] },
   { h: "18 yaş ve üstü için" },
-  { ul: ["Önce **öğrenci izni** (instruction permit): başvuru, belgeler, ücret, göz testi, yazılı sınav.", "İzinle sürerken yanında **18 yaş ve üstü**, California ehliyeti olan biri oturur.", "18 yaş altına konan 6 ay bekleme ve 50 saat pratik kuralı sende yok."] },
+  { ul: ["Önce **öğrenci izni** (instruction permit): başvuru, belgeler, ücret, göz testi, yazılı sınav.", "İzinle sürerken yanında **18 yaş ve üstü**, California ehliyeti olan biri oturur.", "18 yaş altına konan 6 ay bekleme ve 50 saat pratik kuralı sende yok.", "Yine de sorulabilir: 18 yaş altı, ehliyetinin **ilk 12 ayında 23.00–05.00** arası süremez."] },
   { h: "Direksiyon sınavına ne götürülür?" },
   { ul: ["İzin belgen ve ehliyetli bir sürücü.", "Güvenli bir araç, **sigorta** ve **ruhsat** (registration).", "Çalışması gerekenler: fren lambaları, sinyaller, korna, el freni, bütün kemerler, sürücü camı, en az iki ayna (biri solda)."] },
   { tip: "En iyi çalışma yolu: her durağı oku, mini kontrolü çöz, sonra **Tests** sekmesinden 36 soruluk denemeyi üst üste iki kez 33+ yapana kadar tekrar et." },
@@ -84,7 +84,7 @@ T("Geçiş hakkı: önce kim?", 6, "Geçiş hakkı **alınmaz, verilir**. Emin d
   { h: "Dönel kavşak (roundabout)" },
   { ul: ["Yavaşla, **içeridekine yol ver**, boşluk bulunca gir.", "**Saat yönünün tersine** dönersin; içeride durma, sollama yapma.", "Çıkışı kaçırırsan bir tur daha at."] },
   { h: "Yayalar" },
-  { ul: ["İşaretli ya da **işaretsiz** geçitte öncelik yayanın.", "Geçitte duran aracı **sollama**: önünde yaya olabilir.", "**Beyaz baston** ya da rehber köpek: her zaman yol ver, korna çalma."] },
+  { ul: ["İşaretli ya da **işaretsiz** geçitte öncelik yayanın.", "Geçitte duran aracı **sollama**: önünde yaya olabilir.", "**Tekerlekli sandalyedeki** kişi de yayadır: geçişini bitirene kadar çizginin gerisinde bekle.", "**Beyaz baston** ya da rehber köpek: her zaman yol ver, korna çalma."] },
   { h: "Dar dağ yolu" },
   "İki araç sığmıyorsa **yokuş yukarı çıkan** önceliklidir; inen geri gider.",
 ], [["Geçiş hakkı", "Right-of-way"], ["Dönel kavşak", "Roundabout"], ["Yaya geçidi", "Crosswalk"], ["Beyaz baston", "White cane"], ["Karşıdan gelen trafik", "Oncoming traffic"]],
@@ -146,9 +146,9 @@ T("Park etme ve kaldırım renkleri", 6, "Renkler ve mesafeler neredeyse her sı
   "**Çift sıra park** (double parking) her zaman yasak.",
   { h: "Yokuşta park" },
   { pics: [["hillD", "Downhill + curb", "Yokuş aşağı: tekerlek kaldırıma"], ["hillU", "Uphill + curb", "Yokuş yukarı: tekerlek yola doğru"], ["hillN", "No curb, up or down", "Kaldırım yok: tekerlek yol kenarına"]] },
-  { tip: "Kural: araba kayarsa **yola değil kenara** gitsin. El frenini her zaman çek." },
+  { tip: "Kural: araba kayarsa **yola değil kenara** gitsin. El frenini her zaman çek ve aracı **P'de** (düz viteste viteste) bırak." },
   { h: "Paralel park" },
-  "Aracından en az **3 ft** uzun yer bul, yaklaşık **45 derece** açıyla gir, kaldırıma en çok **18 inç** (45 cm) kalsın.",
+  "Aracından en az **3 ft** uzun yer bul, **boşluğun önündeki aracın yanında dur**, geri geri yaklaşık **45 derece** açıyla gir, kaldırıma en çok **18 inç** (45 cm) kalsın.",
 ], [["Kaldırım kenarı", "Curb"], ["Yangın musluğu", "Fire hydrant"], ["Çift sıra park", "Double parking"], ["El freni", "Parking brake"], ["Garaj yolu", "Driveway"], ["Paralel park", "Parallel parking"]],
 ["Kırmızı durma, sarı yük, beyaz yolcu, yeşil süreli, mavi engelli.", "Musluk 15 ft, yaya geçidi 20 ft, rampa 3 ft.", "Yokuş yukarı + kaldırım: tekerlek yola; öbür hepsinde kenara."], [
   Q("A curb painted this color means…|Bu renk kaldırım ne demek?", "stop only to pick up or drop off passengers|yalnız yolcu indirip bindirmek için dur", ["no stopping at all|hiç durma", "parking for a limited time shown on a sign or the curb|tabelada ya da kaldırımda yazan süre kadar park", "disabled parking only|yalnız engelli parkı"], "Sarı ise yük için de kullanılır.|Yellow is for freight as well.", "curbW"),
@@ -170,7 +170,9 @@ T("Yolu paylaşmak", 7, "Bisiklet, kamyon, okul otobüsü, ambulans ve tren: her
   { h: "Bisiklet ve motosiklet" },
   { ul: ["Bisikletliyi geçerken en az **3 ft** bırak. Bırakamıyorsan bekle.", "Motosikletin arkasında **3 saniye** kal, onunla aynı şeridi paylaşma."] },
   { h: "Kamyon" },
-  { ul: ["Aynasını göremiyorsan **o da seni göremez** (No Zone).", "55 mph'de otomobil **300 ft**'te, ağır araç **400 ft**'te durur. Önüne kırıp fren yapma.", "**Soldan** geç, yanında oyalanma."] },
+  { ul: ["Aynasını göremiyorsan **o da seni göremez** (No Zone).", "55 mph'de otomobil **300 ft**'te, ağır araç **400 ft**'te durur. Önüne kırıp fren yapma.", "**Soldan** geç, yanında oyalanma.", "Dönerken **geniş açılır**: sağ sinyal verip sola açılıyorsa sağından girme."] },
+  { h: "Okul geçidi görevlisi (crossing guard)" },
+  "Ne derse, **her zaman** uy.",
   { h: "Tren yolu" },
   { ul: ["Tren geliyorsa en yakın raydan en az **15 ft** önce dur.", "Kırmızı ışık yanıp sönüyorsa kapı kalksa bile ışık **sönene kadar** bekle.", "Rayların üstünde **asla durma**: karşıya tamamen geçecek yer yoksa girme."] },
 ], [["Okul otobüsü", "School bus"], ["Acil durum aracı", "Emergency vehicle"], ["Kör bölge", "No Zone"], ["Şerit değiştir ya da yavaşla", "Move over or slow down"], ["Bisikletli", "Bicyclist"], ["Raylar", "Railroad tracks"]],
@@ -189,11 +191,11 @@ T("Güvenli sürüş: mesafe, sollama, farlar", 6, "Kazaların çoğu iki şeyde
   { h: "Takip mesafesi: 3 saniye" },
   "Öndeki araç bir direği geçince 'bin bir, bin iki, bin üç' say. Sen saymayı bitirmeden direğe geldiysen **çok yakınsın**. Yağmurda, motosiklet arkasında ve arkandan yakın gelen varken daha çok bırak.",
   { h: "Nereye bakılır?" },
-  { ul: ["En az **10 saniye** ilerisini tara.", "Şerit değiştirirken: ayna, sinyal, **omuz üstünden** kör nokta."] },
+  { ul: ["En az **10 saniye** ilerisini tara; gözün tek noktaya takılmasın, **hep gezsin**.", "Şerit değiştirirken: ayna, sinyal, **omuz üstünden** kör nokta."] },
   { h: "Dibinden giden biri (tailgater)" },
   "Hızını ve yolunu koru; güvenliyse **sağa geç**, bırak gitsin. Ani fren yapma.",
   { h: "Sollama" },
-  { ul: ["Tepe ya da viraj en az **üçte bir mil** uzakta olmalı.", "Kavşak, köprü, tünel ve tren geçidine **100 ft** kala sollama yok.", "Geçtiğin aracın **iki farını** aynada görünce geri dön."] },
+  { ul: ["Sollamak için **asla** asfalttan çıkma, banketi kullanma.", "Tepe ya da viraj en az **üçte bir mil** uzakta olmalı.", "Kavşak, köprü, tünel ve tren geçidine **100 ft** kala sollama yok.", "Geçtiğin aracın **iki farını** aynada görünce geri dön."] },
   { h: "Otoyola giriş" },
   "Trafiğin **hızına yakın** gir. En az **3 saniyelik** boşluk bul. Rampada durma.",
   { h: "Farlar" },
@@ -219,7 +221,7 @@ T("Kötü hava, kayma ve acil durum", 6, "Ortak kural: **yavaşla ve ani hareket
   { h: "Kaygan yolda kayma" },
   { ul: ["Gazdan yavaşça çek, **frene basma**.", "Direksiyonu **aracın arkasının kaydığı yöne** çevir.", "Bir tekerleği kuru yere çıkarmaya çalış."] },
   { h: "Sis" },
-  "**Kısa far** yak; uzun far sisten geri yansır. Yalnız park ya da sis lambasıyla gitme. Göremiyorsan yoldan çekil.",
+  "**Kısa far** yak; uzun far sisten geri yansır. **Toz ve dumanda** da aynı. Yalnız park ya da sis lambasıyla gitme. Göremiyorsan yoldan çekil.",
   { h: "Lastik patladı" },
   "Direksiyonu **iki elle** sıkı tut, gazı **yavaşça** bırak, ani fren yapma, sonra kenara çekil.",
   { h: "Rayda kaldın, tren geliyor" },
@@ -241,7 +243,7 @@ T("Alkol, telefon ve emniyet kemeri", 6, "18 yaşındaysan en önemli sayı: **%
   { h: "Arabada içki" },
   { ul: ["Açık şişe **torpido gözünde bile** olamaz. Yeri **bagaj**.", "**21 yaş altı:** yanında 21+ biri yoksa kapalı içki bile taşıyamazsın. Araç **30 güne** kadar alıkonabilir."] },
   { h: "Telefon" },
-  { ul: ["Elde telefon yasak. 18 yaş ve üstü yalnız **eller serbest** kullanabilir.", "**18 yaş altı** eller serbest bile kullanamaz (acil durum hariç).", "Mesaj okumak da yazmak da yasak.", "**İki kulağa birden** kulaklık takmak yasak."] },
+  { ul: ["Elde telefon yasak. 18 yaş ve üstü yalnız **eller serbest** kullanabilir. Yoksa bırak **sesli mesaja** düşsün, kırmızı ışıkta bile açma.", "**18 yaş altı** eller serbest bile kullanamaz (acil durum hariç).", "Mesaj okumak da yazmak da yasak.", "**İki kulağa birden** kulaklık takmak yasak."] },
   { h: "Kemer ve çocuk koltuğu" },
   { ul: ["Herkes kemer takar. 16 yaş altı yolcu takmazsa cezayı **sürücü** alabilir.", "**2 yaş altı:** arkaya bakan koltuk (40 lb ya da 3 ft 4 in üstü hariç).", "**8 yaş altı** ve **4 ft 9 in**'den kısa: arka koltukta çocuk koltuğu.", "Direksiyondaki hava yastığına en az **10 inç** uzak otur.", "**6 yaş ve altı** çocuk arabada yalnız bırakılmaz; yanındaki en az **12** yaşında olmalı."] },
 ], [["Kandaki alkol oranı", "BAC (blood alcohol concentration)"], ["Alkollü araç kullanma", "DUI (driving under the influence)"], ["Eller serbest", "Hands-free"], ["Emniyet kemeri", "Seat belt"], ["Çocuk koltuğu", "Child restraint"], ["Bagaj", "Trunk"]],
@@ -266,7 +268,7 @@ T("Kaza, sigorta ve puanlar", 5, "Kaza anında ne yapacağını bilmek hem sına
   { h: "Puanlar" },
   "**12 ayda 4**, **24 ayda 6** ya da **36 ayda 8** puan toplarsan ehliyetin askıya alınabilir. Tek puanlık bir cezada **18 ayda bir** trafik okuluna gidebilirsin.",
   { h: "Diğer sayılar" },
-  { ul: ["Adres değişikliği: DMV'ye **10 gün** içinde.", "Polisten kaçmak: **1 yıla** kadar hapis; ağır yaralanma olursa **7 yıla** kadar.", "Yol çalışmasında cezalar **iki katına** çıkabilir.", "Yolda hayvan terk etmek: **1.000 $**'a kadar ceza ve/veya 6 ay hapis."] },
+  { ul: ["Adres değişikliği: DMV'ye **10 gün** içinde.", "Aracını sattın ya da devrettin: DMV'ye **5 gün** içinde.", "Kazaların en sık sebepleri: **dikkat dağınıklığı**, fazla hız, yanlış dönüş, geçiş hakkına ve tabelalara uymamak, yanlış tarafta gitmek.", "Polisten kaçmak: **1 yıla** kadar hapis; ağır yaralanma olursa **7 yıla** kadar.", "Yol çalışmasında cezalar **iki katına** çıkabilir.", "Yolda hayvan terk etmek: **1.000 $**'a kadar ceza ve/veya 6 ay hapis."] },
 ], [["Kaza", "Collision"], ["Sigorta", "Insurance"], ["Kaza bildirim formu", "SR-1 report"], ["Eşya hasarı", "Property damage"], ["Ceza puanı", "Point on your record"], ["Vurup kaçma", "Hit-and-run"]],
 ["Polis 24 saat, DMV 10 gün, sınır 1.000 $.", "Sigorta 30 / 60 / 15 bin.", "Puan: 12 ayda 4, 24 ayda 6, 36 ayda 8."], [
   Q("When must you report a collision to DMV with an SR-1?|Kazayı ne zaman SR-1 formuyla DMV'ye bildirmelisin?", "If damage is over $1,000 or anyone is hurt|Hasar 1.000 doları geçerse ya da biri yaralanırsa", ["Only if the police ask|Yalnız polis isterse", "Only if the crash was your fault and you have no insurance|Yalnız suç sendeyse ve sigortan yoksa", "Never, insurance does it|Asla, sigorta yapar"], "Suç kimde olursa olsun bildirirsin.|You report it no matter who caused it."),
@@ -281,7 +283,7 @@ T("Kaza, sigorta ve puanlar", 5, "Kaza anında ne yapacağını bilmek hem sına
 T("Son tekrar: bütün rakamlar", 4, "Sınavdan önceki akşam bunu oku. **Flashcards** sekmesindeki 'Rakamlar' destesi de aynı listeyi sorar.", [
   { tbl: [["Rakam", "Neyin rakamı?"], ["**3 ft**", "Bisiklet geçerken boşluk; engelli rampasına park"], ["**15 ft**", "Yangın musluğu; tren rayı önünde durma"], ["**20 ft**", "Yaya geçidine park"], ["**100 ft**", "Dönüş sinyali; kavşak, köprü, tünel öncesi sollama yasağı"], ["**200 ft**", "Orta şerit, bisiklet şeridi, U dönüşü görüşü"], ["**300 ft**", "Acil aracın arkası; öndeki araca uzun farı kıs"], ["**500 ft**", "Karşıdan gelene uzun farı kıs; okul bölgesi"], ["**1.000 ft**", "Bu kadar göremiyorsan far aç"]] },
   { tbl: [["Hız", "Nerede?"], ["**10**", "Duran otobüs, tramvay"], ["**15**", "Ara sokak, kör kavşak, görünmeyen tren yolu"], ["**25**", "Mahalle, iş bölgesi, okul"], ["**55**", "Bölünmemiş iki şeritli yol, römork"], ["**65**", "Otoyol"]] },
-  { tbl: [["Süre", "Ne için?"], ["**3 sn**", "Takip mesafesi"], ["**5 sn**", "Otoyolda sinyal"], ["**10 sn**", "İleriyi tarama"], ["**24 saat**", "Yaralanmayı polise bildirme"], ["**10 gün**", "SR-1 ve adres değişikliği"]] },
+  { tbl: [["Süre", "Ne için?"], ["**5 gün**", "Araç satışını DMV'ye bildirme"], ["**3 sn**", "Takip mesafesi"], ["**5 sn**", "Otoyolda sinyal"], ["**10 sn**", "İleriyi tarama"], ["**24 saat**", "Yaralanmayı polise bildirme"], ["**10 gün**", "SR-1 ve adres değişikliği"]] },
   { tip: "Sınavda **'always', 'never', 'only'** geçen şıklara dikkat et: çoğu zaman yanlıştır, ama her zaman değil. En güvenli ve en sabırlı davranış genelde doğru cevaptır." },
 ], [["Fit (yaklaşık 30 cm)", "Foot / feet (ft)"], ["Mil/saat", "Miles per hour (mph)"], ["Güvenli", "Safe"]],
 ["15 ft: musluk ve ray. 20 ft: yaya geçidi. 3 ft: bisiklet.", "300 arkadan, 500 karşıdan.", "Hız: 10, 15, 25, 55, 65."], [
@@ -291,8 +293,38 @@ T("Son tekrar: bütün rakamlar", 4, "Sınavdan önceki akşam bunu oku. **Flash
   Q("Which one takes 24 hours, not 10 days?|Hangisinin süresi 10 gün değil 24 saattir?", "Reporting an injury collision to the police|Yaralamalı kazayı polise bildirmek", ["Sending the SR-1 to DMV|SR-1'i DMV'ye göndermek", "Telling DMV your new address|Yeni adresi DMV'ye bildirmek", "Asking for a DMV hearing after a DUI arrest|DUI sonrası DMV duruşması istemek"], "Diğer üçü 10 gün.|The other three are 10 days.")]),
 ], { t: "California Driver's Handbook (DMV)", url: "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" });
 
-/* Gerçek sınav ölçüsünde deneme: konulardan dengeli 36 soru, geçmek için 30 doğru (pages/Quiz.jsx). */
-DM.mock = { id: "deneme-dmv", n: 36, pass: 30 };
+/* Sonradan eklenenler: [konu sırası, soru]. Eski soruların numarası (ve kişilerin ilerlemesi) kaymasın diye sona eklenir.
+   DMV'nin dört örnek testinde sorulan konular; kendi cümlelerimizle, cevapları el kitabından. */
+DM.extra = [
+  [9, Q("Leaving the paved road to get past a slower car is…|Yavaş aracı geçmek için asfalttan çıkmak…", "never allowed|hiçbir zaman serbest değildir", ["fine when the car ahead is turning left|öndeki araç sola dönüyorsa serbesttir", "fine when your side has two lanes|yönünde iki şerit varsa serbesttir", "fine at low speed|düşük hızda serbesttir"], "Banketten sollama yok; yolun asfalt kısmında kal.|Stay on the main, paved part of the road.")],
+  [7, Q("What is the first step in parallel parking?|Paralel parkta ilk adım nedir?", "Stop beside the car in front of the space, then back in|Boşluğun önündeki aracın yanında durup geri geri girmek", ["Drive nose first into the space|Boşluğa burundan girmek", "Stop beside the car behind the space, then pull forward|Boşluğun arkasındaki aracın yanında durup öne ilerlemek", "Back up along the curb from the corner|Köşeden kaldırım boyunca geri gelmek"], "Araya yaklaşık 2 ft bırak, 45 derece açıyla gir.|Leave about 2 feet between the cars and back in at about 45 degrees.")],
+  [7, Q("Who may park next to this curb?|Bu kaldırımın yanına kim park edebilir?", "A disabled person with a placard or special plate|Engelli kartı ya da özel plakası olan kişi", ["Anyone who stays less than 15 minutes|15 dakikadan az kalan herkes", "Anyone who is loading or unloading|Yük ya da yolcu indirip bindiren herkes", "Any driver after 6 p.m.|18.00'den sonra herkes"], "Kısa süre için bile kartsız park edilmez.|Without a placard you may not park there, even for a minute.", "curbB")],
+  [8, Q("A school bus ahead turns on flashing yellow lights. You should…|Öndeki okul otobüsü sarı ışıklarını yakıp söndürüyor. Ne yapmalısın?", "slow down and get ready to stop|yavaşlayıp durmaya hazırlanmalıyım", ["stop at once and wait|hemen durup beklemeliyim", "pass it carefully on the left|soldan dikkatle geçmeliyim", "honk and keep your speed|korna çalıp hızımı korumalıyım"], "Birazdan kırmızı yanacak; o zaman durman şart.|Red lights come next, and then you must stop.")],
+  [12, Q("You sell your car. Tell DMV within…|Arabanı sattın. DMV'ye ne kadar sürede bildirirsin?", "5 days|5 gün", ["10 days|10 gün", "24 hours|24 saat", "30 days|30 gün"], "Adres değişikliği 10 gün, satış 5 gün.|An address change is 10 days, but a sale is 5.")],
+  [9, Q("Good drivers look at the road by…|İyi sürücü yola nasıl bakar?", "moving their eyes all the time|gözlerini sürekli gezdirerek", ["watching only the center of the road|yalnız yolun ortasına bakarak", "watching only the car in front|yalnız öndeki araca bakarak", "using high beams in fog|siste uzun far yakarak"], "Ayna, yanlar ve ileri: tek noktaya takılma.|Check the mirrors, the sides and the road ahead; don't stare.")],
+  [4, Q("A person in a motorized wheelchair is crossing in front of you. You should…|Önünde akülü sandalyedeki biri karşıya geçiyor. Ne yapmalısın?", "wait behind the line until the person has crossed|geçişi bitene kadar çizginin gerisinde beklemeliyim", ["go as soon as they are out of your lane|şeridimden çıkar çıkmaz geçmeliyim", "go if they slow down or stop|yavaşlar ya da dururlarsa geçmeliyim", "honk and drive around them|korna çalıp etrafından geçmeliyim"], "Tekerlekli sandalyedeki kişi yayadır.|A person in a wheelchair is a pedestrian.")],
+  [8, Q("Which is true about big trucks?|Büyük kamyonlar için hangisi doğru?", "Their large blind spots can hide your car|Geniş kör noktaları arabanı gizleyebilir", ["Their strong brakes stop them quickly|Güçlü frenleri çabuk durdurur", "Long trailers make them easier to steer|Uzun dorse dönmeyi kolaylaştırır", "They stop faster than cars when empty|Boşken otomobilden çabuk dururlar"], "55 mph'de durmaları 400 ft sürebilir.|At 55 mph they may need 400 feet to stop.")],
+  [12, Q("Which is a common cause of collisions?|Hangisi kazaların sık görülen bir sebebidir?", "A distracted driver|Dikkati dağılmış sürücü", ["Smooth traffic flow|Akıcı trafik", "Looking around often|Çevreye sık bakmak", "Leaving extra space|Fazla mesafe bırakmak"], "Fazla hız ve yanlış dönüş de listede.|Unsafe speed and improper turns are on the list too.")],
+  [4, Q("You are stopped and want to turn left. Traffic is coming toward you. You must…|Duruyorsun ve sola döneceksin. Karşıdan araç geliyor. Ne yapmalısın?", "let any car go that is close enough to be a danger|tehlike olacak kadar yakın her araca yol vermeliyim", ["turn quickly before they arrive|onlar gelmeden hızla dönmeliyim", "turn if there are no pedestrians|yaya yoksa dönmeliyim", "flash your lights and turn|selektör yapıp dönmeliyim"], "Sola dönen yol verir.|The driver who turns left yields.")],
+  [7, Q("You park on a hill and set the parking brake. You should also…|Yokuşta park edip el frenini çektin. Başka ne yapmalısın?", "leave the car in park, or in gear if it is manual|aracı P'de, düz vitesse viteste bırakmalıyım", ["leave it in neutral|boşta bırakmalıyım", "keep the wheels parallel to the road|tekerleri yola paralel tutmalıyım", "leave the engine running|motoru çalışır bırakmalıyım"], "Tekerlekleri de doğru yöne çevir.|Turn your wheels the right way, too.")],
+  [0, Q("A 17-year-old got a license eight months ago. Alone, they may drive…|17 yaşındaki biri sekiz ay önce ehliyet aldı. Tek başına ne zaman sürebilir?", "between 5 a.m. and 11 p.m.|05.00 ile 23.00 arasında", ["at any time|her zaman", "between 7 a.m. and 8 p.m.|07.00 ile 20.00 arasında", "only on weekends|yalnız hafta sonu"], "18 yaş altında ilk 12 ay gece yasağı var. Sen 18 olduğun için sana uygulanmaz.|Drivers under 18 have a night limit for the first 12 months.")],
+  [5, Q("You turn left from a one-way street onto another one-way street. Start from…|Tek yönlü yoldan tek yönlü yola sola döneceksin. Nereden başlarsın?", "the far-left lane|en sol şeritten", ["the lane nearest the middle|ortaya en yakın şeritten", "any lane that is free|boş olan herhangi bir şeritten", "the right lane|sağ şeritten"], "Yol tek yönlü olduğu için en sol şerit sola en yakın olandır.|On a one-way street the far-left lane is the closest one to your turn.")],
+  [11, Q("Your phone rings and you have no hands-free device. You should…|Telefonun çalıyor ve eller serbest cihazın yok. Ne yapmalısın?", "let it go to voicemail|sesli mesaja düşmesini beklemeliyim", ["answer and keep it short|açıp kısa kesmeliyim", "answer only at a red light|yalnız kırmızı ışıkta açmalıyım", "answer and hold it low|açıp aşağıda tutmalıyım"], "Kırmızı ışıkta da sürücüsün.|You are still driving while you wait at a light.")],
+  [5, Q("You finish a right turn in…|Sağa dönüşü hangi şeritte bitirirsin?", "the lane closest to the right edge of the road|yolun sağ kenarına en yakın şeritte", ["any lane that is empty|boş olan herhangi bir şeritte", "the lane closest to the left edge|sol kenara en yakın şeritte", "the center turn lane|orta dönüş şeridinde"], "Sağdan başla, sağda bitir.|Start on the right and end on the right.")],
+  [8, Q("When must you obey a crossing guard?|Geçit görevlisine ne zaman uymalısın?", "Always|Her zaman", ["Only during school hours|Yalnız okul saatlerinde", "Only if children are there|Yalnız çocuk varsa", "Only at a red light|Yalnız kırmızı ışıkta"], "Işık yeşil olsa bile onun dediği geçer.|Follow the guard even when the light says something else.")],
+  [8, Q("Traffic is slow and there are railroad tracks ahead. You should…|Trafik ağır ve ileride tren rayı var. Ne yapmalısın?", "wait until there is room to clear the tracks completely|rayları tamamen geçecek yer açılana kadar beklemeliyim", ["follow the car ahead onto the tracks|öndeki aracın peşinden raya girmeliyim", "wait on the tracks for the light to change|ışığın değişmesini rayda beklemeliyim", "cross slowly while honking|korna çalarak yavaşça geçmeliyim"], "Rayın üstünde hiçbir zaman durulmaz.|Never stop on the tracks.")],
+  [6, Q("You drive at the posted limit. Can you still get a speeding ticket?|Tabeladaki hızda gidiyorsun. Yine de hız cezası alabilir misin?", "Yes, if the road or weather calls for a slower speed|Evet, yol ya da hava daha yavaş gitmeyi gerektiriyorsa", ["No, never at or below the limit|Hayır, sınırda ya da altında asla", "Only if you enter a sharp curve|Yalnız keskin viraja girersem", "Only in a school zone|Yalnız okul bölgesinde"], "Temel hız kuralı: şartlara göre güvenli olan hız.|The Basic Speed Law depends on conditions, not only on the sign.")],
+  [10, Q("Dust or smoke makes it hard to see. Turn on your…|Toz ya da duman görüşü azaltıyor. Neyi yakmalısın?", "headlights|farları", ["parking lights|park lambalarını", "hazard lights|dörtlüleri", "inside lights|iç lambayı"], "Kısa far kullan. Yalnız park lambasıyla sürmek yasak.|Use low beams. Driving with only parking lights is illegal.")],
+];
+/* DMV'nin örnek testlerinde geçen konular (Quiz: "dmv-ornek"). Sorunun İngilizcesinin başı yeterli; bulunmazsa derleme durur. */
+DM.core = ["Leaving the paved road", "You are near a railroad crossing", "What is the first step in parallel", "When you enter a freeway", "Dim your high beams when an oncoming", "Who may park next to this curb", "A school bus ahead turns on flashing yellow", "The Basic Speed Law", "You sell your car", "Good drivers look",
+  "A person in a motorized wheelchair", "Which is true about big trucks", "Which is a common cause", "Someone is seriously hurt while", "You are stopped and want to turn left", "You park on a hill and set", "A 17-year-old got", "You turn left from a one-way", "When must you report a collision to DMV", "Roads are most slippery",
+  "Which curb color means no stopping", "Two sets of solid double yellow", "You are turning right at the next corner", "The posted limit is 65", "When may you park in the crosshatched", "Your phone rings", "The light is green, but traffic", "You finish a right turn", "When must you obey a crossing guard",
+  "Wearing headphones", "Traffic is slow and there are railroad", "Someone is following you too closely", "You drive at the posted limit", "Dust or smoke", "A flashing yellow light at an intersection", "The pedestrian signal shows a flashing hand", "Where may you keep an open bottle"];
+
+/* Gerçek sınav ölçüsünde deneme: konulardan dengeli 36 soru, geçmek için 30 doğru, soru başına 3 şık (pages/Quiz.jsx). */
+DM.mock = { id: "deneme-dmv", n: 36, pass: 30, sample: "dmv-ornek",
+  official: [1, 2, 3, 4].map(k => "https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/sample-class-c-" + (k % 2 ? "drivers-" : "") + "written-test-" + k + "/") };
 DM.decks = [{ id: "dmv-rakam", name: "Rakamlar", desc: "Durum → sayı", cards: [
   ["Bisikletliyi geçerken bırakılan boşluk", "3 ft"], ["Yangın musluğuna park mesafesi", "15 ft"], ["Yaya geçidine park mesafesi", "20 ft"], ["Engelli rampasına park mesafesi", "3 ft"],
   ["Tren gelirken raydan durma mesafesi", "15 ft"], ["Dönüşten önce sinyal", "100 ft"], ["Otoyolda şerit değiştirmeden önce sinyal", "5 saniye"], ["Orta dönüş şeridinde en fazla", "200 ft"],
@@ -302,7 +334,7 @@ DM.decks = [{ id: "dmv-rakam", name: "Rakamlar", desc: "Durum → sayı", cards:
   ["Görünmeyen tren geçidi hız sınırı", "15 mph"], ["Duran otobüsü ya da tramvayı geçme", "10 mph"], ["Bölünmemiş iki şeritli yol", "55 mph"], ["Otoyolların çoğu", "65 mph"],
   ["21 yaş altı alkol sınırı", "%0,01"], ["21 yaş ve üstü alkol sınırı", "%0,08"], ["Alkol testini reddetmenin cezası", "1 yıl ehliyetsiz"], ["SR-1 için hasar sınırı ve süre", "1.000 $ üstü, 10 gün"],
   ["Yaralamalı kazayı polise bildirme", "24 saat"], ["En az sigorta", "30.000 / 60.000 / 15.000 $"], ["Askıya alma için puan", "12 ayda 4, 24 ayda 6, 36 ayda 8"], ["Çocuk koltuğu sınırı", "8 yaş ya da 4 ft 9 in"],
-  ["Islak yolda yavaşlama", "5–10 mph"], ["Sıkışmış karda", "Hızı yarıya indir"], ["Buzda en fazla", "5 mph"], ["Cebe çekilip yol verme", "Arkanda 5 araç varsa"],
+  ["Islak yolda yavaşlama", "5–10 mph"], ["Sıkışmış karda", "Hızı yarıya indir"], ["Buzda en fazla", "5 mph"], ["Cebe çekilip yol verme", "Arkanda 5 araç varsa"], ["Aracını satınca DMV'ye bildirme", "5 gün"], ["Yeni adresi DMV'ye bildirme", "10 gün"],
 ].map(([f, b]) => ({ f, b, x: "Ehliyet" })) }];
 
 export default [DM];

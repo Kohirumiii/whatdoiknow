@@ -35,7 +35,7 @@ core.PLACEMENT.forEach((z, i) => { if (full.PLACEMENT[i].length !== z.qs) fail(z
 for (const [k, ts] of Object.entries(core.TOPICS)) if ((full.LEARN[k] || []).length < ts.length) fail(k, "bazı konuların anlatımı yok");
 
 /* 2. Sayfalar */
-const PAGES = [["ana", ""], ["dmv", "ders/DM/konu/2"], ["dmvtest", "ders/DM/testler"], ["dmvsinav", "test/deneme-dmv"], ["menu", "dersler"], ["ders", "ders/KM"], ["konu", "ders/KM/konu/0"], ["testler", "ders/KM/testler"], ["kartlar", "ders/KM/kartlar"], ["test", "test/karisik"], ["hedefler", "hedefler"], ["postit", "notlar"], ["ben", "ben"]];
+const PAGES = [["ana", ""], ["dmv", "ders/DM/konu/2"], ["dmvtest", "ders/DM/testler"], ["dmvsinav", "test/deneme-dmv"], ["dmvornek", "test/dmv-ornek"], ["menu", "dersler"], ["ders", "ders/KM"], ["konu", "ders/KM/konu/0"], ["testler", "ders/KM/testler"], ["kartlar", "ders/KM/kartlar"], ["test", "test/karisik"], ["hedefler", "hedefler"], ["postit", "notlar"], ["ben", "ben"]];
 const SIZES = [[320, 640], [390, 844], [768, 1024], [1366, 650], [1920, 960], [2560, 1265]];
 const seed = `(()=>{const t=new Date().toISOString();const a=["seviye-muhasebe:0","seviye-muhasebe:1","seviye-cince:0","seviye-cince:1"].map(q=>({id:"s"+q,user_id:"local",quiz:"konu:"+q,subject:"x",kind:"topic",level:0,score:3,total:3,wrong:[],asked:[],part:true,created_at:t}));
 localStorage.setItem("wdik-attempts",JSON.stringify(a));localStorage.setItem("wdik-name",JSON.stringify("KOHI"));})();`;

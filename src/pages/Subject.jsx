@@ -3,7 +3,7 @@
 import { Link, NavLink, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { DeckList } from "./Cards.jsx";
-import { subjectOf, lastPlacement, placeName, placeNameEn } from "../lib/quiz.js";
+import { subjectOf, mockOf, lastPlacement, placeName, placeNameEn } from "../lib/quiz.js";
 import { QuizCard, Feed, TopicMap } from "./parts.jsx";
 import { subjectColor } from "../lib/beans.js";
 import { metaOf } from "../lib/subjectMeta.js";
@@ -67,13 +67,13 @@ function Yol({ s }) {
   </>;
 }
 
-/* Gerçek sınav ölçüsünde deneme: her açılışta başka sorular. */
-function MockCard({ m, rows }) {
-  const best = rows.reduce((b, r) => Math.max(b, r.score), 0);
-  return <Link className="mockcard" to={"/test/" + m.id}>
-    <span className="mk">DMV</span>
-    <span><b>Practice exam</b><small>{m.n} questions · {m.pass} correct to pass · new questions every time</small>
-      <small>{rows.length ? <>Last: <b>{rows[0].score}/{m.n}</b> · Best: <b>{best}/{m.n}</b> · Passed {rows.filter(r => r.score >= m.pass).length} of {rows.length}</> : "Not taken yet"}</small></span>
+/* Gerçek sınav ölçüsünde deneme (her açılışta başka sorular) ve DMV'nin örnek testlerindeki konular. */
+function MockCard({ id, badge, title, text, rows }) {
+  const m = mockOf(id), best = rows.reduce((b, r) => Math.max(b, r.score), 0);
+  return <Link className="mockcard" to={"/test/" + id}>
+    <span className="mk">{badge}</span>
+    <span><b>{title}</b><small>{m.n} questions · {m.pass} correct to pass · {text}</small>
+      <small>{rows.length ? <>Last: <b>{rows[0].score}/{rows[0].total}</b> · Best: <b>{best}/{m.n}</b> · Passed {rows.filter(r => r.score >= m.pass).length} of {rows.length}</> : "Not taken yet"}</small></span>
     <span className="go">Start →</span>
   </Link>;
 }
@@ -86,9 +86,11 @@ function Tab({ s }) {
     const L = lessonOf(pid, i), d = topicDone(attempts, uid, pid, i);
     return <li key={i}><Link to={`${base}/konu/${i}`}><span className={"tnum" + (d ? " on" : "")}>{d ? "✓" : i + 1}</span>
       <span><b>{t.name}</b><small>{L ? `~${L.mins} dk okuma · ${L.terms?.length || 0} terim` : "Anlatım yazılıyor · kaynaklar ve mini kontrol hazır"}</small></span></Link></li>; })}</ol>;
-  const mock = s.placement?.mock, ids = new Set([pid, mock?.id, ...s.quizzes.map(z => z.id)]);
+  const mock = s.placement?.mock, ids = new Set([pid, mock?.id, mock?.sample, ...s.quizzes.map(z => z.id)]);
   if (tab === "testler") return <><div className="grid">
-    {mock && <MockCard m={mock} rows={attempts.filter(r => r.user_id === uid && r.quiz === mock.id && !r.part)} />}
+    {mock && [[mock.id, "DMV", "Practice exam", "new questions every time"], [mock.sample, "40", "DMV sample topics", "everything DMV's own four sample tests ask about"]].map(([id, badge, title, text]) =>
+      <MockCard key={id} id={id} badge={badge} title={title} text={text} rows={attempts.filter(r => r.user_id === uid && r.quiz === id && !r.part)} />)}
+    {mock && <p className="official">DMV's own sample tests (10 questions each, in English): {mock.official.map((u, i) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">Test {i + 1} ↗</a>)}</p>}
     {s.placement && !mock && <QuizCard z={s.placement} attempts={attempts} uid={uid} showSubject={false} />}
     {s.quizzes.map(z => <QuizCard key={z.id} z={z} attempts={attempts} uid={uid} showSubject={false} />)}
   </div>
