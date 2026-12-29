@@ -28,10 +28,15 @@ if (hasMoved()) { /* eski adres: ilerleme varsa sor, yoksa doğrudan yeni adrese
   </StrictMode>
 );
 
-/* Site açıkken yeni sürüm yayınlanırsa eski parçalar bulunamaz: bir kez yenile. */
+/* Yeni sürüm yayılırken bazı parçalar birkaç dakika bulunamayabilir: en fazla üç kez, giderek bekleyerek yenile. */
 window.addEventListener("vite:preloadError", e => {
-  try { if (Date.now() - (+sessionStorage.getItem("wdik-reload") || 0) < 60000) return; sessionStorage.setItem("wdik-reload", Date.now()); } catch { return; }
-  e.preventDefault(); location.reload();
+  let n = 0;
+  try { const o = JSON.parse(sessionStorage.getItem("wdik-reload") || "{}"); n = Date.now() - (o.t || 0) < 120000 ? o.n || 0 : 0; } catch { return; }
+  if (n >= 3 || window.__wdikReload) return;
+  window.__wdikReload = setTimeout(() => {
+    try { sessionStorage.setItem("wdik-reload", JSON.stringify({ t: Date.now(), n: n + 1 })); } catch { return; }
+    location.reload();
+  }, [0, 5000, 15000][n]);
 });
 
 /* Telefona kurulum (PWA): sadece yayındaki sitede. */
