@@ -2,10 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useData } from "../state.jsx";
-import { beansOf, subjectColor } from "../lib/beans.js";
+import { beansOf } from "../lib/beans.js";
 import { Bean, BeanRain } from "./icons.jsx";
 import { TopicMap } from "./parts.jsx";
 import { metaOf } from "../lib/subjectMeta.js";
+import { usePhone } from "../lib/screen.js";
+import { Board, Cafe, Focus, Glass, Steps } from "./Cafe.jsx";
 import RoadPic from "./RoadPic.jsx";
 import { NAME_EN } from "../lib/names.js";
 import { QUIZZES, PASS, L, placeNameEn, shuffle, makeItem, findQuiz, lockedBy, near, placementResult, reviewPlan, questionOf, mockOf, mockItems } from "../lib/quiz.js";
@@ -32,7 +34,7 @@ const fresh = (z, items, full) => ({ z, items, full, view: "quiz", i: 0, picks: 
 
 export default function Quiz() {
   const { id } = useParams();
-  const nav = useNavigate();
+  const nav = useNavigate(), phone = usePhone();
   const { uid, attempts, status, add } = useData();
   const ready = status !== "wait";
   const [st, setSt] = useState(null);
@@ -132,19 +134,20 @@ export default function Quiz() {
     }).then(row => { setSavedId(row.id); setSaveMsg("Score saved."); }, e => { console.error(e); setSaveMsg("Your score was not saved. Check your connection."); });
   }, [st, add]);
 
-  if (!ready || !st) return <p className="hint">Loading…</p>;
+  if (!ready || !st) return <Cafe left={<div className="pinned2 paper sh" />}><Board className="bp"><p>Loading…</p></Board></Cafe>;
   if (st === "none") {
     const z = findQuiz(id), lock = z && lockedBy(attempts, uid, z);
-    return <div className="soon"><h1>{lock ? "This test is locked" : id === "tekrar" ? "Nothing to review" : "Test not found"}</h1>
+    return <Cafe code={z?.code}><Board className="bp"><div className="ending">{z && <Glass img={metaOf(z.code).img} w={110} />}<h1>{lock ? "This test is locked" : id === "tekrar" ? "Nothing to review" : "Test not found"}</h1>
       <p>{lock ? `First get ${Math.round(PASS * 100)}% on ${lock.lesson}.` : id === "tekrar" ? "No missed questions are due today." : "The link may be wrong."}</p>
-      <Link className="solid" to={z ? "/ders/" + encodeURIComponent(z.code) : id === "tekrar" ? "/" : "/dersler"}>{z ? "Back to the subject" : id === "tekrar" ? "Home" : "Open the menu"}</Link></div>;
+      <Link className="solid" to={z ? "/ders/" + encodeURIComponent(z.code) : id === "tekrar" ? "/" : "/dersler"}>{z ? "Back to the subject" : id === "tekrar" ? "Home" : "Open the menu"}</Link></div></Board></Cafe>;
   }
 
   const back = st.z.code && st.z.id !== "karisik" && st.z.id !== "tekrar" ? "/ders/" + encodeURIComponent(st.z.code) : "/";
+  const code = back === "/" ? undefined : st.z.code, name = st.z.en || metaOf(st.z.code).en || st.z.subject;
   const head = (suffix = "") => (
-    <div className="bar"><div><h1>{st.z.en || metaOf(st.z.code).en || st.z.subject}{suffix}</h1><div className="sub">{st.z.start ? "Placement test" : st.z.lesson}{st.z.title && !st.z.start ? <> · <span lang={st.z.pass ? undefined : "tr"}>{st.z.title}</span></> : ""}
-      {st.z.doc && /^https:\/\//.test(st.z.doc) && <> · <a className="doc" href={st.z.doc} target="_blank" rel="noopener noreferrer">{st.z.source ? "Open the source" : "Open the lesson"}</a></>}{st.z.source && <><br /><small className="srcnote">{st.z.source}</small></>}</div></div>
-      <Link className="ghost" to={back}>← {back === "/" ? "Home" : "Leave"}</Link></div>
+    <header className="bh qh"><div><h1>{name}{suffix}</h1><p>{st.z.start ? "Placement test" : st.z.lesson}{st.z.title && !st.z.start ? <> · <span lang={st.z.pass ? undefined : "tr"}>{st.z.title}</span></> : ""}
+      {st.z.doc && /^https:\/\//.test(st.z.doc) && <> · <a className="doc" href={st.z.doc} target="_blank" rel="noopener noreferrer">{st.z.source ? "Open the source" : "Open the lesson"}</a></>}{st.z.source && <><br /><small className="srcnote">{st.z.source}</small></>}</p></div>
+      <Link className="ghost" to={back}>← {back === "/" ? "Home" : "Leave"}</Link></header>
   );
 
   if (st.view === "done") {
@@ -155,7 +158,7 @@ export default function Quiz() {
     const exam = st.full && st.z.pass, left = exam ? ok - st.z.pass : 0;
     const msg = exam ? (left >= 3 ? "You are ready. Get the same result once more." : left >= 0 ? `You passed, but only just: ${left + 1} more wrong and you would have failed. Aim for ${st.z.pass + 3}.` : `Not passed: you needed ${-left} more. See your weak topics below.`) : p >= 80 ? "Great! You know this well." : p >= 50 ? "Going well. Look at the ones you missed." : "Read the lesson once more, then try again.";
     return (
-      <>
+      <Cafe code={code} left={<div className="pinned2 paper sh"><i className="cpin" aria-hidden="true" /><Sheet st={st} /></div>}><Board className="bp qres">
         {head(": result")}
         <p className="saved" role="status">{saveMsg}</p>
         {!isPlace && pass && <BeanRain />}
@@ -174,7 +177,6 @@ export default function Quiz() {
                 {ok < n && <button className="ghost" onClick={onlyWrong}>Only the missed ones</button>}
               </div>
             </div>
-            <div style={{ marginTop: 20 }}><Sheet st={st} /></div>
           </div>
           <div className="review">
             {st.items.map((it, k) => { const pk = st.picks[k], good = pk === it.a, dir = it.ar ? "auto" : undefined;
@@ -182,48 +184,46 @@ export default function Quiz() {
                 <div dir={dir}>{good ? <span className="c">✓ {it.opts[it.a]}</span> : <><span className="y">✗ Your answer: {it.opts[pk]}</span><br /><span className="c">✓ Correct: {it.opts[it.a]}</span></>}<br />{it.why}{it.we && <small className="qt">{it.we}</small>}</div></div>; })}
           </div>
         </div>
-      </>
+      </Board></Cafe>
     );
   }
 
   const it = st.items[st.i], p = st.picks[st.i], s = st.sel[st.i], n = st.items.length, last = st.picks.every(x => x !== null);
   const dir = it.ar ? "auto" : undefined;
-  return (
-    <>
-      {head()}
-      {st.z.pass && <div className="exambar"><span>{(() => { const w = st.items.filter((x, k) => st.picks[k] !== null && st.picks[k] !== x.a).length, lim = n - st.z.pass; return !st.full ? "You are redoing the ones you missed." : w > lim ? <><b>{w}</b> wrong, the limit is {lim}. Finish it to see your weak topics.</> : <>Wrong: <b>{w}</b> of {lim} allowed</>; })()}</span>
-        <button className="ghost sm" aria-pressed={enOnly} onClick={flipEn}>{enOnly ? "Show Turkish" : "English only"}</button></div>}
-      <div className={"lay" + (st.z.pass && enOnly && p === null ? " enonly" : "")} style={{ "--sc": subjectColor(st.z.code) }}>
-        <section aria-live="polite" ref={secRef}>
-          <div className="qno">Question {st.i + 1} / {n}{st.z.id === "karisik" || st.z.id === "tekrar" ? " · " + (NAME_EN.get(it.src) || it.src) : ""}</div>
-          {it.pic && <RoadPic k={it.pic} size={150} />}
-          <p className="q" dir={dir}><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
-          <div className="opts">
-            {it.opts.map((o, j) => {
-              let c = "opt";
-              if (p !== null) c += j === it.a ? " ok" : j === p ? " bad" : " dim"; else if (j === s) c += " sel";
-              return <button key={j} className={c} disabled={p !== null} aria-pressed={p === null ? j === s : undefined} onClick={() => pick(j)}><span className="b">{L[j]}</span><bdi dir={dir}>{o}{it.ot?.[j] && <small className="ot">{it.ot[j]}</small>}</bdi></button>;
-            })}
-          </div>
-          {p === null ? <>
-            <div className="next">
-              <button className="solid" data-confirm disabled={s === null} onClick={answer}>Answer</button>
-              <button className="ghost" disabled={!st.undo.length} title="Ctrl+Z" onClick={() => step(true)}>Undo</button>
-              <button className="ghost" disabled={!st.redo.length} title="Ctrl+Y" onClick={() => step(false)}>Redo</button>
-            </div>
-            <p className="keys">Keys: A, B, C, D or 1–4 to pick, Enter to answer. Ctrl+Z undoes, Ctrl+Y redoes.</p>
-          </> : <>
-            <div className={"fb " + (p === it.a ? "ok" : "bad")}><b>{p === it.a ? "✓ Correct!" : "✗ Wrong. The answer is " + L[it.a]}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>
-            <div className="next">
-              {last ? <button className="solid" onClick={() => { window.scrollTo?.(0, 0); up(() => ({ view: "done" })); }}>See result</button>
-                : <button className="solid" onClick={next}>Next question</button>}
-              <span className="keys">Enter to continue</span>
-            </div>
-          </>}
-        </section>
-        <Sheet st={st} onRow={goRow} />
+  const wrongN = st.items.filter((x, k) => st.picks[k] !== null && st.picks[k] !== x.a).length, lim = n - (st.z.pass || 0);
+  const seeResult = () => { window.scrollTo?.(0, 0); up(() => ({ view: "done" })); };
+  const exam = st.z.pass && <div className="exambar"><span>{!st.full ? "You are redoing the ones you missed." : wrongN > lim ? <><b>{wrongN}</b> wrong, the limit is {lim}.{!phone && " Finish it to see your weak topics."}</> : <>Wrong: <b>{wrongN}</b> of {lim} allowed</>}</span>
+    <button className="ghost sm" aria-pressed={enOnly} onClick={flipEn}>{enOnly ? "Show Turkish" : "English only"}</button></div>;
+  const from = st.z.id === "karisik" || st.z.id === "tekrar" ? NAME_EN.get(it.src) || it.src : "";
+  const question = <section aria-live="polite" ref={secRef} className={st.z.pass && enOnly && p === null ? "enonly" : ""}>
+    {!phone && <div className="qno">Question {st.i + 1} / {n}{from && " · " + from}</div>}
+    {phone && from && <div className="qno">{from}</div>}
+    {it.pic && <RoadPic k={it.pic} size={phone ? 110 : 150} />}
+    <p className="q" dir={dir}><bdi>{it.q}</bdi>{it.qt && <small className="qt">{it.qt}</small>}</p>
+    <div className="opts">
+      {it.opts.map((o, j) => {
+        let c = "opt";
+        if (p !== null) c += j === it.a ? " ok" : j === p ? " bad" : " dim"; else if (j === s) c += " sel";
+        return <button key={j} className={c} disabled={p !== null} aria-pressed={p === null ? j === s : undefined} onClick={() => pick(j)}><span className="b">{p === null ? L[j] : j === it.a ? "✓" : j === p ? "✗" : L[j]}</span><bdi dir={dir}>{o}{it.ot?.[j] && <small className="ot">{it.ot[j]}</small>}</bdi></button>;
+      })}
+    </div>
+    {p !== null && <div className={"fb paper " + (p === it.a ? "ok" : "bad")}><b>{p === it.a ? "✓ Correct!" : "✗ Not quite. The answer is " + L[it.a] + "."}</b>{it.why}{it.we && <small className="qt">{it.we}</small>}</div>}
+    {!phone && (p === null ? <>
+      <div className="next">
+        <button className="solid" data-confirm disabled={s === null} onClick={answer}>Answer</button>
+        <button className="ghost" disabled={!st.undo.length} title="Ctrl+Z" onClick={() => step(true)}>Undo</button>
+        <button className="ghost" disabled={!st.redo.length} title="Ctrl+Y" onClick={() => step(false)}>Redo</button>
+        <p className="keys">Keys: A, B, C, D or 1–4 to pick, Enter to answer. Ctrl+Z undoes, Ctrl+Y redoes.</p>
       </div>
-    </>
+    </> : <div className="next">{last ? <button className="solid" onClick={seeResult}>See result</button> : <button className="solid" onClick={next}>Next question</button>}<span className="keys">Enter to continue</span></div>)}
+  </section>;
+  if (phone) return <Focus code={code} close={back} top={<><h1 className="sr">{name}</h1><Steps n={n} i={st.i} /></>} count={`${st.i + 1} / ${n}`}
+    foot={p === null ? <button className="solid bigb" data-confirm disabled={s === null} onClick={answer}>{s === null ? "Tap your answer" : "Answer"}</button> : last ? <button className="solid bigb" onClick={seeResult}>See result</button> : <button className="solid bigb" onClick={next}>Next question</button>}>
+    <Board className="lsn"><div className="lin">{exam}{question}</div></Board></Focus>;
+  return (
+    <Cafe code={code} left={<div className="pinned2 paper sh"><i className="cpin" aria-hidden="true" /><Sheet st={st} onRow={goRow} /></div>}>
+      <Board className="bp">{head()}{exam}{question}</Board>
+    </Cafe>
   );
 }
 

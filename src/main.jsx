@@ -6,6 +6,7 @@ import { DataProvider } from "./state.jsx";
 import Moved from "./pages/Moved.jsx";
 import { hasMoved, hasProgress, receiving, NEW_SITE } from "./lib/move.js";
 import "./styles.css";
+import "./cafe.css";
 
 /* Eski sitedeki linkler (#tarih-1) yeni adrese (#/test/tarih-1) gitsin. */
 const h = location.hash;

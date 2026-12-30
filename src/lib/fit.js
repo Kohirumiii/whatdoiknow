@@ -4,7 +4,7 @@ import { useLayoutEffect } from "react";
 
 const DESIGN_W = 1400, SIDE = 32, MIN = 0.72, MAX = 3;
 
-export function useSceneFit(ref) {
+export function useSceneFit(ref, off) {
   useLayoutEffect(() => {
     const el = ref.current; if (!el) return;
     const fit = () => {
@@ -25,5 +25,5 @@ export function useSceneFit(ref) {
     window.addEventListener("resize", fit);
     document.fonts?.ready.then(fit);
     return () => { ro.disconnect(); window.removeEventListener("resize", fit); };
-  }, [ref]);
+  }, [ref, off]);
 }

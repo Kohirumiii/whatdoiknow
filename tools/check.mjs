@@ -49,7 +49,7 @@ const measure = ({ MIN_TEXT, MIN_SCENE }) => {
   const texts = [...document.querySelectorAll("body *")].filter(e => own(e) && shown(e) && !e.closest("[aria-hidden=true],script,style,svg"));
   const box = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
   const hits = [];
-  document.querySelectorAll(".mitem,.nav,.stabs,.top,.sbar").forEach(g => {
+  document.querySelectorAll(".mitem,.mr2,.bnav,.csign,.ftabs,.phh").forEach(g => {
     const ts = texts.filter(e => g.contains(e)).map(e => [e, box(e)]);
     ts.forEach(([a, p], i) => ts.slice(i + 1).forEach(([b, q]) => {
       if (a.contains(b) || b.contains(a)) return;
@@ -57,7 +57,7 @@ const measure = ({ MIN_TEXT, MIN_SCENE }) => {
     }));
   });
   document.querySelectorAll(".mname b").forEach(e => { const t = e.textContent.trim(); if (shown(e) && !/\s/.test(t)) { const r = document.createRange(); r.selectNodeContents(e); if (r.getClientRects().length > 1) hits.push("bölünen kelime: " + t); } });
-  const para = [...document.querySelectorAll(".lbody p")].sort((a, b) => b.textContent.length - a.textContent.length)[0];
+  const para = [...document.querySelectorAll(".lbody p,.lbody li,.lintro")].sort((a, b) => b.textContent.length - a.textContent.length)[0];
   let line = 0;
   if (para) { const c = document.createElement("canvas").getContext("2d"), s = getComputedStyle(para); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; line = Math.round(para.clientWidth / (c.measureText(para.textContent).width / para.textContent.length)); }
   return {
@@ -85,7 +85,7 @@ for (const theme of ["dark", "light"]) for (const [w, h] of SIZES) {
     if (m.side > 0) fail(where, `yana ${m.side} px taşıyor`);
     if (m.small.length) fail(where, "çok küçük yazı: " + m.small.join(" | "));
     if (m.hits.length) fail(where, "üst üste binen yazı: " + m.hits.join(" | "));
-    if (w <= 760) { const off = await page.evaluate(() => { const t = document.querySelector(".stabs,.nav"); return t ? Math.round(innerHeight - t.getBoundingClientRect().bottom) : 0; }); if (off) fail(where, `alt menü ekranın altına yapışık değil (${off} px)`); }
+    if (w <= 760) { const off = await page.evaluate(() => { const t = document.querySelector(".bnav"); return t ? Math.round(innerHeight - t.getBoundingClientRect().bottom) : 0; }); if (off) fail(where, `alt menü ekranın altına yapışık değil (${off} px)`); }
     if (m.line > MAX_LINE) fail(where, `satırda ${m.line} karakter`);
     if (name === "konu" && w >= 1366 && theme === "dark") console.log(`Ders satırı ${w}px: ${m.line} karakter`);
     const cls = await page.evaluate(() => window.__cls); if (cls > MAX_CLS) fail(where, `kayma (CLS) ${cls.toFixed(2)}`);

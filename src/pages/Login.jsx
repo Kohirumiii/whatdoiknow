@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { sb } from "../lib/db.js";
+import { Board, Cafe } from "./Cafe.jsx";
 
 /* E-posta + şifre ile giriş. "Hesap aç" sadece ilk sefer için. */
 export default function Login() {
@@ -21,8 +22,7 @@ export default function Login() {
   }
 
   return (
-    <div className="center">
-      <form className="login" onSubmit={submit}>
+    <Cafe><Board className="bp"><form className="login" onSubmit={submit}>
         <h1>Study &amp; Coffee</h1>
         <p className="hint">Sign in to keep your progress the same on your phone and computer, and to see your partner's progress.</p>
         {mode === "up" && <label>Your name<input value={f.name} onChange={on("name")} required maxLength={40} autoComplete="nickname" placeholder="Like: kohi" /></label>}
@@ -34,8 +34,7 @@ export default function Login() {
           {mode === "in" ? "No account? Create one" : "Have an account? Sign in"}
         </button>
               <p className="hint"><Link to="/">Continue without an account</Link> · your progress stays in this browser.</p>
-      </form>
-    </div>
+      </form></Board></Cafe>
   );
 }
 

@@ -1,7 +1,5 @@
-import { NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { findQuiz } from "./lib/quiz.js";
-import { Bean, Icon } from "./pages/icons.jsx";
-import ThemeButton from "./pages/ThemeButton.jsx";
 import { useData } from "./state.jsx";
 import Login from "./pages/Login.jsx";
 import Oops from "./pages/Oops.jsx";
@@ -26,17 +24,9 @@ const Note = lazy(() => import("./pages/Note.jsx"));
 const Resource = lazy(() => import("./pages/Resource.jsx"));
 const wait = el => <Suspense fallback={<p className="hint">Loading…</p>}>{el}</Suspense>;
 
-/* Kafenin bölümleri. Etiketler bilinen kelimeler: Home, Menu, Goals, Post-its, Me. */
-const NAV = [
-  ["/", "Home", "home"],
-  ["/dersler", "Menu", "menu"],
-  ["/hedefler", "Goals", "goals"],
-  ["/notlar", "Post-its", "notes"],
-];
-
 export default function App() {
-  const { session, me, guest, remote } = useData();
-  const loc = useLocation(), inSubject = loc.pathname.startsWith("/ders/");
+  const { session, guest, remote } = useData();
+  const loc = useLocation(), inSubject = loc.pathname.startsWith("/ders/"), tool = /^\/(not|kaynak)\//.test(loc.pathname);
   useViewTransitions();
   useRouteChange();
   useEffect(() => {
@@ -45,24 +35,11 @@ export default function App() {
   }, []);
   if (session === undefined) return <div className="center"><p className="hint">Loading…</p></div>;
   return (
-    <div className={"shell" + (inSubject ? " insubj" : "") + (loc.pathname === "/" ? " home" : "")}>
-      {!inSubject && <header className="top">
-        <NavLink to="/" className="brand"><Bean size={24} /> Study &amp; Coffee</NavLink>
-        <nav className="nav" aria-label="Sections">
-          {NAV.map(([to, label, ic]) => (
-            <NavLink key={to} to={to} end={to === "/"} className="navi">
-              <span className="ni"><Icon n={ic} /></span><span>{label}</span>
-            </NavLink>
-          ))}
-          <NavLink to="/ben" className="navi">
-            <span className="ni avatar" aria-hidden="true" style={{ "--c": me?.color || "#7b4a2a" }}>{(me?.name || "?").slice(0, 1).toUpperCase()}</span><span>Me</span>
-          </NavLink>
-        </nav>
-        <ThemeButton />
-      </header>}
+    <div className={"shell" + (loc.pathname === "/" ? " home" : "")}>
       <main>
         <Oops>
-        <div className={"pgwrap" + (loc.pathname === "/" || /^\/(not|kaynak)\//.test(loc.pathname) ? "" : " grow")} key={inSubject ? "/ders/" + loc.pathname.split("/")[2] : loc.pathname}>
+        <div className={"pgwrap" + (tool ? " tool" : "")} key={inSubject ? "/ders/" + loc.pathname.split("/")[2] : loc.pathname}>
+        {tool && <Link className="crumb" to="/notlar">← Post-its</Link>}
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/dersler" element={<Subjects />} />
@@ -83,7 +60,7 @@ export default function App() {
         </div>
         </Oops>
       </main>
-      <StickyTab />
+      {!tool && <StickyTab />}
     </div>
   );
 }

@@ -17,3 +17,5 @@ export function attemptName(r) {
   const z = findQuiz(q); if (z) return { subject: en(z), what: z.start ? "placement test" : z.lesson };
   const base = String(r.subject || "").replace(/ \(.*\)$/, ""); return { subject: NAME_EN.get(base) || base, what: "" };
 }
+/* "Ch. 4: stok alım…" → önek küçük satıra iner, ad büyük harfle başlar */
+export const splitName = t => { const m = /^([^:]*\d[^:]*): (.+)$/.exec(t); return m ? [m[1], m[2][0].toLocaleUpperCase("tr") + m[2].slice(1)] : ["", t]; };

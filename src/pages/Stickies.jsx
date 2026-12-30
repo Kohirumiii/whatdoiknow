@@ -1,7 +1,7 @@
 /* Post-itler: her sayfanın sağ alt köşesinde küçük bir kâğıt. Basınca o sayfaya yapıştırdığın notlar açılır.
    "notes" tablosunda body = { sticky: true, page, color, text } olarak saklanır; yazarken kendiliğinden kaydolur. */
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { isSticky } from "../lib/menuPick.js";
 import { findQuiz, mockOf, subjectOf } from "../lib/quiz.js";
@@ -91,8 +91,11 @@ function Tab({ page }) {
     document.addEventListener("keydown", esc); document.addEventListener("pointerdown", out);
     return () => { document.removeEventListener("keydown", esc); document.removeEventListener("pointerdown", out); };
   }, [open]);
+  /* telefonda alt menüdeki sarı kâğıt bu olayı gönderir */
+  const toggleRef = useRef(toggle); toggleRef.current = toggle;
+  useEffect(() => { const f = () => toggleRef.current(); window.addEventListener("wdik-notes", f); return () => window.removeEventListener("wdik-notes", f); }, []);
   return (
-    <div className={"stickies" + (open ? " open" : "")} lang="en" ref={box}>
+    <div className={"stickies" + (open ? " open" : "")} lang="en" ref={box} onPointerDown={e => { if (e.target === e.currentTarget && open) close(); }}>
       {open && all.length > 0 && <div className={"pad" + (all.length > 1 ? " more" : "")} role="dialog" aria-label="Post-its on this page">
         {all.map((x, k) => <Sticky key={x.key} row={x.row} page={page} active={k === i} focus={!!x.draft}
           onSaved={id => setDrafts(ds => ds.map(d => d.key === x.key ? { ...d, id } : d))}
@@ -103,6 +106,7 @@ function Tab({ page }) {
         {open && <button onClick={add} aria-label="New post-it" title="New post-it">+</button>}
         <button className="stab-note" onClick={toggle} aria-expanded={open} aria-label={open ? "Close post-its" : n ? `Open ${n} post-its` : "Add a post-it"} title="Post-its for this page">{open ? "✕" : n || "+"}</button>
       </div>
+      {open && page !== "/notlar" && <Link className="allnotes" to="/notlar" onClick={close}>See all post-its</Link>}
     </div>
   );
 }

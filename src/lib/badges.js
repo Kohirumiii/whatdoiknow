@@ -26,7 +26,7 @@ export function badges(attempts, uid) {
     ["☕", "First sip", "Finish your first test", tests.length > 0],
     ["🃏", "Card fan", "Finish your first card session", mine.some(r => r.kind === CARD_KIND)],
     ["📈", "Level up", "Pass the first level in a placement test", tests.some(r => r.kind === "placement" && r.level >= 1)],
-    ["🔥", "7-day streak", "Study 7 days in a row", best >= 7, `longest: ${best} days`],
+    ["🔥", "7-day streak", "Study 7 days in a row", best >= 7, `longest: ${best} ${best === 1 ? "day" : "days"}`],
     ["🌋", "30-day streak", "Study 30 days in a row", best >= 30],
     ["💯", "100 right", "100 correct answers in tests", correct >= 100, `${correct}/100`],
     ["🏅", "500 right", "500 correct answers in tests", correct >= 500],

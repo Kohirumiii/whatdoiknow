@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { SUBJECTS, subjectOf, lastPlacement, placeNameEn, dayKey } from "../lib/quiz.js";
 import { subjectColor } from "../lib/beans.js";
@@ -7,6 +8,9 @@ import { lastOpened } from "../lib/vt.js";
 import { TOPICS } from "../lib/content.js";
 import { topicDone } from "../lib/learn.js";
 import { MAX_PICKS, useMenuPicks } from "../lib/menuPick.js";
+import { PALETTES } from "../lib/palettes.js";
+import { usePhone } from "../lib/screen.js";
+import { Board, Cafe, Glass, PhoneHead } from "./Cafe.jsx";
 import { Drink } from "./icons.jsx";
 
 const listed = new Set(MENU.flatMap(([, c]) => c)), rest = SUBJECTS.map(s => s.code).filter(c => !listed.has(c));
@@ -88,30 +92,54 @@ export function ChalkMenu() {
 
 /* Menü sayfası: bütün dersler. Kutucuğu işaretlenen içecek ana sayfadaki tahtada durur. */
 export default function Subjects() {
-  const { picks, toggle, reset, full } = useMenuPicks();
+  const { picks, toggle, reset, full } = useMenuPicks(), phone = usePhone();
+  if (phone) return <PhoneMenu picks={picks} toggle={toggle} reset={reset} full={full} />;
   return (
-    <>
-      <section className="hero" lang="en"><h1>Menu</h1><p>Tap a drink to open its table. Tick the box to put it on your board at the counter.</p></section>
-      <div className="pickbar" lang="en" role="status">
-        <span><b>{picks.length}</b> / {MAX_PICKS} on your board</span>
-        <small>{full ? "The board is full. Untick one to make room." : "Only you see your own board."}</small>
-        <button className="ghost sm" onClick={reset}>Reset to the classic 16</button>
-      </div>
-      <div className="menuboard" lang="en">
-        <p className="mtitle">KOHFEE <span>· menu ·</span></p>
-        <div className="msecs">
+    <Cafe here="/dersler" left={<div className="pinned2 paper pk" role="status"><i className="cpin" aria-hidden="true" /><p><b>{picks.length}</b> / {MAX_PICKS}<br />on your board</p>
+      <small>{full ? "The board is full. Untick one to make room." : "Only you see your own board."}</small><button className="solid" onClick={reset}>Reset to the classic 16</button></div>}>
+      <Board className="bp mb"><h1>KOHFEE <span>· menu ·</span></h1><p className="lead">Tap a drink to open its table. Tick the box to put it on your board at the counter.</p>
+        <div className="msecs2">
           {PAGE_COLS.map((secs, k) => <div key={k}>{secs.map(([title, codes]) => (
-            <section key={title} className="msec"><h3>{title}</h3><ul>{codes.map(c => {
+            <section key={title}><h2 className="fh"><span>{title}</span></h2><ul>{codes.map(c => {
               const on = picks.includes(c), name = metaOf(c).en || c;
               return <li key={c} className="mrow">
                 <label className={"mpick" + (on ? " on" : "")} title={on ? "On your board" : full ? "Your board is full" : "Put on your board"}>
                   <input type="checkbox" checked={on} disabled={!on && full} onChange={() => toggle(c)} aria-label={`Show ${name} on my board`} /><span aria-hidden="true" /></label>
-                <Item code={c} />
+                <Row code={c} />
               </li>;
             })}</ul></section>
           ))}</div>)}
         </div>
-      </div>
-    </>
+      </Board>
+    </Cafe>
+  );
+}
+function Row({ code }) {
+  const { uid, attempts } = useData(), s = subjectOf(code); if (!s) return null;
+  const m = metaOf(code), pid = s.placement?.id, ts = (pid && TOPICS[pid]) || [], done = ts.filter((_, i) => topicDone(attempts, uid, pid, i)).length;
+  const lp = pid && lastPlacement(attempts, uid, pid);
+  return (
+    <Link data-vt={code} className="mr2" to={"/ders/" + encodeURIComponent(code)} style={{ "--acc": PALETTES[code]?.acc, viewTransitionName: lastOpened() === code ? "hero" : undefined }}>
+      <Glass img={m.img} w={42} /><span className="mt"><b>{m.en || s.name}</b><i>{m.drinkEn}</i><small>{lp ? `Your level: ${placeNameEn(lp.level, code)}` : m.tagEn}</small></span>
+      <span className={"st" + (done ? " on" : "")}><b>{done}/{ts.length}</b>stops</span>
+    </Link>
+  );
+}
+
+/* Telefonda menü: tahtandaki içecekler tek ekranda. Eklemek için önce grup, sonra içecek seçilir. */
+function PhoneMenu({ picks, toggle, reset, full }) {
+  const loc = useLocation(), [view, setView] = useState(loc.state?.add ? "groups" : "board");
+  const count = `${picks.length} / ${MAX_PICKS}`, order = MENU.flatMap(([, c]) => c).filter(c => picks.includes(c));
+  if (view === "groups") return (
+    <Cafe key="g" here="/dersler"><PhoneHead title="Pick a group" onBack={() => setView("board")} right={count} />
+      <Board className="grp"><ul>{SECTIONS.map(([title, codes], i) => <li key={title}><button onClick={() => setView(i)}>{codes.slice(0, 3).map(c => <Glass key={c} img={metaOf(c).img} w={29} />)}<span><b>{title}</b><small>{codes.length} drinks · {codes.filter(c => picks.includes(c)).length} on your board</small></span><i aria-hidden="true">›</i></button></li>)}</ul></Board>
+      <button className="ghost wd" onClick={() => { reset(); setView("board"); }}>Reset to the classic 16</button></Cafe>);
+  if (view !== "board") return (
+    <Cafe key={view} here="/dersler"><PhoneHead title={SECTIONS[view][0]} onBack={() => setView("groups")} right={count} />
+      <ul className="addg">{SECTIONS[view][1].map(c => { const on = picks.includes(c), p = PALETTES[c]; return <li key={c}><button aria-pressed={on} disabled={!on && full} style={{ "--acc": p?.acc }} onClick={() => toggle(c)}><Glass img={metaOf(c).img} w={46} /><span><b>{metaOf(c).en}</b><small>{on ? "✓ On board" : full ? "Board full" : "+ Add"}</small></span></button></li>; })}</ul></Cafe>);
+  return (
+    <Cafe key="b" here="/dersler"><PhoneHead title="Your board" right={count} />
+      <Board className="gridb"><ul className="g4">{order.map(c => <li key={c}><Link to={"/ders/" + encodeURIComponent(c)}><Glass img={metaOf(c).img} w={44} /><span>{metaOf(c).en}</span></Link></li>)}</ul>{!order.length && <p>Your board is empty. Add your first drink below.</p>}</Board>
+      <button className="ghost wd" onClick={() => setView("groups")}>+ Add or remove a drink</button></Cafe>
   );
 }

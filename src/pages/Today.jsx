@@ -15,6 +15,9 @@ import { Bean, Drink } from "./icons.jsx";
 import { useMenuPicks } from "../lib/menuPick.js";
 import { TOPICS } from "../lib/content.js";
 import { topicDone } from "../lib/learn.js";
+import { splitName } from "../lib/names.js";
+import { usePhone } from "../lib/screen.js";
+import { Board, BottomNav, Cafe, Glass, PhoneHead } from "./Cafe.jsx";
 
 /* Bugün yeni kazanılan çekirdekler fincana düşsün (son bakıştan beri). */
 function useNewBeans(n) {
@@ -73,12 +76,25 @@ function MainPicker({ picks, main, setMain }) {
 export default function Today() {
   const { me, uid, attempts, status, errText, remote, tables } = useData();
   const scene = useRef(null), { picks, main, setMain } = useMenuPicks();
-  useSceneFit(scene);
+  const phone = usePhone();
+  useSceneFit(scene, phone);
   const place = picks.map(c => subjectOf(c)?.placement).filter(p => p && !lastPlacement(attempts, uid, p.id));
   const plan = reviewPlan(attempts, uid), wrong = plan.due.length, cardsDue = allDue(cardState(attempts, uid));
   const today = todayBeans(attempts, uid), drop = useNewBeans(today);
   const total = totalBeans(attempts, uid), days = streak(attempts, uid), next = nextStop(attempts, uid, picks, main);
   const m = next ? metaOf(next.code) : metaOf("KF");
+  const placeQ = place[0], stopTo = next ? `/ders/${encodeURIComponent(next.code)}/konu/${next.i}` : "/test/karisik";
+  if (phone) return (
+    <Cafe here="/"><PhoneHead title={"Hi, " + (me?.name || "Guest")} right={`${days}-day streak`} />
+      {status === "err" && <p className="msg">Could not load your data. Check your connection and refresh.</p>}
+      <Board className="upn"><div className="upw"><Glass img={m.img} w={108} alt={m.drinkEn} /><div><small className="ac">{next && next.code === main ? "My main drink" : "Next up"}</small><b>{next ? m.en : "Mixed 10"}</b><span lang={next ? "tr" : undefined}>{next ? splitName(next.topic)[1] : "Everything on your board is done"}</span>{next && <small>stop {next.i + 1} of {next.of}</small>}</div>
+        <MainPicker picks={picks} main={main} setMain={setMain} /></div><Link className="solid bigb" to={stopTo}>{next ? "Continue" : "Start"}</Link></Board>
+      <section className="bites"><h2>Quick bites</h2><ul>
+        {[["/kartlar", "cookie", "Flashcards", cardsDue > 0 ? `${cardsDue} due` : "practice"], wrong > 0 && ["/test/tekrar", "croissant", "Review", `${wrong} questions`], ["/test/karisik", "cake", "Mixed 10", "questions"], placeQ && ["/test/" + placeQ.id, "cupcake", "Placement", metaOf(placeQ.code).en]].filter(Boolean).map(([to, art, a, b]) =>
+          <li key={to}><Link to={to}><Art n={art} className="pic" /><i aria-hidden="true" /><span><b>{a}</b><small>{b}</small></span></Link></li>)}</ul></section>
+      <Link to="/hedefler" className="cupbar paper"><span><b>Today's cup</b><span>{today} / {DAILY_GOAL} beans</span></span><span className="track" aria-hidden="true"><span className="g" style={{ width: Math.min(100, today / DAILY_GOAL * 100) + "%" }} /></span></Link>
+    </Cafe>
+  );
   return (
     <>
       <div className="backdrop wallbg" aria-hidden="true" />
@@ -138,6 +154,7 @@ export default function Today() {
         </div>
         <div className="barfront" data-part aria-hidden="true"><i className="slab" /><i className="edge" /><i className="panel" /></div>
       </div>
+      <BottomNav here="/" />
     </>
   );
 }
