@@ -62,7 +62,7 @@ function Table({ tab }) {
         <section className="face brdin"><div>
           <div className="whos">
             <Glass img={T.m.img} w={118} alt={T.m.drinkEn} />
-            <div><h1>{T.m.en}</h1><p>{T.m.tagEn}</p><p className="dr">{T.m.drinkEn}</p>
+            <div><h1 style={{ "--len": Math.max(...T.m.en.split(" ").map(w => w.length)) }}>{T.m.en}</h1><p>{T.m.tagEn}</p><p className="dr">{T.m.drinkEn}</p>
               <div className="lv"><span className="cnt"><b>{T.count}</b>/{T.topics.length} stops</span>{levelLink(T)}</div></div>
           </div>
           <nav className="ftabs" aria-label={T.m.en + " sections"}>
@@ -99,7 +99,7 @@ function Topics({ T }) {
     <ol className={"way " + (n <= 5 ? "few" : n <= 8 ? "some" : "lots")}>
       {T.topics.map(t => <li key={t.i} className={t.done ? "on" : t.cur ? "cur" : ""}><Link to={t.to}>
         <span className="nd">{t.done ? <Tick /> : t.i + 1}</span>
-        <span className="tx"><b lang="tr">{t.name}{t.quiz && <small className="boss" title="This topic also has a full test"> ★</small>}</b>
+        <span className="tx"><b lang="tr">{t.name}{t.quiz && <small className="boss" title="This topic also has a full test">{"\u00a0★"}</small>}</b>
           <small>{t.pre && <span lang="tr">{t.pre} · </span>}{t.done ? <span className="sr">Done · </span> : t.cur && <><strong>Up next</strong> · </>}{t.mins ? `~${t.mins} min read` : "quick check ready"}</small></span>
         {t.cur && <span className="go" aria-hidden="true">→</span>}</Link></li>)}
     </ol>

@@ -35,8 +35,8 @@ core.PLACEMENT.forEach((z, i) => { if (full.PLACEMENT[i].length !== z.qs) fail(z
 for (const [k, ts] of Object.entries(core.TOPICS)) if ((full.LEARN[k] || []).length < ts.length) fail(k, "bazı konuların anlatımı yok");
 
 /* 2. Sayfalar */
-const PAGES = [["ana", ""], ["dmv", "ders/DM/konu/2"], ["dmvtest", "ders/DM/testler"], ["dmvsinav", "test/deneme-dmv"], ["dmvornek", "test/dmv-ornek"], ["menu", "dersler"], ["ders", "ders/KM"], ["konu", "ders/KM/konu/0"], ["testler", "ders/KM/testler"], ["kartlar", "ders/KM/kartlar"], ["test", "test/karisik"], ["hedefler", "hedefler"], ["postit", "notlar"], ["ben", "ben"], ["kart", "kartlar"], ["oturum", "kartlar/terim-km"]];
-const SIZES = [[320, 640], [390, 844], [768, 1024], [1366, 650], [1920, 960], [2560, 1265]];
+const PAGES = [["ana", ""], ["dmv", "ders/DM/konu/2"], ["dmvtest", "ders/DM/testler"], ["dmvsinav", "test/deneme-dmv"], ["dmvornek", "test/dmv-ornek"], ["menu", "dersler"], ["ders", "ders/KM"], ["muhasebe", "ders/MU"], ["inanc", "ders/FD"], ["konu", "ders/KM/konu/0"], ["testler", "ders/KM/testler"], ["kartlar", "ders/KM/kartlar"], ["test", "test/karisik"], ["hedefler", "hedefler"], ["postit", "notlar"], ["ben", "ben"], ["kart", "kartlar"], ["oturum", "kartlar/terim-km"]];
+const SIZES = [[320, 640], [390, 844], [768, 1024], [1200, 900], [1366, 650], [1920, 960], [2560, 1265]];
 const seed = `(()=>{const t=new Date().toISOString();const a=["seviye-muhasebe:0","seviye-muhasebe:1","seviye-cince:0","seviye-cince:1"].map(q=>({id:"s"+q,user_id:"local",quiz:"konu:"+q,subject:"x",kind:"topic",level:0,score:3,total:3,wrong:[],asked:[],part:true,created_at:t}));
 localStorage.setItem("wdik-attempts",JSON.stringify(a));localStorage.setItem("wdik-name",JSON.stringify("KOHI"));})();`;
 
@@ -57,13 +57,21 @@ const measure = ({ MIN_TEXT, MIN_SCENE }) => {
     }));
   });
   document.querySelectorAll(".mname b").forEach(e => { const t = e.textContent.trim(); if (shown(e) && !/\s/.test(t)) { const r = document.createRange(); r.selectNodeContents(e); if (r.getClientRects().length > 1) hits.push("bölünen kelime: " + t); } });
+  /* yazı kendi kutusundan (kâğıt, tahta, düğme) dışarı çıkmasın */
+  const out = [];
+  texts.forEach(e => {
+    const b = e.closest(".paper,.face>div,.brd,.csign nav,.bnav a,.bnav button,button,a.solid,a.ghost"); if (!b || e.closest(".scroll,pre")) return;
+    const B = b.getBoundingClientRect();
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(q => q.right > B.right + 1.5 || q.left < B.left - 1.5)) out.push(n.textContent.trim().slice(0, 24)); }
+  });
+  document.querySelectorAll(".loy ol").forEach(o => { const p = o.closest(".paper").getBoundingClientRect(); if ([...o.children].some(c => c.getBoundingClientRect().right > p.right - 4)) out.push("damga kartı"); });
   const para = [...document.querySelectorAll(".lbody p,.lbody li,.lintro")].sort((a, b) => b.textContent.length - a.textContent.length)[0];
   let line = 0;
   if (para) { const c = document.createElement("canvas").getContext("2d"), s = getComputedStyle(para); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; line = Math.round(para.clientWidth / (c.measureText(para.textContent).width / para.textContent.length)); }
   return {
     side: document.documentElement.scrollWidth - innerWidth,
     small: [...new Set(texts.filter(e => !e.classList.contains("sr") && tooSmall(e)).map(e => `${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 18)}" ${(parseFloat(getComputedStyle(e).fontSize) * zoomOf(e)).toFixed(1)}px`))].slice(0, 6),
-    hits: hits.slice(0, 4), line, empty: !document.querySelector("main")?.textContent.trim() || !!document.querySelector(".loading"),
+    hits: hits.slice(0, 4), out: [...new Set(out)].slice(0, 4), line, empty: !document.querySelector("main")?.textContent.trim() || !!document.querySelector(".loading"),
   };
 };
 
@@ -84,6 +92,7 @@ for (const theme of ["dark", "light"]) for (const [w, h] of SIZES) {
     if (m.empty) fail(where, "sayfa boş ya da yüklenmedi");
     if (m.side > 0) fail(where, `yana ${m.side} px taşıyor`);
     if (m.small.length) fail(where, "çok küçük yazı: " + m.small.join(" | "));
+    if (m.out.length) fail(where, "kutusundan taşan yazı: " + m.out.join(" | "));
     if (m.hits.length) fail(where, "üst üste binen yazı: " + m.hits.join(" | "));
     if (w <= 760) { const off = await page.evaluate(() => { const t = document.querySelector(".bnav"); return t ? Math.round(innerHeight - t.getBoundingClientRect().bottom) : 0; }); if (off) fail(where, `alt menü ekranın altına yapışık değil (${off} px)`); }
     if (m.line > MAX_LINE) fail(where, `satırda ${m.line} karakter`);
