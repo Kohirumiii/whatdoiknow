@@ -7,7 +7,7 @@
 .shell>main{max-width:none;padding:0}
 .shell .loading,.shell .hint.loading{margin:0;min-height:100dvh;padding:120px 20px;text-align:center;color:light-dark(#3a2116,#dccbb8);background:light-dark(#cfb08c,#281814)}
 .pgwrap.tool{max-width:1240px;margin:auto;padding:20px max(5vw,16px) 56px}
-.shell:not(:has(.tool)){background:light-dark(#cfb08c,#281814)}
+.shell:not(.home):not(:has(.tool)){background:light-dark(#cfb08c,#281814)}
 .cafe{--wl:light-dark(var(--day),var(--wallc));--bl:light-dark(rgb(80 50 28/.17),rgb(0 0 0/.42));position:relative;display:flex;flex-direction:column;color:#f3e7d8;
   background:radial-gradient(60% 62% at 50% 34%,light-dark(rgb(255 244 222/.6),color-mix(in srgb,var(--liq) 17%,transparent)),transparent 72%),linear-gradient(transparent 45%,light-dark(rgb(60 34 16/.14),rgb(0 0 0/.35))),
     conic-gradient(from 0deg at 2.5px 36px,transparent 270deg,var(--bl) 270deg) 0 0/132px 72px,conic-gradient(from 0deg at 2.5px 36px,transparent 270deg,var(--bl) 270deg) 66px 36px/132px 72px,linear-gradient(var(--bl) 2.5px,transparent 2.5px) 0 0/132px 36px,var(--wl)}
