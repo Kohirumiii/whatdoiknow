@@ -77,7 +77,7 @@ export function StickyTab() {
 }
 function Tab({ page }) {
   const { uid, tables } = useData();
-  const [open, setOpen] = useState(false), [drafts, setDrafts] = useState([]), [at, setAt] = useState(0), box = useRef(null);
+  const [open, setOpen] = useState(false), [drafts, setDrafts] = useState([]), [at, setAt] = useState(0), [pos, setPos] = useState(null), box = useRef(null);
   const rows = tables.notes.filter(n => isSticky(n) && n.body.page === page && n.created_by === uid);
   const known = new Set(drafts.map(d => d.id).filter(Boolean));
   const all = [...rows.filter(r => !known.has(r.id)).map(row => ({ key: row.id, row })), ...drafts.map(d => ({ key: d.key, draft: d }))];
@@ -87,15 +87,15 @@ function Tab({ page }) {
   const toggle = () => { if (open) return close(); setOpen(true); if (n) setAt(n - 1); else add(); };
   useEffect(() => {
     if (!open) return;
-    const esc = e => e.key === "Escape" && close(), out = e => { if (!box.current?.contains(e.target)) close(); };
+    const esc = e => e.key === "Escape" && close(), out = e => { if (!box.current?.contains(e.target) && !e.target.closest?.(".wnote")) close(); };
     document.addEventListener("keydown", esc); document.addEventListener("pointerdown", out);
     return () => { document.removeEventListener("keydown", esc); document.removeEventListener("pointerdown", out); };
   }, [open]);
-  /* telefonda alt menüdeki sarı kâğıt bu olayı gönderir */
+  /* telefonda alt menüdeki, bilgisayarda tabelanın altındaki sarı kâğıt bu olayı gönderir; defter o kâğıdın yerinde açılır */
   const toggleRef = useRef(toggle); toggleRef.current = toggle;
-  useEffect(() => { const f = () => toggleRef.current(); window.addEventListener("wdik-notes", f); return () => window.removeEventListener("wdik-notes", f); }, []);
+  useEffect(() => { const f = e => { const r = e.detail, z = innerWidth >= 2200 ? 1.4 : 1; setPos(r && { "--nt": r.top / z + "px", "--nr": (document.documentElement.clientWidth - r.right) / z + "px" }); toggleRef.current(); }; window.addEventListener("wdik-notes", f); return () => window.removeEventListener("wdik-notes", f); }, []);
   return (
-    <div className={"stickies" + (open ? " open" : "")} lang="en" ref={box} onPointerDown={e => { if (e.target === e.currentTarget && open) close(); }}>
+    <div className={"stickies" + (open ? " open" : "") + (pos ? " at" : "")} style={pos || undefined} lang="en" ref={box} onPointerDown={e => { if (e.target === e.currentTarget && open) close(); }}>
       {open && all.length > 0 && <div className={"pad" + (all.length > 1 ? " more" : "")} role="dialog" aria-label="Post-its on this page">
         {all.map((x, k) => <Sticky key={x.key} row={x.row} page={page} active={k === i} focus={!!x.draft}
           onSaved={id => setDrafts(ds => ds.map(d => d.key === x.key ? { ...d, id } : d))}
