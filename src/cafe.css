@@ -8,10 +8,9 @@
 .shell .loading,.shell .hint.loading{margin:0;min-height:100dvh;padding:120px 20px;text-align:center;color:light-dark(#3a2116,#dccbb8);background:light-dark(#cfb08c,#281814)}
 .pgwrap.tool{max-width:1240px;margin:auto;padding:20px max(5vw,16px) 56px}
 .shell:not(.home):not(:has(.tool)){background:light-dark(#cfb08c,#281814)}
-.cafe{--wl:light-dark(var(--day),var(--wallc));--bl:light-dark(rgb(80 50 28/.17),rgb(0 0 0/.42));position:relative;display:flex;flex-direction:column;color:#f3e7d8;
-  background:radial-gradient(60% 62% at 50% 34%,light-dark(rgb(255 244 222/.6),color-mix(in srgb,var(--liq) 17%,transparent)),transparent 72%),linear-gradient(transparent 45%,light-dark(rgb(60 34 16/.14),rgb(0 0 0/.35))),
-    conic-gradient(from 0deg at 2.5px 36px,transparent 270deg,var(--bl) 270deg) 0 0/132px 72px,conic-gradient(from 0deg at 2.5px 36px,transparent 270deg,var(--bl) 270deg) 66px 36px/132px 72px,linear-gradient(var(--bl) 2.5px,transparent 2.5px) 0 0/132px 36px,var(--wl)}
-.cafe.pln{background:radial-gradient(60% 900px at 50% 300px,light-dark(rgb(255 248 232/.7),color-mix(in srgb,var(--liq) 12%,transparent)),transparent 72%),var(--wl)}
+.cafe{--wl:light-dark(color-mix(in oklab,var(--day) 30%,#d9a870),color-mix(in oklab,var(--frame) 14%,#5b3822));position:relative;display:flex;flex-direction:column;color:#f3e7d8;
+  background:radial-gradient(70% 700px at 50% 330px,light-dark(rgb(255 246 226/.5),color-mix(in srgb,var(--liq) 15%,transparent)),transparent 76%),linear-gradient(90deg,light-dark(rgb(70 40 18/.16),rgb(0 0 0/.34)),transparent 22% 78%,light-dark(rgb(70 40 18/.16),rgb(0 0 0/.38))),url(/img/masa.webp) 50% 0/1200px 640px,var(--wl);background-blend-mode:normal,normal,multiply,normal}
+.cafe.ph.pln{--wl:light-dark(color-mix(in oklab,var(--day) 45%,#e2bd8d),color-mix(in oklab,var(--frame) 16%,#2f1d13));background:radial-gradient(60% 900px at 50% 300px,light-dark(rgb(255 248 232/.6),color-mix(in srgb,var(--liq) 8%,transparent)),transparent 72%),var(--wl)}
 .cafe h1,.cafe h2{font-family:var(--hand);font-weight:700;line-height:.95;letter-spacing:0;margin:0;text-shadow:none!important}
 .cafe p{margin:0}
 .cafe .solid,.cafe .ghost{border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 18px;font-size:17px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;font-style:normal;cursor:pointer}
@@ -43,17 +42,13 @@
 .crow{position:relative;z-index:1;flex:1;width:100%;max-width:1440px;margin:0 auto;padding:0 32px 38px 30px;display:flex;align-items:flex-start;justify-content:center;gap:26px}
 .cleft{flex:none;width:220px;padding-top:86px;display:flex;flex-direction:column;gap:24px;align-self:stretch}
 .cmid{flex:1;min-width:0;padding-top:86px;display:flex;flex-direction:column;gap:24px}
-.csign{flex:none;width:177px;margin-top:237px;position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center}.csign nav{align-self:stretch}
-.cchain{position:absolute;top:-250px;width:7px;height:252px;background:radial-gradient(ellipse at 50% 50%,transparent 32%,light-dark(#54402e,#b9a184) 36% 62%,transparent 66%) 0 0/7px 11px}
-.cchain.a{left:26px}.cchain.b{right:26px}
+.csign{flex:none;width:177px;padding-top:92px;position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center}.csign nav{align-self:stretch;transform:rotate(1.2deg)}
 .csign nav{position:relative;border:10px solid var(--frame);border-radius:7px;padding:6px 14px 4px;background:#1d1511;box-shadow:inset 0 0 0 2px var(--fin),0 10px 20px rgb(0 0 0/.4);display:flex;flex-direction:column}
 .csign a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;border-bottom:1px dashed rgb(239 234 223/.22);font:700 26px/1 var(--hand);color:#fffdf6;text-decoration:none}
 .csign a.l{flex-direction:row-reverse}.csign a.l .ar{transform:scaleX(-1)}
 .csign .ar{flex:none;width:34px;height:14px;fill:none;stroke:#ecc988;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .csign a:hover,.csign a[aria-current]{color:#ecc988}.csign a:hover .ar{transform:translateX(4px)}.csign a.l:hover .ar{transform:scaleX(-1) translateX(4px)}
 .csign button{min-height:48px;border:0;background:none;font:700 23px/1 var(--hand);color:#ecc988}
-.cslab{display:block;height:50px;background:linear-gradient(180deg,#8c5a3c,#6b3f2a)}
-.cedge{display:block;height:11px;background:linear-gradient(180deg,#e0bb7a,#b98f4f 45%,#7a5a2c)}
 .cafe.pc{min-height:calc(100vh/var(--z,1))}
 .cafe.pc{--fill:max(540px,min(734px,calc(100vh/var(--z,1) - 124px)))}.cmid>.brd:only-child{min-height:var(--fill)}
 @media(min-width:1700px){.cafe.pc{--z:1.2;zoom:1.2}}@media(min-width:2200px){.cafe.pc{--z:1.45;zoom:1.45}}@media(min-width:3000px){.cafe.pc{--z:1.9;zoom:1.9}}
@@ -63,7 +58,6 @@
 
 /* ---- alt menü (telefon ve tablet): tezgâhın kendisi ---- */
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20}
-.bnav .cslab{height:10px}.bnav .cedge{height:5px}
 .bnav nav{display:flex;gap:2px;padding:4px 6px calc(6px + env(safe-area-inset-bottom));background:var(--front,#481825)}
 .bnav a,.bnote{flex:1;min-width:0;min-height:56px;border:0;border-radius:9px;background:none;color:#fff6e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;line-height:1.1;text-decoration:none;white-space:nowrap}
 .bnav a[aria-current]{background:#1d1511;color:#ecc988}
@@ -82,10 +76,9 @@
 .lcup{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:9px;padding:14px 12px 12px;text-align:center;text-decoration:none;box-shadow:0 0 0 2px #b98f4f,0 8px 16px rgb(0 0 0/.45)}
 .lcup:hover{color:inherit;filter:brightness(1.03)}.lcup b{font:700 36px/.95 var(--hand);color:var(--inkc)}.lcup small{font-size:16px;color:var(--soft)}
 .lcup span:last-child{align-self:stretch;margin-top:4px;padding-top:9px;border-top:2px dashed #a98c6a;font-size:17px;font-weight:600}
-.standcup{margin:auto auto 0;display:flex;flex-direction:column;align-items:center;position:relative}
-/* bardak duvardaki küçük pirinç rafta durur */
-.standcup::after{content:"";width:200px;max-width:100%;height:14px;background:linear-gradient(180deg,#e0bb7a 0,#b98f4f 4px,#7d4c32 4px,#5d3624);box-shadow:0 8px 12px rgb(0 0 0/.4)}
-.standcup .paper{position:relative;order:3;margin-top:-4px;padding:6px 14px;border-radius:4px;font-size:16px;font-weight:600;box-shadow:0 3px 6px rgb(0 0 0/.4)}
+/* bardak, masadaki yuvarlak kâğıt altlığın üstüne basılı */
+.standcup{margin:auto auto 6px;width:216px;max-width:100%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:rotate(-4deg);background:#efe2cb;color:#2e1a14;box-shadow:inset 0 0 0 7px var(--frame),inset 0 0 0 10px #efe2cb,inset 0 0 0 11.500px #b98f4f,2px 7px 12px rgb(0 0 0/.42)}
+.standcup .gls{zoom:.7}.standcup:has(.paper) .gls{zoom:.62}.standcup .gls .off{filter:saturate(.35) brightness(.9);opacity:.55}.standcup .paper{background:none;font-size:16px;font-weight:600;line-height:1}
 .gaps ol{list-style:none;margin:0 0 12px;padding:0;display:flex}.gaps li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:15px;color:var(--soft)}
 .gaps li:not(:last-child)::before{content:"";position:absolute;top:18px;left:50%;width:100%;border-top:2px dashed color-mix(in srgb,var(--blue) 55%,transparent)}
 .gaps b{position:relative;width:38px;height:38px;border-radius:50%;border:2px solid color-mix(in srgb,var(--blue) 60%,transparent);background:var(--bg);color:var(--blue);display:grid;place-items:center;font-weight:600}
@@ -309,9 +302,20 @@ li.on>*>.nd,li.cur>*>.nd,.nd.on,.nd.cur{background:var(--acc);border-color:var(-
 .loy ol{grid-template-columns:repeat(var(--cols),minmax(0,40px))}
 @media(min-width:901px) and (max-width:1340px){.bifold{grid-template-columns:minmax(0,.86fr) minmax(0,1fr);padding:14px;gap:10px}.face{padding:7px}.face>div{padding:20px 18px}.whos{gap:14px}.whos .gls{width:88px!important;height:149px!important}.loy>div{padding-inline:12px}.loy ol{gap:7px 8px}.way{--g:8px}.way a{gap:11px;padding-inline:8px 10px}.way li:not(:last-child)::before{left:25px}}
 
-/* tabelanın altındaki post-it */
-.csign .wnote{position:sticky;top:26px;margin-top:34px;width:112px;min-height:104px;padding:20px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:2px 2px 14px 2px;background:linear-gradient(180deg,#e9c44d 0 11px,#ffe27a 18px);color:#3a2b12;transform:rotate(-3deg);box-shadow:0 8px 14px rgb(0 0 0/.42);transition:transform .2s}
-.csign .wnote:hover{transform:rotate(0) translateY(-3px)}.wnote b{font:600 34px/1 Barlow,"Barlow Yedek",sans-serif}.wnote span{font:700 23px/1 var(--hand)}
-@media(min-width:1001px){.shell:not(.home):not(:has(.tool)) .stickies:not(.open){display:none}.stickies.at.open{bottom:auto;top:clamp(12px,var(--nt),calc(100vh - 360px));right:var(--nr)}}
+/* peçete: kafe sayfalarında post-it'in yeri */
+.wnote::before,.wnote::after,.shell:not(.home) .stickies .sticky,.cafe .corkrow .sticky{--n:#f6ecda;--e:#a9793f;
+  background:linear-gradient(90deg,transparent calc(50% - 5px),rgb(90 60 30/.10) 50%,rgb(255 255 255/.5) calc(50% + 1px),transparent calc(50% + 7px)),linear-gradient(transparent calc(50% - 5px),rgb(90 60 30/.10) 50%,rgb(255 255 255/.5) calc(50% + 1px),transparent calc(50% + 7px)),radial-gradient(circle,rgb(120 85 50/.17) 1px,transparent 1.500px) 0 0/7px 7px,var(--n);
+  border-radius:4px;color:#3a2217;box-shadow:inset 0 0 0 6px var(--n),inset 0 0 0 7.500px color-mix(in srgb,var(--e) 60%,var(--n)),inset 0 0 0 10px var(--n),inset 0 0 0 11px color-mix(in srgb,var(--e) 45%,var(--n)),1px 5px 11px rgb(0 0 0/.36)}
+.shell:not(.home) .stickies .sticky,.cafe .corkrow .sticky{padding:18px 20px 12px}
+.shell .sticky.s-pink.s-pink{--n:#fadfe0;--e:#b4485f}.shell .sticky.s-mint.s-mint{--n:#dfeedd;--e:#3f7d52}.shell .sticky.s-blue.s-blue{--n:#deeaf3;--e:#3f6f98}
+.csign .wnote{position:sticky;top:26px;margin-top:44px;width:150px;height:150px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transform:rotate(-7deg);transition:transform .2s;color:#3a2217}
+.wnote::before,.wnote::after{content:"";position:absolute;inset:0}.wnote::before{transform:rotate(6deg) translate(4px,3px);filter:brightness(.9)}.wnote>*{position:relative;z-index:1}
+.csign .wnote:hover{transform:rotate(-3deg) translateY(-3px)}.wnote b{font:600 40px/1 Barlow,"Barlow Yedek",sans-serif;color:#7a3b22}.wnote span{font:700 28px/1 var(--hand)}
+.shell .sticky textarea:focus,.shell .sticky textarea:focus-visible{outline:none!important;box-shadow:none!important;border-color:transparent!important}.shell:not(.home) .sdot.s-yellow{--n:#f6ecda}
+.shell:not(.home) .stickies.at .pad{width:260px}.stickies.at .sticky textarea{min-height:170px}.shell:not(.home) .pad.more::before,.shell:not(.home) .pad.more::after{background:#e6d9c1;border-radius:4px}
+.shell:not(.home) .padbar .stab-note{clip-path:none;border-radius:3px;background:#f6ecda;color:#7a3b22;transform:none}
+.cafe .pinned2 .cpin,.cafe .nonote .cpin{display:none}
+.cafe .bnote i,.cafe .fnote{clip-path:none;border-radius:3px;background:#f6ecda;color:#7a3b22;box-shadow:inset 0 0 0 3px #f6ecda,inset 0 0 0 4px #c9a878,0 3px 7px rgb(0 0 0/.4)}
+@media(min-width:1001px){.shell:not(.home):not(:has(.tool)) .stickies:not(.open){display:none}.stickies.at.open{bottom:auto;top:clamp(12px,var(--nt),calc(100vh - 360px));right:max(14px,calc(var(--nr) - 20px))}}
 @media(min-width:2200px){.stickies.at.open{top:clamp(12px,var(--nt),calc(100vh/1.4 - 360px))}}
 @media(prefers-reduced-motion:reduce){.csign .wnote{transition:none}}

@@ -1,7 +1,7 @@
 /* Kafe çerçevesi: ana sayfa dışındaki bütün sayfalar bunun içinde durur.
-   Bilgisayarda: tavanda krema, solda kâğıtlar, ortada tahta, sağda zincirli tabela ve altında post-it.
-   Tezgâh yalnız ana sayfada.
-   Telefonda: krema, sayfanın kendisi ve tezgâhın içinde alt menü. Ders sayfaları içeceğinin renklerini alır. */
+   Masanın üstü: yukarıdan akan krema, solda kâğıtlar, ortada menü, sağda bölüm kartı ve post-it yerine peçete.
+   Duvar ve tezgâh yalnız ana sayfada.
+   Telefonda: aynı masa, altta menü. Ders sayfaları içeceğinin renklerini alır. */
 import { Link, useLocation } from "react-router-dom";
 import { useData } from "../state.jsx";
 import { PALETTES } from "../lib/palettes.js";
@@ -22,7 +22,6 @@ const SIGNS = [["/", "Home"], ["/dersler", "Menu"], ["/hedefler", "Goals"], ["/n
 function Sign({ here }) {
   return (
     <div className="csign">
-      <i className="cchain a" aria-hidden="true" /><i className="cchain b" aria-hidden="true" />
       <nav aria-label="Sections">
         {SIGNS.map(([to, label], i) => <Link key={to} to={to} className={i % 2 ? "l" : ""} aria-current={here === to ? "page" : undefined}><span>{label}</span>{here === to ? <Bean size={19} /> : <Arrow />}</Link>)}
         <button onClick={toggleTheme} title="Day or night">Lights</button>
@@ -32,24 +31,24 @@ function Sign({ here }) {
   );
 }
 
-/* Tabelanın altında duvara iğnelenmiş sarı kâğıt: bu sayfanın post-itleri. Sayfa kayınca ekranda kalır. */
+/* Kartın altında duran kâğıt peçete: bu sayfanın post-itleri. Sayfa kayınca ekranda kalır. */
 function WallNote() {
   const { uid, tables } = useData(), page = pageOf(useLocation().pathname);
   const n = tables.notes.filter(x => isSticky(x) && x.body.page === page && x.created_by === uid).length;
   return (
     <button className="wnote" onClick={e => openNotes(e.currentTarget)} aria-label={n ? `Open ${n} post-its` : "Add a post-it"} title="Post-its for this page">
-      <i className="cpin" aria-hidden="true" /><b aria-hidden="true">{n || "+"}</b><span>{n > 1 ? "post-its" : "post-it"}</span>
+      <b aria-hidden="true">{n || "+"}</b><span>{n > 1 ? "post-its" : "post-it"}</span>
     </button>
   );
 }
 
-/* Telefon ve tablette alt menü. Ortadaki sarı kâğıt bulunduğun sayfanın post-itlerini açar. */
+/* Telefon ve tablette alt menü. Ortadaki peçete bulunduğun sayfanın post-itlerini açar. */
 export const openNotes = el => window.dispatchEvent(new CustomEvent("wdik-notes", { detail: el instanceof Element ? el.getBoundingClientRect() : null }));
 export function BottomNav({ here }) {
   const { me } = useData();
   const item = (to, label, icon) => <Link to={to} aria-current={here === to ? "page" : undefined}>{icon}<span>{label}</span></Link>;
   return (
-    <div className="bnav"><i className="cslab" aria-hidden="true" /><i className="cedge" aria-hidden="true" />
+    <div className="bnav">
       <nav aria-label="Sections">
         {item("/", "Home", <Icon n="home" size={25} />)}
         {item("/dersler", "Menu", <Icon n="menu" size={25} />)}
